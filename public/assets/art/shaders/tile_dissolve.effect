@@ -1,0 +1,78 @@
+// 手牌入场 / 和了结算溶解
+// noiseTex 使用 effects/noise_dissolve.png，Wrap 设为 Repeat
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: sprite-vs:vert
+      frag: sprite-fs:frag
+      properties:
+        mainTexture: { value: white }
+        noiseTex: { value: white }
+        tintColor: { value: [1.0, 1.0, 1.0, 1.0], editor: { type: color } }
+        edgeColor: { value: [1.0, 0.78, 0.36, 1.0], editor: { type: color } }
+        dissolve: { value: 0.0 }
+        edgeWidth: { value: 0.06 }
+        noiseScale: { value: 2.0 }
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+}%
+
+CCProgram sprite-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #include <builtin/uniforms/cc-local>
+  #include <builtin/functions/cc-local>
+
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec2 v_uv;
+  out vec4 v_color;
+
+  vec4 vert () {
+    vec4 pos = vec4(a_position, 1.0);
+    #if CC_USE_MODEL
+      pos = cc_matViewProj * cc_matWorld * pos;
+    #else
+      pos = cc_matViewProj * pos;
+    #endif
+    v_uv = a_texCoord;
+    v_color = a_color;
+    return pos;
+  }
+}%
+
+CCProgram sprite-fs %{
+  precision highp float;
+  in vec2 v_uv;
+  in vec4 v_color;
+  uniform sampler2D mainTexture;
+  uniform sampler2D noiseTex;
+  uniform Constant {
+    vec4 tintColor;
+    vec4 edgeColor;
+    float dissolve;
+    float edgeWidth;
+    float noiseScale;
+  };
+
+  vec4 frag () {
+    vec4 base = texture(mainTexture, v_uv) * tintColor * v_color;
+    float n = texture(noiseTex, v_uv * noiseScale).r;
+    float d = dissolve * 1.15;
+    if (n < d) {
+      discard;
+    }
+    float edge = 1.0 - smoothstep(d, d + max(edgeWidth, 0.001), n);
+    vec3 col = mix(base.rgb, edgeColor.rgb, edge * edgeColor.a);
+    return vec4(col, base.a);
+  }
+}%

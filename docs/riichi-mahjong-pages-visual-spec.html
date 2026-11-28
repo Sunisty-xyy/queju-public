@@ -1,0 +1,2353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雀局日麻 · 全部页面详细布局说明</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #06110d;
+    --bg-2: #081a13;
+    --panel: #0c261c;
+    --panel-2: #103528;
+    --line: rgba(139, 195, 157, .24);
+    --line-strong: rgba(218, 189, 111, .52);
+    --text: #f0f2e7;
+    --muted: #a3c2b1;
+    --gold: #e6c97a;
+    --gold-2: #b8913e;
+    --red: #d96962;
+    --green: #79d4a4;
+    --blue: #8fc7ee;
+    --purple: #b39df0;
+    --radius: 14px;
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(47, 112, 82, .20), transparent 36%),
+      radial-gradient(circle at 92% 4%, rgba(230, 201, 122, .08), transparent 30%),
+      var(--bg);
+    color: var(--text);
+    font: 14.5px/1.75 "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  a { color: var(--gold); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, .mono { font-family: var(--mono); }
+  code {
+    padding: .1em .38em;
+    border-radius: 4px;
+    background: rgba(230, 201, 122, .10);
+    color: #f0ddad;
+    font-size: .92em;
+  }
+
+  .layout { display: grid; grid-template-columns: 252px minmax(0, 1fr); }
+  .toc {
+    position: sticky; top: 0; align-self: start;
+    height: 100vh; overflow-y: auto;
+    padding: 22px 16px 30px;
+    border-right: 1px solid var(--line);
+    background: rgba(4, 14, 10, .82);
+    backdrop-filter: blur(12px);
+    scrollbar-width: thin;
+  }
+  .toc-brand { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .toc-mark {
+    display: grid; place-items: center;
+    width: 38px; height: 38px; flex: 0 0 auto;
+    border: 1px solid var(--line-strong); border-radius: 50%;
+    color: var(--gold); font-family: Georgia, "Songti SC", serif;
+    font-size: 21px; background: rgba(230, 201, 122, .06);
+  }
+  .toc-brand b { display: block; font-size: 14px; letter-spacing: .06em; }
+  .toc-brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .16em; }
+  .toc nav { display: grid; gap: 1px; }
+  .toc a {
+    display: block; padding: 6px 9px; border-radius: 7px;
+    color: #c6dccf; font-size: 12px; line-height: 1.5;
+    border-left: 2px solid transparent;
+  }
+  .toc a:hover { background: rgba(230, 201, 122, .08); text-decoration: none; }
+  .toc a.active { color: var(--gold); background: rgba(230, 201, 122, .10); border-left-color: var(--gold); }
+  .toc a i { display: inline-block; width: 20px; color: #7f9d8c; font-style: normal; font-family: var(--mono); font-size: 10px; }
+  .toc a.active i { color: var(--gold-2); }
+  .toc-foot { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); color: #7e9a8a; font-size: 10px; line-height: 1.7; }
+  .toc-foot b { color: #b9cfc2; font-weight: 600; }
+
+  .doc { min-width: 0; padding: 0 clamp(18px, 3.2vw, 56px) 90px; }
+  .doc-inner { width: 100%; max-width: 1120px; margin: 0 auto; }
+
+  .cover {
+    margin: 26px 0 34px; padding: clamp(26px, 4vw, 52px);
+    border: 1px solid rgba(145, 192, 161, .20); border-radius: 22px;
+    background:
+      radial-gradient(circle at 14% 18%, rgba(47, 112, 82, .28), transparent 42%),
+      radial-gradient(circle at 88% 0%, rgba(230, 201, 122, .10), transparent 34%),
+      linear-gradient(125deg, rgba(10, 39, 29, .94), rgba(5, 18, 13, .97));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .4);
+  }
+  .eyebrow { color: var(--gold); font-size: 10.5px; font-weight: 800; letter-spacing: .24em; }
+  .cover h1 {
+    margin: 12px 0 10px;
+    font-family: Georgia, "Songti SC", serif;
+    font-size: clamp(34px, 4.6vw, 60px); font-weight: 600;
+    line-height: 1.08; letter-spacing: -.02em;
+  }
+  .cover h1 em { color: var(--gold); font-style: normal; }
+  .cover p { max-width: 780px; margin: 0; color: #c0d6c8; font-size: 14px; line-height: 1.9; }
+  .cover-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .cover-tags span {
+    padding: 5px 11px; border: 1px solid rgba(230, 201, 122, .34); border-radius: 999px;
+    color: #e8d7ae; background: rgba(230, 201, 122, .06); font-size: 11px;
+  }
+  .cover-note {
+    display: flex; flex-wrap: wrap; gap: 6px 22px;
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(139, 195, 157, .18);
+    color: #8fa899; font-size: 10.5px;
+  }
+  .cover-note b { color: #d8e6dd; font-weight: 600; }
+
+  .chapter { margin: 0 0 58px; scroll-margin-top: 20px; }
+  .chapter-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+  .chapter-num {
+    display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto;
+    margin-top: 2px; border: 1px solid var(--line-strong); border-radius: 50%;
+    color: var(--gold); font-family: Georgia, serif; font-size: 15px;
+    background: rgba(230, 201, 122, .07);
+  }
+  .chapter-head h2 { margin: 0 0 3px; font-family: Georgia, "Songti SC", serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; }
+  .chapter-head p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; }
+  .chip {
+    padding: 3px 9px; border: 1px solid rgba(139, 195, 157, .26); border-radius: 999px;
+    color: #b8d3c3; background: rgba(10, 38, 27, .55); font-family: var(--mono); font-size: 10px;
+  }
+  .chip.gold { border-color: rgba(230, 201, 122, .40); color: #ecd9a8; background: rgba(230, 201, 122, .07); }
+  .expect {
+    margin: 0 0 16px; padding: 12px 15px; border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0; background: rgba(230, 201, 122, .06);
+    color: #dbe8df; font-size: 13px; line-height: 1.8;
+  }
+  .expect b { color: var(--gold); }
+
+  /* ---- browser / screen frame ---- */
+  .screen {
+    position: relative; margin: 0 0 16px;
+    border: 1px solid rgba(160, 203, 175, .28); border-radius: 15px;
+    background: #040d09; overflow: hidden;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, .42), inset 0 0 0 1px rgba(255, 255, 255, .03);
+  }
+  .screen-bar {
+    display: flex; align-items: center; gap: 8px;
+    height: 27px; padding: 0 11px;
+    border-bottom: 1px solid rgba(139, 195, 157, .16);
+    background: #0a1b14;
+  }
+  .screen-bar i { width: 7px; height: 7px; border-radius: 50%; background: #3f5d4d; }
+  .screen-bar i:nth-child(1) { background: #8d5b4e; }
+  .screen-bar i:nth-child(2) { background: #8d7c4e; }
+  .screen-bar i:nth-child(3) { background: #4e7f60; }
+  .screen-bar span { margin-left: 6px; color: #7f9c8b; font-family: var(--mono); font-size: 9.5px; }
+  .screen-bar em {
+    margin-left: auto; padding: 0 7px; border: 1px solid rgba(139, 195, 157, .2);
+    border-radius: 4px; color: #86a394; font-style: normal; font-size: 8.5px;
+  }
+  .mock {
+    position: relative;
+    background:
+      radial-gradient(circle at 12% 6%, rgba(44, 104, 76, .16), transparent 34%),
+      #06120d;
+    font-size: 10px;
+  }
+
+  /* mock app header */
+  .mh {
+    display: flex; align-items: center; gap: 16px;
+    min-height: 42px; padding: 0 16px;
+    border-bottom: 1px solid rgba(205, 181, 109, .22);
+    background: rgba(5, 16, 12, .92);
+  }
+  .mh-brand { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+  .mh-brand > b {
+    display: grid; place-items: center; width: 25px; height: 25px;
+    border: 1px solid rgba(230, 201, 122, .55); border-radius: 50%;
+    color: var(--gold); font-family: Georgia, "Songti SC", serif; font-size: 14px; font-weight: 500;
+  }
+  .mh-brand span b { display: block; color: #f3f4ec; font-size: 11px; letter-spacing: .04em; }
+  .mh-brand span small { display: block; color: #8ca79a; font-size: 7px; letter-spacing: .08em; }
+  .mh-nav { display: flex; gap: 2px; min-width: 0; }
+  .mh-nav span {
+    padding: 5px 9px; border-radius: 6px; color: #a7c0b2; font-size: 9px; white-space: nowrap;
+  }
+  .mh-nav span.on { color: var(--gold); background: rgba(230, 201, 122, .12); box-shadow: inset 0 -2px 0 var(--gold); }
+  .mh-profile {
+    display: flex; align-items: center; gap: 6px; margin-left: auto;
+    padding: 2px 8px 2px 3px; border: 1px solid rgba(139, 195, 157, .22); border-radius: 999px;
+  }
+  .mh-profile .m-av { width: 20px; height: 20px; font-size: 9px; }
+  .mh-profile b { display: block; font-size: 8.5px; color: #e9efe9; }
+  .mh-profile small { display: block; color: #8aa596; font-size: 7px; }
+  .mh-status { display: flex; align-items: center; gap: 5px; color: #8fb6a0; font-size: 8px; white-space: nowrap; }
+  .mh-status i { width: 5px; height: 5px; border-radius: 50%; background: #5fd08f; box-shadow: 0 0 6px #5fd08f; }
+
+  .mb { padding: 16px; }
+  .mb.tight { padding: 12px; }
+
+  /* mock primitives */
+  .m-av {
+    display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 auto;
+    border: 1px solid rgba(230, 201, 122, .45); border-radius: 50%;
+    background: linear-gradient(145deg, #275f46, #0d2a1e);
+    color: #f0dfb2; font-family: Georgia, "Songti SC", serif; font-size: 12px;
+  }
+  .m-av.green { background: linear-gradient(145deg, #2c7a56, #0d2a1e); }
+  .m-av.blue { background: linear-gradient(145deg, #2d5c7a, #102432); }
+  .m-av.red { background: linear-gradient(145deg, #7a3d37, #2a1412); }
+  .m-card {
+    border: 1px solid rgba(139, 195, 157, .22); border-radius: 10px;
+    background: rgba(8, 30, 22, .72); padding: 12px;
+  }
+  .m-card.gold-line { border-color: rgba(230, 201, 122, .38); }
+  .m-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+  .m-h b { color: #f2f2e8; font-size: 11px; }
+  .m-h small { color: #91ac9d; font-size: 8px; }
+  .m-eyebrow { color: var(--gold); font-size: 7.5px; font-weight: 800; letter-spacing: .18em; }
+  .m-p { margin: 0; color: #a9c3b4; font-size: 8.5px; line-height: 1.65; }
+  .m-row { display: flex; align-items: center; gap: 6px; }
+  .m-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 5px 10px; border: 1px solid #4f8168; border-radius: 6px;
+    background: rgba(18, 53, 39, .8); color: #e3efe7; font-size: 8.5px; white-space: nowrap;
+  }
+  .m-btn.gold { border-color: #c8a856; background: linear-gradient(135deg, #d9b763, #a9843a); color: #1a1205; font-weight: 800; }
+  .m-btn.ghost { border-color: rgba(139, 195, 157, .30); background: transparent; color: #b8d2c4; }
+  .m-btn.danger { border-color: rgba(217, 105, 98, .45); background: rgba(66, 24, 22, .5); color: #f0b7b2; }
+  .m-btn.lg { padding: 7px 16px; font-size: 9.5px; }
+  .m-btn.sm { padding: 3px 7px; font-size: 7.5px; }
+  .m-input {
+    flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid rgba(139, 195, 157, .26);
+    border-radius: 6px; background: rgba(3, 14, 9, .7); color: #7f9c8b; font-size: 8.5px;
+  }
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 1px 6px; border-radius: 999px; background: var(--gold); color: #1b1305;
+    font-size: 7.5px; font-weight: 900; letter-spacing: .02em; white-space: nowrap;
+    vertical-align: middle;
+  }
+  .tag.dark { background: rgba(230, 201, 122, .18); color: #eedcae; border: 1px solid rgba(230, 201, 122, .38); }
+  .m-sep { height: 1px; margin: 10px 0; background: rgba(139, 195, 157, .16); }
+  .muted { color: #87a293; }
+
+  /* mini tiles */
+  .tile {
+    display: inline-grid; place-items: center; flex: 0 0 auto;
+    width: 17px; height: 23px; border-radius: 2px;
+    background: linear-gradient(#f7f2de, #ddd4b8); color: #22301f;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .5);
+    font-family: "Songti SC", Georgia, serif; font-size: 10px; line-height: 1;
+  }
+  .tile.back {
+    background: linear-gradient(160deg, #2f7a58, #12402d);
+    border: 1px solid rgba(150, 210, 174, .45); box-shadow: none;
+  }
+  .tile.back::after { content: ""; width: 6px; height: 6px; border: 1px solid rgba(210, 240, 219, .5); transform: rotate(45deg); }
+  .tile.gold { box-shadow: 0 0 0 1px rgba(230, 201, 122, .85), 0 0 8px rgba(230, 201, 122, .35); }
+  .tile.red { color: #b4362d; }
+  .tiles { display: flex; gap: 2px; flex-wrap: wrap; }
+
+  /* mock page heading */
+  .m-ph { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+  .m-ph h3 { margin: 3px 0 3px; font-family: Georgia, "Songti SC", serif; font-size: 21px; font-weight: 600; line-height: 1.1; }
+  .m-ph p { margin: 0; color: #9db7a8; font-size: 8.5px; line-height: 1.6; max-width: 560px; }
+
+  /* legend / facts */
+  .legend { display: grid; gap: 7px; margin: 14px 0 18px; }
+  .legend > div {
+    display: grid; grid-template-columns: 26px minmax(0, 1fr);
+    gap: 10px; align-items: start;
+    padding: 9px 12px; border: 1px solid rgba(139, 195, 157, .16); border-radius: 9px;
+    background: rgba(6, 20, 14, .5);
+  }
+  .legend .n {
+    display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--gold); color: #1b1305; font-size: 10px; font-weight: 900;
+  }
+  .legend b { display: block; margin-bottom: 1px; font-size: 12.5px; color: #eaf1ea; }
+  .legend span { color: #a4bfaf; font-size: 12px; line-height: 1.7; }
+
+  .facts { width: 100%; border-collapse: collapse; margin: 4px 0 18px; font-size: 12px; }
+  .facts th, .facts td { padding: 8px 11px; border: 1px solid rgba(139, 195, 157, .16); text-align: left; vertical-align: top; line-height: 1.65; }
+  .facts th { color: #e6d2a0; background: rgba(230, 201, 122, .07); font-weight: 600; white-space: nowrap; }
+  .facts td:first-child { color: #dce9df; width: 15%; white-space: nowrap; }
+  .facts td:nth-child(2) { width: 42%; color: #b6cfc0; }
+  .facts td:nth-child(3) { color: #a4bdae; font-family: var(--mono); font-size: 10.5px; }
+  .facts tr:hover td { background: rgba(139, 195, 157, .03); }
+
+  .cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }
+  .note {
+    padding: 12px 15px; border: 1px solid rgba(139, 195, 157, .18); border-radius: 10px;
+    background: rgba(6, 20, 14, .48); font-size: 12px; line-height: 1.8; color: #aac5b5;
+  }
+  .note b { display: block; margin-bottom: 4px; color: #e7d3a2; font-size: 11.5px; letter-spacing: .04em; }
+  .note ul { margin: 0; padding-left: 17px; }
+  .note li { margin: 3px 0; }
+  .note li b { display: inline; color: #e9f1ea; font-size: inherit; letter-spacing: 0; }
+  .note.gold { border-color: rgba(230, 201, 122, .30); background: rgba(230, 201, 122, .05); }
+
+  /* ---------- global header mock ---------- */
+  .gh { display: grid; gap: 10px; }
+  .route-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .route-flow .rc {
+    padding: 7px 11px; border: 1px solid rgba(139, 195, 157, .28); border-radius: 8px;
+    background: rgba(10, 38, 27, .6); font-size: 9px; color: #d6e6dc;
+  }
+  .route-flow .rc.gold { border-color: rgba(230, 201, 122, .45); color: #f0dcaa; background: rgba(230, 201, 122, .08); }
+  .route-flow .ar { color: #6f8d7c; font-size: 11px; }
+
+  /* ---------- lobby mock ---------- */
+  .mmq {
+    display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px;
+    margin-bottom: 12px; padding: 9px 13px; border: 1px solid rgba(143, 199, 238, .35);
+    border-radius: 9px; background: rgba(20, 55, 74, .35);
+  }
+  .mmq b { color: #cfe8f7; font-size: 9px; }
+  .mmq span { color: #8fb9d3; font-size: 8px; }
+  .mmq strong { margin-left: auto; color: #e9d49f; font-family: var(--mono); font-size: 13px; }
+  .resume {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
+    margin-bottom: 12px; padding: 10px 13px; border: 1px solid rgba(230, 201, 122, .34);
+    border-radius: 10px; background: rgba(230, 201, 122, .06);
+  }
+  .resume .re-mark {
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(230, 201, 122, .16); color: var(--gold); font-size: 8px;
+  }
+  .resume b { display: block; color: #f0dcab; font-size: 10px; }
+  .resume small { display: block; color: #9db8a9; font-size: 7.5px; }
+  .hero-mock {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+    align-items: center; gap: 28px; min-height: 300px; padding: 26px 30px;
+    border: 1px solid rgba(145, 192, 161, .20); border-radius: 18px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(47, 112, 82, .24), transparent 40%),
+      linear-gradient(125deg, rgba(10, 39, 29, .94), rgba(5, 18, 13, .97));
+  }
+  .hero-mock h4 {
+    margin: 6px 0 9px; font-family: Georgia, "Songti SC", serif;
+    font-size: 30px; font-weight: 600; line-height: 1.05; letter-spacing: -.02em;
+  }
+  .hero-mock h4 em { color: var(--gold); font-style: normal; }
+  .hero-mock p { margin: 0 0 12px; color: #a9c4b5; font-size: 8.5px; line-height: 1.7; max-width: 300px; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .join-form { display: flex; gap: 5px; align-items: center; }
+  .hero-card {
+    position: relative; padding: 9px; border: 1px solid rgba(230, 201, 122, .36); border-radius: 12px;
+    background: #07130f; box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+    transform: perspective(1000px) rotateY(-2deg);
+  }
+  .hero-round {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    padding: 3px 8px; border-radius: 999px; background: rgba(4, 16, 11, .78);
+    color: #f0dcab; font-size: 8px; border: 1px solid rgba(230, 201, 122, .4);
+  }
+  .hero-felt {
+    position: relative; height: 168px; border-radius: 8px; overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 46%, #1f5e43 0%, #134330 46%, #0a2a1e 74%, #07160f 100%);
+    border: 1px solid rgba(155, 210, 175, .22);
+  }
+  .hero-felt::after {
+    content: ""; position: absolute; inset: 16% 9% 20%; border: 1px solid rgba(163, 211, 176, .18); border-radius: 50%;
+  }
+  .hero-felt .hf-center {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+    text-align: center; color: #d8e9dd;
+  }
+  .hf-center b { display: block; color: #f1dca9; font-size: 10px; }
+  .hf-center small { display: block; color: #9dc0ab; font-size: 7px; }
+  .hf-hand { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; gap: 1px; }
+  .hf-hand .tile { width: 11px; height: 15px; font-size: 6px; }
+  .hf-side { position: absolute; display: flex; gap: 1px; }
+  .hf-side.top { left: 50%; top: 9px; transform: translateX(-50%); }
+  .hf-side.left { left: 16px; top: 50%; transform: translateY(-50%) rotate(90deg); }
+  .hf-side.right { right: 16px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+  .hf-side .tile { width: 11px; height: 15px; font-size: 6px; }
+  .hero-cap { display: flex; justify-content: space-between; gap: 6px; margin-top: 7px; color: #97b3a4; font-size: 7px; }
+  .mode-list { display: grid; gap: 6px; margin-top: 8px; }
+  .mode-item {
+    display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+    padding: 10px 12px; border: 1px solid rgba(139, 195, 157, .20); border-radius: 9px;
+    background: rgba(6, 20, 14, .5);
+  }
+  .mode-item.active { border-color: rgba(230, 201, 122, .44); background: linear-gradient(120deg, rgba(39, 88, 66, .55), rgba(12, 38, 27, .4)); }
+  .mode-icon {
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px;
+    border: 1px solid rgba(230, 201, 122, .35); color: var(--gold); font-size: 10px;
+    background: rgba(230, 201, 122, .07);
+  }
+  .mode-item b { display: block; color: #f0dcab; font-size: 9.5px; }
+  .mode-item small { display: block; color: #9cb7a8; font-size: 7.5px; line-height: 1.55; }
+  .mode-item .ar { color: var(--gold); font-size: 15px; }
+
+  /* ---------- room mock ---------- */
+  .seats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .seat {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    gap: 3px; padding: 12px 8px; min-height: 132px;
+    border: 1px solid rgba(139, 195, 157, .22); border-radius: 10px;
+    background: rgba(8, 30, 22, .6); text-align: center;
+  }
+  .seat.ready { border-color: rgba(121, 212, 164, .42); }
+  .seat.empty { border-style: dashed; opacity: .75; }
+  .seat-wind {
+    position: absolute; top: 7px; left: 8px; padding: 0 5px; border-radius: 999px;
+    background: rgba(230, 201, 122, .12); color: #dcc18a; font-size: 7px;
+  }
+  .seat .m-av { width: 40px; height: 40px; font-size: 15px; margin-top: 8px; }
+  .seat b { font-size: 9px; color: #eef3ee; }
+  .seat .st {
+    padding: 1px 6px; border-radius: 999px; background: rgba(139, 195, 157, .12);
+    color: #9fbbab; font-size: 7px;
+  }
+  .seat.ready .st { background: rgba(121, 212, 164, .16); color: #a9ebc8; }
+  .seat small { color: #8fa899; font-size: 7px; }
+  .seat .rate { color: #c9d9cf; font-size: 7px; }
+  .seat-empty-av {
+    display: grid; place-items: center; width: 40px; height: 40px; margin-top: 8px;
+    border: 1px dashed rgba(160, 200, 175, .38); border-radius: 50%; color: #7f9c8b; font-size: 18px;
+  }
+  .room-opts { display: grid; grid-template-columns: 1.2fr .8fr; gap: 10px; }
+  .toggle-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px;
+    margin-top: 6px; padding: 7px 9px; border: 1px solid rgba(136, 188, 155, .18);
+    border-radius: 7px; background: rgba(5, 22, 15, .34);
+  }
+  .toggle-row b { display: block; color: #e9f0ea; font-size: 8.5px; }
+  .toggle-row small { display: block; color: #8da899; font-size: 6.8px; line-height: 1.5; }
+  .sw {
+    position: relative; width: 26px; height: 14px; border-radius: 999px;
+    background: rgba(139, 195, 157, .25); border: 1px solid rgba(139, 195, 157, .3);
+  }
+  .sw::after {
+    content: ""; position: absolute; top: 1px; left: 1px; width: 10px; height: 10px;
+    border-radius: 50%; background: #c4d6cb;
+  }
+  .sw.on { background: rgba(230, 201, 122, .8); border-color: #e6c97a; }
+  .sw.on::after { left: 13px; background: #2a1e08; }
+  .rule-mini { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .rule-mini span {
+    padding: 2px 6px; border: 1px solid rgba(139, 195, 157, .2); border-radius: 999px;
+    color: #9db8a9; font-size: 6.5px;
+  }
+  .lobby-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin: 8px 0; }
+  .rec-mini { padding: 8px 9px; border: 1px solid rgba(139, 195, 157, .18); border-radius: 7px; background: rgba(5, 20, 13, .4); }
+  .rec-mini b { display: block; color: #d7e5dc; font-size: 8px; }
+  .rec-mini span { display: block; color: #9db7a8; font-size: 7px; }
+  .rec-mini small { color: #7f9c8b; font-size: 6.5px; }
+
+  /* ---------- table mock ---------- */
+  .felt-wrap { padding: 10px; background: #030a07; }
+  .felt {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px;
+    border: 2px solid rgba(191, 157, 77, .62);
+    background:
+      radial-gradient(ellipse at 50% 46%, #216248 0%, #154a35 42%, #0c2c20 72%, #061610 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 240, 190, .16), inset 0 0 70px rgba(0, 0, 0, .5);
+  }
+  .felt::before {
+    content: ""; position: absolute; inset: 12% 8% 18%; border: 1px solid rgba(163, 211, 176, .14); border-radius: 50%;
+  }
+  .felt .tile { width: 12px; height: 16px; font-size: 6.5px; }
+  .f-top { position: absolute; left: 50%; top: 5%; transform: translateX(-50%); display: flex; gap: 1px; }
+  .f-left { position: absolute; left: 7%; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 1px; }
+  .f-right { position: absolute; right: 7%; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 1px; }
+  .f-bottom { position: absolute; left: 7%; right: 7%; bottom: 2.5%; display: flex; justify-content: center; align-items: flex-end; gap: 1px; }
+  .f-bottom .tile { width: 18px; height: 24px; font-size: 9px; }
+  .f-bottom .drawn { margin-left: 5px; outline: 1px solid #e6c97a; }
+  .f-center {
+    position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); z-index: 4;
+    min-width: 92px; padding: 5px 10px; border: 1px solid rgba(230, 201, 122, .35);
+    border-radius: 8px; background: rgba(4, 18, 12, .62); text-align: center;
+  }
+  .f-center b { display: block; color: #f2dda9; font-size: 8px; letter-spacing: .04em; }
+  .f-center .dice { display: flex; justify-content: center; gap: 3px; margin: 3px 0; }
+  .f-center .dice i { display: grid; place-items: center; width: 11px; height: 11px; border-radius: 2px; background: #efe9d5; color: #24301f; font-style: normal; font-size: 7px; font-weight: 700; }
+  .f-center .timer { color: #8fe0b4; font-family: var(--mono); font-size: 11px; font-weight: 700; }
+  .f-center small { display: block; color: #a6c4b3; font-size: 6px; }
+  .f-river { position: absolute; display: grid; gap: 1px; }
+  .f-river.top { left: 50%; top: 23%; transform: translateX(-50%); grid-template-columns: repeat(6, 12px); }
+  .f-river.bottom { left: 50%; bottom: 24%; transform: translateX(-50%); grid-template-columns: repeat(6, 12px); }
+  .f-river.left { left: 16%; top: 47%; transform: translateY(-50%); grid-template-columns: repeat(3, 12px); }
+  .f-river.right { right: 16%; top: 47%; transform: translateY(-50%); grid-template-columns: repeat(3, 12px); }
+  .f-river .tile { width: 12px; height: 16px; font-size: 6px; }
+  .f-plate {
+    position: absolute; display: flex; align-items: center; gap: 4px; z-index: 5;
+    padding: 2px 6px 2px 2px; border: 1px solid rgba(230, 201, 122, .28); border-radius: 999px;
+    background: rgba(4, 16, 11, .7);
+  }
+  .f-plate .m-av { width: 16px; height: 16px; font-size: 7px; border-width: 1px; }
+  .f-plate b { display: block; color: #e9f0ea; font-size: 6.5px; line-height: 1.2; }
+  .f-plate small { display: block; color: #a8c3b3; font-size: 5.8px; line-height: 1.2; }
+  .f-plate.top { left: 50%; top: 1.6%; transform: translateX(-50%); }
+  .f-plate.left { left: 1%; top: 40%; }
+  .f-plate.right { right: 1%; top: 1.6%; }
+  .f-plate.bottom { left: 1%; bottom: 1.6%; }
+  .f-dora {
+    position: absolute; right: 6.5%; top: 6%; z-index: 5;
+    padding: 4px 6px; border: 1px solid rgba(139, 195, 157, .3); border-radius: 6px;
+    background: rgba(4, 16, 11, .7);
+  }
+  .f-dora .dr { display: flex; align-items: center; gap: 3px; margin: 1px 0; }
+  .f-dora .dr span { color: #d9c493; font-size: 5.5px; }
+  .f-dora .tile { width: 10px; height: 13px; font-size: 5px; }
+  .f-tools {
+    position: absolute; right: 1.2%; top: 28%; z-index: 6; display: flex; flex-direction: column; gap: 4px;
+  }
+  .f-tools i {
+    display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px;
+    border: 1px solid rgba(230, 201, 122, .35); background: rgba(5, 20, 14, .7);
+    color: #d8c08a; font-style: normal; font-size: 6px;
+  }
+  .f-actions { position: absolute; right: 13%; bottom: 25%; z-index: 6; display: flex; align-items: center; gap: 3px; }
+  .f-actions span {
+    padding: 3px 7px; border: 1px solid rgba(230, 201, 122, .5); border-radius: 999px;
+    background: rgba(5, 20, 14, .8); color: #f0dcab; font-size: 6.5px;
+  }
+  .f-actions span.gold { background: linear-gradient(135deg, #d9b763, #a9843a); color: #1a1205; font-weight: 800; }
+  .f-banner {
+    position: absolute; left: 50%; top: 2.2%; transform: translateX(-50%); z-index: 7;
+    display: flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 999px;
+    border: 1px solid rgba(230, 201, 122, .45); background: rgba(30, 22, 6, .86);
+    color: #f0dcab; font-size: 6px;
+  }
+  .f-banner em { color: #cdb27a; font-style: normal; }
+
+  /* ---------- settlement mock ---------- */
+  .modal-stage {
+    position: relative; display: grid; place-items: center; padding: 20px;
+    min-height: 360px;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(70, 130, 96, .22), transparent 55%),
+      linear-gradient(#082016, #040d09);
+  }
+  .modal-stage::before {
+    content: ""; position: absolute; inset: 0; background: rgba(1, 7, 4, .55);
+  }
+  .r-modal {
+    position: relative; z-index: 2; width: min(520px, 94%); padding: 16px 18px;
+    border: 1px solid rgba(218, 189, 111, .52); border-radius: 14px;
+    background: linear-gradient(160deg, #0e3023, #071a12);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+    text-align: center;
+  }
+  .r-kicker { color: #e8d3a0; font-size: 7.5px; font-weight: 800; letter-spacing: .18em; }
+  .r-modal h4 { margin: 4px 0 8px; font-family: Georgia, "Songti SC", serif; font-size: 20px; font-weight: 600; }
+  .limit-badge {
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px;
+    padding: 3px 10px; border: 1px solid rgba(143, 199, 238, .5); border-radius: 999px;
+    background: rgba(40, 90, 120, .28); color: #b9e0f7; font-size: 7px;
+  }
+  .limit-badge strong { font-size: 10px; color: #d9f0ff; }
+  .dora-reveal {
+    margin: 0 auto 8px; padding: 6px 9px; border: 1px solid rgba(179, 157, 240, .4);
+    border-radius: 8px; background: rgba(52, 40, 88, .3); text-align: left;
+  }
+  .dora-reveal .dh { display: flex; justify-content: space-between; color: #d8cdf5; font-size: 6.5px; margin-bottom: 4px; }
+  .dora-pairs { display: flex; gap: 10px; }
+  .dora-pair { display: flex; align-items: center; gap: 3px; }
+  .dora-pair i { color: #b49ce8; font-style: normal; font-size: 7px; }
+  .win-hand { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; margin: 6px 0; }
+  .win-hand .tile { width: 20px; height: 27px; font-size: 10px; }
+  .yaku-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 7px 0; }
+  .yaku-list span {
+    padding: 2px 7px; border: 1px solid rgba(230, 201, 122, .25); border-radius: 999px;
+    background: rgba(230, 201, 122, .06); color: #e5d3a3; font-size: 6.5px;
+  }
+  .yaku-list em { color: #f5e7c2; font-style: normal; }
+  .win-total {
+    display: flex; justify-content: center; align-items: baseline; gap: 10px; margin: 6px 0 8px;
+  }
+  .win-total b { color: #f5e3b6; font-family: Georgia, serif; font-size: 16px; }
+  .win-total span { color: #9fd6b7; font-size: 8px; }
+  .flow {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+    padding: 7px 9px; border: 1px solid rgba(139, 195, 157, .2); border-radius: 8px;
+    background: rgba(4, 18, 12, .45);
+  }
+  .flow-side { text-align: left; }
+  .flow-side h6 { margin: 0 0 3px; color: #8fb3a0; font-size: 6px; font-weight: 600; }
+  .flow-row { display: flex; align-items: center; gap: 4px; margin: 2px 0; font-size: 6.5px; color: #d4e3da; }
+  .flow-row .m-av { width: 12px; height: 12px; font-size: 5px; }
+  .flow-row em { margin-left: auto; color: #ef9f98; font-style: normal; }
+  .flow-side.recv .flow-row em { color: #98e0b6; }
+  .flow-ar { color: #d9c18a; font-size: 8px; }
+  .r-note { margin: 6px 0 0; color: #93ac9d; font-size: 6.5px; line-height: 1.6; }
+  .close-status {
+    margin-top: 8px; padding: 6px 9px; border: 1px solid rgba(139, 195, 157, .2); border-radius: 7px;
+    background: rgba(4, 18, 12, .45); text-align: left;
+  }
+  .close-head { display: flex; justify-content: space-between; color: #bcd3c5; font-size: 6.5px; margin-bottom: 3px; }
+  .close-head b { color: #e9d6a7; }
+  .close-seats { display: flex; flex-wrap: wrap; gap: 3px; }
+  .close-seats span {
+    padding: 1px 5px; border: 1px solid rgba(139, 195, 157, .22); border-radius: 999px;
+    color: #8fa89a; font-size: 5.5px;
+  }
+  .close-seats span.closed { border-color: rgba(121, 212, 164, .5); color: #a9ebc8; background: rgba(121, 212, 164, .12); }
+  .close-timer { display: block; margin-top: 3px; color: #d9c18a; font-size: 6px; }
+  .r-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 8px; }
+  .scroll-hint { margin-top: 5px; color: #7f9a8b; font-size: 5.5px; }
+
+  /* ranking mock */
+  .rank-list { display: grid; gap: 3px; }
+  .rank-row {
+    display: grid; grid-template-columns: 20px 18px minmax(0, 1fr) auto;
+    align-items: center; gap: 6px; padding: 4px 6px; border-bottom: 1px solid rgba(255, 255, 255, .06);
+    font-size: 7px;
+  }
+  .rank-row.win { border: 1px solid rgba(230, 201, 122, .4); border-radius: 6px; background: rgba(230, 201, 122, .08); }
+  .rank-row > b { color: #d8c28b; font-family: Georgia, serif; font-size: 9px; text-align: center; }
+  .rank-row .m-av { width: 16px; height: 16px; font-size: 6px; }
+  .rank-row .nm b { display: block; color: #eef3ee; font-size: 7px; }
+  .rank-row .nm small { display: block; color: #8fa89a; font-size: 5.8px; }
+  .rank-row > em { font-style: normal; color: #f0dcaa; font-size: 8px; }
+
+  /* profile mock */
+  .prof3 { display: grid; grid-template-columns: .92fr 1.08fr; grid-template-rows: auto auto; gap: 7px; }
+  .prof3 > :nth-child(1) { grid-column: 1; grid-row: 1; }
+  .prof3 > :nth-child(3) { grid-column: 1; grid-row: 2; }
+  .prof3 > :nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+  .stat-line { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .stat-line span { padding: 2px 5px; border-radius: 4px; background: rgba(139, 195, 157, .1); color: #a8c3b3; font-size: 6px; }
+  .stat-line b { color: #f0dcaa; }
+  .career-big { display: flex; align-items: baseline; gap: 6px; margin-top: 3px; }
+  .career-big b { color: #b8d8ff; font-family: Georgia, serif; font-size: 14px; }
+  .career-big strong { color: #f3e4bd; font-size: 13px; }
+  .tabs { display: flex; gap: 3px; margin-bottom: 5px; }
+  .tabs span { padding: 2px 6px; border-radius: 4px; background: rgba(139, 195, 157, .12); color: #9db8a9; font-size: 6px; }
+  .tabs span.on { background: rgba(230, 201, 122, .2); color: #f0dcaa; }
+  .season-hist { display: grid; gap: 2px; margin-top: 5px; }
+  .season-hist span { display: grid; grid-template-columns: auto auto 1fr; gap: 5px; font-size: 5.8px; color: #8fa89a; }
+  .season-hist b { color: #cfdcd4; }
+  .season-hist em { color: #9fe0ba; font-style: normal; }
+  .museum-chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+  .museum-chips span { padding: 1px 5px; border: 1px solid rgba(231, 189, 98, .28); border-radius: 4px; background: rgba(231, 189, 98, .08); color: #e6d3a5; font-size: 5.8px; }
+  .museum-chips b { margin-left: 3px; color: #f5d99a; }
+  .museum-rec { margin-top: 5px; padding: 5px 6px; border: 1px solid rgba(139, 195, 157, .18); border-radius: 6px; background: rgba(4, 18, 12, .4); }
+  .museum-rec header { display: flex; justify-content: space-between; color: #8fa89a; font-size: 5.5px; }
+  .museum-rec .tiles { margin-top: 3px; }
+  .museum-rec .tile { width: 11px; height: 15px; font-size: 5.5px; }
+  .friend-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .friend-row b { display: block; color: #e7efe9; font-size: 6.5px; }
+  .friend-row small { display: block; color: #8fa89a; font-size: 5.5px; }
+  .chat-bub { max-width: 90%; margin-top: 3px; padding: 3px 5px; border-radius: 4px; background: rgba(255,255,255,.07); color: #c8d8cf; font-size: 5.5px; }
+  .chat-bub.out { margin-left: auto; background: rgba(231,189,98,.14); color: #eddcb9; }
+
+  /* study mock */
+  .study-grid { display: grid; grid-template-columns: 1.45fr .72fr; gap: 8px; align-items: start; }
+  .preview-box { padding: 9px 10px; }
+  .preview-tiles { display: flex; flex-wrap: wrap; gap: 2px; min-height: 34px; margin: 5px 0; padding: 5px; border: 1px dashed rgba(139, 195, 157, .22); border-radius: 6px; }
+  .preview-tiles .tile { width: 17px; height: 23px; font-size: 8px; }
+  .result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin-top: 5px; }
+  .result-grid div { padding: 4px 5px; border: 1px solid rgba(139, 195, 157, .18); border-radius: 5px; background: rgba(4, 18, 12, .4); }
+  .result-grid span { display: block; color: #8fa89a; font-size: 5.5px; }
+  .result-grid b { display: block; color: #f0dcaa; font-size: 7px; }
+  .yaku-card-m {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px; align-items: center;
+    padding: 4px 6px; border: 1px solid rgba(136, 188, 155, .18); border-radius: 5px;
+    background: rgba(6, 20, 14, .45);
+  }
+  .yaku-card-m.sel { border-color: rgba(230, 201, 122, .45); background: rgba(230, 201, 122, .07); }
+  .yaku-card-m b { color: #e6eee8; font-size: 6.5px; }
+  .yaku-card-m small { display: block; color: #8fa89a; font-size: 5.2px; }
+  .yaku-card-m .han { color: #e7d3a0; font-size: 5.5px; }
+  .yaku-card-m button {
+    padding: 1px 4px; border: 1px solid rgba(139, 195, 157, .25); border-radius: 3px;
+    background: transparent; color: #a9c6b7; font-size: 5px;
+  }
+  .catalog-m { display: grid; gap: 3px; max-height: 250px; overflow: hidden; margin-top: 4px; }
+
+  /* rules mock */
+  .rank-ref { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .rank-ref-row {
+    display: flex; gap: 6px; padding: 4px 6px; border: 1px solid rgba(139, 195, 157, .16);
+    border-radius: 5px; background: rgba(4, 18, 12, .35); font-size: 6px;
+  }
+  .rank-ref-row b { color: #e7d3a0; flex: 0 0 auto; }
+  .rank-ref-row span { color: #9db8a9; }
+  .rank-ref-row.tone-white b { color: #dfe8e2; }
+  .rank-ref-row.tone-green b { color: #8fe0b4; }
+  .rank-ref-row.tone-blue b { color: #9fd0f0; }
+  .rank-ref-row.tone-purple b { color: #c3b2f5; }
+  .rank-ref-row.tone-gold b { color: #f0d17e; }
+  .rank-ref-row.tone-red b { color: #f0a49c; }
+  .formula-box { margin-top: 6px; padding: 6px 8px; border: 1px solid rgba(230, 201, 122, .3); border-radius: 6px; background: rgba(230, 201, 122, .06); }
+  .formula-box b { display: block; color: #f0e0b6; font-family: var(--mono); font-size: 6.5px; }
+  .formula-box span { display: block; color: #a4bdae; font-size: 5.8px; margin-top: 2px; }
+  .rule-grid-m { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+  .rule-grid-m section { padding: 7px 8px; border: 1px solid rgba(139, 195, 157, .18); border-radius: 6px; background: rgba(6, 20, 14, .4); }
+  .rule-grid-m h6 { margin: 0 0 3px; color: #e7d3a0; font-size: 7px; }
+  .rule-grid-m p { margin: 1px 0; color: #9db8a9; font-size: 5.8px; line-height: 1.5; }
+
+  /* drawers */
+  .drawer-stage { position: relative; display: flex; justify-content: flex-end; min-height: 240px; background: #050f0a; }
+  .drawer-stage .table-ghost { position: absolute; inset: 0; opacity: .5; }
+  .drawer-m {
+    position: relative; z-index: 2; width: 48%; min-width: 230px; padding: 10px 12px;
+    border-left: 1px solid rgba(230, 201, 122, .4); background: rgba(5, 20, 14, .97);
+    box-shadow: -20px 0 50px rgba(0,0,0,.5);
+  }
+  .drawer-m h6 { margin: 0 0 6px; color: var(--gold); font-family: Georgia, serif; font-size: 10px; }
+  .drawer-m p { margin: 2px 0; color: #9db8a9; font-size: 6px; line-height: 1.6; }
+  .drawer-m .score-line { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.07); color: #c7d8cf; font-size: 6px; }
+  .drawer-m .score-line b { color: #f0dcaa; }
+  .chat-line { margin: 3px 0; padding: 3px 5px; border-radius: 4px; background: rgba(255,255,255,.06); color: #c9d9d0; font-size: 5.8px; }
+  .golden-m { position: relative; z-index: 2; margin: 14px auto; width: 86%; padding: 10px; border: 1px solid rgba(230, 201, 122, .45); border-radius: 10px; background: #0b2419; }
+  .golden-m h6 { margin: 0 0 5px; color: #f0d17e; font-size: 9px; }
+  .golden-row { display: flex; gap: 2px; flex-wrap: wrap; margin-bottom: 6px; }
+  .golden-row .tile { width: 16px; height: 22px; font-size: 7px; }
+
+  /* phone landscape frame */
+  .devices { display: grid; gap: 16px; }
+  .device {
+    padding: 8px; border: 1px solid rgba(180, 205, 190, .3); border-radius: 18px;
+    background: linear-gradient(#16201b, #0a110d);
+    box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  }
+  .device .felt { aspect-ratio: 568 / 320; border-radius: 10px; }
+  .device.wide .felt { aspect-ratio: 844 / 390; }
+  .device .felt .tile { width: 10px; height: 13px; font-size: 5.5px; }
+  .device .f-bottom .tile { width: 14px; height: 18px; font-size: 7px; }
+  .device .f-river .tile { width: 9px; height: 12px; font-size: 4.5px; }
+  .device .f-river.top, .device .f-river.bottom { grid-template-columns: repeat(6, 9px); }
+  .device .f-river.left, .device .f-river.right { grid-template-columns: repeat(3, 9px); }
+  .device .f-center { min-width: 70px; padding: 3px 6px; }
+  .device .f-center b { font-size: 6px; }
+  .device .f-center .timer { font-size: 8px; }
+  .device .f-plate { padding: 1px 4px 1px 1px; }
+  .device .f-plate .m-av { width: 12px; height: 12px; font-size: 5px; }
+  .device .f-plate b { font-size: 5px; }
+  .device .f-plate small { font-size: 4.5px; }
+  .device .f-tools { top: 30%; gap: 2px; }
+  .device .f-tools i { width: 14px; height: 14px; font-size: 4.5px; }
+  .device-label { display: flex; justify-content: space-between; margin-bottom: 7px; padding: 0 4px; color: #90ab9c; font-size: 10px; }
+  .device-label b { color: #e7d3a0; font-family: var(--mono); font-size: 10px; }
+
+  /* misc */
+  .kbd { padding: 1px 5px; border: 1px solid rgba(139,195,157,.3); border-radius: 4px; font-family: var(--mono); font-size: 10px; color: #d6e6dc; }
+  .bignum { color: var(--gold); font-family: Georgia, serif; }
+  footer.foot { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); color: #7f9a8b; font-size: 11px; line-height: 1.8; }
+  footer.foot b { color: #b9cfc2; }
+
+  @media (max-width: 980px) {
+    html { scroll-padding-top: 56px; }
+    .layout { display: block; }
+    .toc {
+      position: sticky; top: 0; z-index: 40; height: auto; width: 100%;
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px; overflow-x: auto; overflow-y: hidden;
+      border-right: 0; border-bottom: 1px solid var(--line);
+      background: #071610; backdrop-filter: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .28);
+    }
+    .toc-brand, .toc-foot { display: none; }
+    .toc nav { display: flex; gap: 4px; }
+    .toc a { flex: 0 0 auto; padding: 4px 8px; border-left: 0; border-bottom: 2px solid transparent; font-size: 11px; }
+    .toc a.active { border-left: 0; border-bottom-color: var(--gold); }
+    .toc a i { display: none; }
+    .doc { padding: 0 14px 60px; }
+    .cover { margin-top: 14px; padding: 22px; border-radius: 16px; }
+    .cols2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .mb { padding: 12px; }
+    .hero-mock { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+    .hero-mock h4 { font-size: 24px; }
+    .hero-card { transform: none; }
+    .mh-status { display: none; }
+    .mh-nav span { padding: 4px 6px; font-size: 8px; }
+    .mh-profile span { display: none; }
+    .seats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .room-opts, .study-grid { grid-template-columns: 1fr; }
+    .prof3 { display: grid; grid-template-columns: 1fr; grid-template-rows: none; }
+    .prof3 > :nth-child(n) { grid-column: 1; grid-row: auto; }
+    .facts td:first-child { width: auto; }
+    .facts td:nth-child(3) { font-size: 9.5px; }
+  }
+  @media (max-width: 560px) {
+    .mh-nav { display: none; }
+    .rank-ref { grid-template-columns: 1fr; }
+    .rule-grid-m { grid-template-columns: 1fr; }
+    .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="toc" id="toc">
+    <div class="toc-brand">
+      <span class="toc-mark">雀</span>
+      <span><b>页面布局说明</b><small>VISUAL SPEC</small></span>
+    </div>
+    <nav>
+      <a href="#map"><i>01</i>页面地图与全局框架</a>
+      <a href="#lobby"><i>02</i>大厅</a>
+      <a href="#room"><i>03</i>房间</a>
+      <a href="#table"><i>04</i>对局牌桌</a>
+      <a href="#round"><i>05</i>本局结算弹层</a>
+      <a href="#match"><i>06</i>房间结算弹层</a>
+      <a href="#replay"><i>07</i>对局复盘</a>
+      <a href="#history"><i>08</i>历史对局</a>
+      <a href="#leaderboard"><i>09</i>排行榜</a>
+      <a href="#profile"><i>10</i>个人资料</a>
+      <a href="#study"><i>11</i>役种实验室</a>
+      <a href="#rules"><i>12</i>规则页</a>
+      <a href="#modal"><i>13</i>资料编辑弹窗</a>
+      <a href="#drawers"><i>14</i>局内抽屉与浮层</a>
+      <a href="#responsive"><i>15</i>响应式与横屏</a>
+      <a href="#states"><i>16</i>交互状态与验收点</a>
+    </nav>
+    <div class="toc-foot">
+      依据当前源码生成<br>
+      <b>app.js · styles.css · index.html</b><br>
+      2026-11-23
+    </div>
+  </aside>
+
+  <div class="doc">
+    <div class="doc-inner">
+      <header class="cover">
+        <div class="eyebrow">RIICHI MAHJONG · PAGE-BY-PAGE VISUAL SPEC</div>
+        <h1>全部页面<br><em>详细布局方案</em></h1>
+        <p>每个页面都配一张按当前源码还原的缩略界面图，标出区块位置、内容示例、尺寸与响应式规则，便于直接判断“打开后应该长什么样”。示意图中的文案、按钮、座位数、牌数与源码保持一致，图像资源用等效色块表示。</p>
+        <div class="cover-tags">
+          <span>9 个路由页面</span>
+          <span>4 类结算/编辑弹层</span>
+          <span>3 类局内抽屉</span>
+          <span>桌面 + 手机横屏</span>
+        </div>
+        <div class="cover-note">
+          <span>渲染入口 <b>renderShell()</b></span>
+          <span>样式文件 <b>styles.css</b></span>
+          <span>设计基调 <b>深墨绿 + 暖金</b></span>
+          <span>正文 <b>最大 1120px</b></span>
+        </div>
+      </header>
+
+      <main>
+        <section class="chapter" id="map">
+          <div class="chapter-head">
+            <div class="chapter-num">01</div>
+            <div>
+              <h2>页面地图与全局框架</h2>
+              <p>所有页面共用一个粘性页头；8 个主要视图由 <code>state.page</code> 切换，对局与复盘是全屏固定层。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">.app-header</span>
+            <span class="chip">sticky · z-index 30</span>
+            <span class="chip">min-height 64px</span>
+            <span class="chip">7 个导航标签</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>深墨绿横幅，左侧圆形“雀”字标与“雀局 / 四人立直麻将”，中间七个等距导航标签，右侧当前玩家头像胶囊，最右是带绿点的联机状态；下方内容区铺满宽度，只有账号类页面收窄到 1180px。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>riichi-mahjong · 全局页头</span><em>renderNav()</em></div>
+            <div class="mock">
+              <div class="mh">
+                <div class="mh-brand">
+                  <b>雀</b>
+                  <span><b>雀局</b><small>四人立直麻将</small></span>
+                </div>
+                <div class="mh-nav">
+                  <span class="on">大厅</span><span>房间</span><span>历史对局</span><span>排行榜</span><span>个人信息</span><span>役种模拟</span><span>规则</span>
+                </div>
+                <div class="mh-profile"><span class="m-av">夏</span><span><b>夏岳洋</b><small>编辑资料</small></span></div>
+                <div class="mh-status"><i></i>服务端权威联机</div>
+              </div>
+              <div class="mb">
+                <div class="gh">
+                  <div class="route-flow">
+                    <span class="rc gold">大厅 lobby</span><span class="ar">→</span>
+                    <span class="rc">房间 room</span><span class="ar">→</span>
+                    <span class="rc">牌桌 table</span><span class="ar">→</span>
+                    <span class="rc">本局结算</span><span class="ar">→</span>
+                    <span class="rc">房间结算</span><span class="ar">→</span>
+                    <span class="rc gold">返回房间</span>
+                  </div>
+                  <div class="route-flow">
+                    <span class="rc">历史对局 history</span><span class="ar">→</span>
+                    <span class="rc">复盘 replay</span>
+                    <span class="muted" style="margin:0 8px">｜</span>
+                    <span class="rc">排行榜 leaderboard</span><span class="ar">→</span>
+                    <span class="rc">玩家资料弹窗</span>
+                    <span class="muted" style="margin:0 8px">｜</span>
+                    <span class="rc">个人资料 profile</span>
+                    <span class="muted" style="margin:0 8px">｜</span>
+                    <span class="rc">役种模拟 study</span>
+                    <span class="muted" style="margin:0 8px">｜</span>
+                    <span class="rc">规则 rules</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>品牌区</b>圆形描边“雀”字标 + 两行品牌名；点击回大厅，在房间内被锁定。</span></div>
+            <div><span class="n">2</span><span><b>主导航</b>大厅 / 房间 / 历史对局 / 排行榜 / 个人信息 / 役种模拟 / 规则；当前页用金色文字和底部金条标记，房间进行中除“房间”外全部置灰。</span></div>
+            <div><span class="n">3</span><span><b>玩家胶囊</b>圆形头像 + 昵称 + “编辑资料”，点击打开资料编辑弹窗；窄屏只保留头像。</span></div>
+            <div><span class="n">4</span><span><b>联机状态</b>绿点 + “服务端权威联机”；本地模式显示“本地训练模式”，≤760px 隐藏。</span></div>
+            <div><span class="n">5</span><span><b>路由分支</b>主线是大厅→房间→牌桌→结算；历史、排行榜、个人资料、役种、规则为并列入口，复盘只从历史记录进入。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>页头</td><td>品牌、7 个导航、玩家胶囊、联机状态</td><td><code>sticky top:0 z-30</code>，<code>min-height:64px</code>，左右 <code>clamp(16px,3vw,48px)</code>，底部金色分隔线，18px 背景模糊</td></tr>
+            <tr><td>主内容</td><td>由 <code>renderShell()</code> 按 <code>state.page</code> 返回</td><td>大厅/房间/役种/规则为全宽 + <code>clamp(20px,3vw,42px)</code> 内边距；账号页 <code>min(1180px,100%-24px)</code> 居中</td></tr>
+            <tr><td>全屏页</td><td>牌桌与复盘</td><td><code>position:fixed inset:0 height:100dvh overflow:hidden</code>，不出现页面滚动条</td></tr>
+            <tr><td>窄屏</td><td>导航横向滚动</td><td>≤760px：页头 54px，品牌副标题隐藏，导航可左右滑动，状态隐藏</td></tr>
+          </table>
+        </section>
+
+        <section class="chapter" id="lobby">
+          <div class="chapter-head">
+            <div class="chapter-num">02</div>
+            <div>
+              <h2>大厅</h2>
+              <p>品牌落地页兼开局入口：上方是匹配/续局提示与主视觉，下方是模式选择。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">state.page = lobby</span>
+            <span class="chip">renderLobbyPage()</span>
+            <span class="chip">.lobby-page</span>
+            <span class="chip">Hero 2 列</span>
+            <span class="chip">最小高度 510px</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>进入即看到一张左右分栏的大 Hero：左边是大字号口号“东风起手，打到最后一位。”和金色按钮，右边是一张微微倾斜的牌桌预览卡。Hero 下方是一整块“对局模式”，列出四人联机与役种实验室两张横向卡片。联机排队或存在未结束牌局时，Hero 上方会先出现一条提示条。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>localhost · 大厅</span><em>lobby</em></div>
+            <div class="mock">
+              <div class="mh">
+                <div class="mh-brand"><b>雀</b><span><b>雀局</b><small>四人立直麻将</small></span></div>
+                <div class="mh-nav"><span class="on">大厅</span><span>房间</span><span>历史对局</span><span>排行榜</span><span>个人信息</span><span>役种模拟</span><span>规则</span></div>
+                <div class="mh-profile"><span class="m-av">夏</span><span><b>夏岳洋</b><small>编辑资料</small></span></div>
+                <div class="mh-status"><i></i>服务端权威联机</div>
+              </div>
+              <div class="mb">
+                <div class="mmq">
+                  <b>纯顺序匹配中</b><span>2 / 4</span><span>4 人按入队顺序成桌，等满 30 秒服务端补位开局</span><strong>28s</strong>
+                  <span class="m-btn ghost">取消匹配</span>
+                </div>
+                <div class="resume">
+                  <span class="re-mark">继续</span>
+                  <span><b>房间 4F7K2Q</b><small>东二局 · 1本场 · 4 人 · 退出大厅后仍会继续计时</small></span>
+                  <span class="m-btn gold">继续牌局</span>
+                </div>
+
+                <div class="hero-mock">
+                  <div>
+                    <div class="m-eyebrow">FOUR PLAYER · RIICHI MAHJONG</div>
+                    <h4>东风起手，<br><em>打到最后一位。</em></h4>
+                    <p>服务端负责发牌、隐藏手牌、动作校验、超时与重连。四家准备后开局，退出大厅也会继续计时。</p>
+                    <div class="hero-actions">
+                      <span class="m-btn gold lg">排位匹配</span>
+                      <span class="m-btn gold lg">创建房间</span>
+                      <span class="join-form"><span class="m-input">输入 6 位房间号</span><span class="m-btn">加入联机房间</span></span>
+                    </div>
+                  </div>
+                  <div class="hero-card">
+                    <div class="hero-round">东一局 · 0本场</div>
+                    <div class="hero-felt">
+                      <div class="hf-side top">
+                        <span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span>
+                      </div>
+                      <div class="hf-side left"><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span></div>
+                      <div class="hf-side right"><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span></div>
+                      <div class="hf-center"><b>東一局</b><small>剩余 69 张</small></div>
+                      <div class="hf-hand">
+                        <span class="tile">一</span><span class="tile">二</span><span class="tile">三</span><span class="tile">四</span><span class="tile">五</span><span class="tile red">中</span><span class="tile">六</span><span class="tile">七</span><span class="tile">八</span><span class="tile">九</span><span class="tile">東</span><span class="tile">南</span><span class="tile gold">白</span>
+                      </div>
+                    </div>
+                    <div class="hero-cap"><span>跨设备四人联机</span><span>完整东南战</span><span>服务端权威</span></div>
+                  </div>
+                </div>
+
+                <div class="m-card" style="margin-top:10px">
+                  <div class="m-h"><b>对局模式</b><small>真实跨设备联机；房主也可补人机等待其他玩家。所有动作由服务端校验。</small></div>
+                  <div class="mode-list">
+                    <div class="mode-item active">
+                      <span class="mode-icon">东南</span>
+                      <span><b>四人联机立直麻将</b><small>输入房间号即可从另一台设备加入；支持断线重连、15 秒决策和连续两次超时托管。</small></span>
+                      <span class="ar">→</span>
+                    </div>
+                    <div class="mode-item">
+                      <span class="mode-icon">役</span>
+                      <span><b>役种牌型实验室</b><small>选择多个役种，由判断引擎生成完整和牌并检测冲突。</small></span>
+                      <span class="ar">→</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>匹配队列条</b>仅排队时出现。左侧“纯顺序匹配中”，中间显示顺位/人数与规则说明，右侧为剩余秒数（真实倒计时）和“取消匹配”。≤900px 隐藏说明文字。</span></div>
+            <div><span class="n">2</span><span><b>续局卡</b>存在未结束房间时出现。“继续”圆标 + 房间号、当前局数/本场/人数 + 金色“继续牌局”或“返回房间”。</span></div>
+            <div><span class="n">3</span><span><b>Hero 左栏</b>全大写小标 → 两行大标题（第二行金色）→ 两句说明 → 主按钮组：排位匹配、创建房间、房间号输入 + 加入。</span></div>
+            <div><span class="n">4</span><span><b>牌桌预览卡</b>深色描边卡，左上悬浮“东一局 · 0本场”，中间是俯视牌桌缩略图，底部一行三个标签（联机 / 完整东南战 / 服务端权威）。桌面端带 -2° 的轻微 3D 倾斜。</span></div>
+            <div><span class="n">5</span><span><b>模式列表</b>两张横向卡：当前生效的四人联机卡为金色描边高亮，右侧箭头；第二张进入役种实验室。</span></div>
+            <div><span class="n">6</span><span><b>层级</b>匹配条与续局卡在 Hero 之前，Hero 与模式列表依次堆叠；窄屏时 Hero 自动变为单列。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>页面容器</td><td>匹配条 → 续局卡 → Hero → 模式面板</td><td><code>.lobby-page</code> 全宽，内边距 <code>clamp(20px,3vw,42px)</code>，底部额外 70px</td></tr>
+            <tr><td>Hero</td><td>左文右图</td><td><code>grid-template-columns: minmax(340px,1fr) minmax(460px,1.18fr)</code>；<code>gap clamp(28px,5vw,80px)</code>；<code>min-height 510px</code>；<code>padding clamp(26px,4vw,66px)</code>；圆角 24px</td></tr>
+            <tr><td>标题</td><td>“东风起手，/ 打到最后一位。”</td><td>字号 <code>clamp(42px,5.2vw,76px)</code>，行高 1.03，衬线体；第二行暖金色</td></tr>
+            <tr><td>按钮组</td><td>排位匹配 / 创建房间 / 房号加入</td><td>横向自动换行，金色主按钮 + 深绿描边次按钮；房号输入 <code>maxlength=6</code>，数字键盘</td></tr>
+            <tr><td>模式面板</td><td>两张模式卡</td><td>单列网格，<code>lobby-grid-single</code>；卡片三列：方形图标 / 文段 / 箭头</td></tr>
+            <tr><td>断点</td><td>1000px 以下、760px 以下</td><td>≤1100px Hero 与模式区变单列、取消倾斜；≤760px 页面内边距 12px，标题 36px</td></tr>
+          </table>
+
+          <div class="note gold"><b>状态差异</b>
+            <ul>
+              <li><b>未排队：</b>最上方只显示续局卡（如有）与 Hero。</li>
+              <li><b>排队中：</b>出现蓝色调匹配条，秒数逐秒递减，0 秒后服务端补位并直接建桌。</li>
+              <li><b>有进行中牌局：</b>续局卡显示“继续牌局”；只有房间无牌局时显示“返回房间”。</li>
+              <li><b>无续局：</b>续局卡整块不渲染，Hero 上移。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="chapter" id="room">
+          <div class="chapter-head">
+            <div class="chapter-num">03</div>
+            <div>
+              <h2>房间</h2>
+              <p>四席就位与规则设置页：上排四个座位卡，下排“房间设置 / 座位与开局”两栏。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">state.page = room</span>
+            <span class="chip">renderRoomPage()</span>
+            <span class="chip">四席 4 列</span>
+            <span class="chip">设置 1.2fr / 0.8fr</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>顶部一行标题“房间 4F7K2Q”和“复制房间号 / 退出房间”，其下并排四张座位卡（东家是自己、其余为玩家或“等待玩家”）。再往下左宽右窄：左边是三个开关与番数下拉，右边是“添加人机 / 补满三人机 / 准备 / 开始对局”和一条房间记录。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>localhost · 房间</span><em>room</em></div>
+            <div class="mock">
+              <div class="mh">
+                <div class="mh-brand"><b>雀</b><span><b>雀局</b><small>四人立直麻将</small></span></div>
+                <div class="mh-nav"><span>大厅</span><span class="on">房间</span><span>历史对局</span><span>排行榜</span><span>个人信息</span><span>役种模拟</span><span>规则</span></div>
+                <div class="mh-profile"><span class="m-av">夏</span><span><b>夏岳洋</b><small>编辑资料</small></span></div>
+                <div class="mh-status"><i></i>服务端权威联机</div>
+              </div>
+              <div class="mb">
+                <div class="m-ph">
+                  <div>
+                    <div class="m-eyebrow">ROOM LOBBY</div>
+                    <h3>房间 <b style="color:#e6c97a;font-size:22px;letter-spacing:.08em">4F7K2Q</b></h3>
+                    <p>房主可补三人机并设置额外番缚模式。设置只在开局前生效。</p>
+                  </div>
+                  <div class="m-row"><span class="m-btn">复制房间号</span><span class="m-btn danger">退出房间</span></div>
+                </div>
+
+                <div class="seats">
+                  <div class="seat ready">
+                    <span class="seat-wind">东家</span>
+                    <span class="m-av">夏</span>
+                    <b>夏岳洋</b>
+                    <span class="st">已准备</span>
+                    <small>在线 · 25000 点</small>
+                    <span class="rate">胜率 42.1%</span>
+                  </div>
+                  <div class="seat">
+                    <span class="seat-wind">南家</span>
+                    <span class="m-av green">岚</span>
+                    <b>阿岚</b>
+                    <span class="st">未准备</span>
+                    <small>在线 · 25000 点</small>
+                    <span class="rate">胜率 38.7%</span>
+                  </div>
+                  <div class="seat">
+                    <span class="seat-wind">西家</span>
+                    <span class="m-av blue">机</span>
+                    <b>守门员-西</b>
+                    <span class="st">已准备</span>
+                    <small>人机 · 25000 点</small>
+                    <span class="rate">胜率 33.2%</span>
+                  </div>
+                  <div class="seat empty">
+                    <span class="seat-wind">北家</span>
+                    <span class="seat-empty-av">+</span>
+                    <b>等待玩家</b>
+                    <span class="st">当前版本可补人机</span>
+                    <small>&nbsp;</small>
+                    <span class="rate">&nbsp;</span>
+                  </div>
+                </div>
+
+                <div class="room-opts">
+                  <div class="m-card">
+                    <div class="m-h"><b>房间设置</b><small>默认按标准规则，无最低番数限制。</small></div>
+                    <div class="toggle-row">
+                      <span><b>和了止</b><small>南四或西四庄家和牌后达到一位且至少 30000 点，立即结算。</small></span>
+                      <span class="sw on"></span>
+                    </div>
+                    <div class="toggle-row">
+                      <span><b>金手指</b><small>轮到自己出牌时可把一张手牌换成牌墙中剩余的任意一张，每巡一次。</small></span>
+                      <span class="sw"></span>
+                    </div>
+                    <div class="toggle-row">
+                      <span><b>番缚模式</b><small>开启后，低于设定番数的和牌不能成立。</small></span>
+                      <span class="sw on"></span>
+                    </div>
+                    <div class="toggle-row">
+                      <span><b>最低和牌番数</b><small>可设置 2–13 番；宝牌计入番缚。</small></span>
+                      <span class="m-btn sm">3 番</span>
+                    </div>
+                    <div class="rule-mini"><span>25000 点起手</span><span>东南连打</span><span>30000 点西入线</span><span>和了止</span><span>头跳</span></div>
+                  </div>
+                  <div class="m-card">
+                    <div class="m-h"><b>座位与开局</b><small>四家已就位，等待全部准备。</small></div>
+                    <div class="lobby-btns">
+                      <span class="m-btn" style="justify-content:center;opacity:.5">添加人机</span>
+                      <span class="m-btn" style="justify-content:center;opacity:.5">补满三人机</span>
+                      <span class="m-btn" style="justify-content:center">取消准备</span>
+                      <span class="m-btn gold" style="justify-content:center;opacity:.55">等待准备 · 3/4</span>
+                    </div>
+                    <div class="rec-mini">
+                      <b>房间记录</b>
+                      <span>阿岚 已准备</span>
+                      <small>2026-11-23 05:42:18</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>页头标题</b>“ROOM LOBBY”小标 + “房间 + 6 位房号”；右侧两个按钮在窄屏会换到标题下方。</span></div>
+            <div><span class="n">2</span><span><b>座位四列</b>东/南/西/北四张等宽卡。左上角风位胶囊，中央圆形头像，昵称、准备状态、在线/人机标记与 25000 点、胜率。已经准备的卡片边框转为绿色。</span></div>
+            <div><span class="n">3</span><span><b>空座位</b>虚线边框 + 加号圆 + “等待玩家 / 当前版本可补人机”，整体降低透明度。</span></div>
+            <div><span class="n">4</span><span><b>房间设置</b>左侧较宽列：三个开关行（和了止、金手指、番缚）加一行番数选择，底部五枚规则摘要标签。</span></div>
+            <div><span class="n">5</span><span><b>座位与开局</b>右侧较窄列：2×2 按钮（添加人机、补满三人机、准备/取消准备、开始对局），下方房间记录只显示最新一条事件与时间。</span></div>
+            <div><span class="n">6</span><span><b>按钮状态</b>人未满时“开始对局”禁用；四人齐但未全准备时按钮文案变为“等待准备 · n/4”。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>标题行</td><td>房号、说明、复制/退出</td><td>左右两端对齐，<code>gap</code> 自适应；≤760px 改为纵向</td></tr>
+            <tr><td>座位区</td><td>4 张座位卡</td><td><code>grid-template-columns:repeat(4,minmax(0,1fr))</code>，间距 12px；卡片 <code>min-height:215px</code>，头像 82px 圆形；≤760px 变 2 列</td></tr>
+            <tr><td>设置区</td><td>开关列表 + 开局操作</td><td><code>grid-template-columns:1.2fr .8fr</code>，间距 18px；≤1100px 变单列</td></tr>
+            <tr><td>开关行</td><td>标题 + 说明 + 开关</td><td>两列 <code>minmax(0,1fr) auto</code>，内边距 14px，圆角 10px</td></tr>
+            <tr><td>开局按钮</td><td>四个操作</td><td>2×2 等宽网格；金色为“开始对局”，禁用时透明度 45%</td></tr>
+          </table>
+        </section>
+
+        <section class="chapter" id="table">
+          <div class="chapter-head">
+            <div class="chapter-num">04</div>
+            <div>
+              <h2>对局牌桌</h2>
+              <p>全屏固定视角：四家手牌、牌河、副露、桌心计时、宝牌、操作按钮与右侧工具栏都压在同一张毡面上。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">state.page = table</span>
+            <span class="chip">renderTablePage()</span>
+            <span class="chip">fixed 100dvh</span>
+            <span class="chip">桌心 z-9 · 手牌 z-16 · 操作 z-20</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>横屏铺满整屏，深绿毡面加金色外框。自己在下，其余三家在上/左/右；牌河在四向内圈，桌心显示“东一局 · 0本场”、两枚骰子、15 秒倒计时与余牌。右上角是表/里宝牌，右侧一列圆形工具按钮，右下是自摸/立直/杠/提示，角落四个头像牌显示昵称和点数。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>localhost · 对局牌桌</span><em>table · 16:9</em></div>
+            <div class="felt-wrap">
+              <div class="felt">
+                <div class="f-banner">临时托管中 <em>机器人正在继续对局 · 我回来了</em></div>
+                <div class="f-top">
+                  <span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span>
+                </div>
+                <div class="f-left">
+                  <span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span>
+                </div>
+                <div class="f-right">
+                  <span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span>
+                </div>
+
+                <div class="f-plate top"><span class="m-av green">对</span><span><b>对面玩家</b><small>25000 点</small></span></div>
+                <div class="f-plate left"><span class="m-av blue">上</span><span><b>上家</b><small>25000 点</small></span></div>
+                <div class="f-plate right"><span class="m-av red">下</span><span><b>下家</b><small>25000 点</small></span></div>
+                <div class="f-plate bottom"><span class="m-av">夏</span><span><b>夏岳洋</b><small>25000 点</small></span></div>
+
+                <div class="f-river top">
+                  <span class="tile">一</span><span class="tile">九</span><span class="tile">東</span><span class="tile red">中</span><span class="tile">五</span><span class="tile">三</span>
+                  <span class="tile">二</span><span class="tile">八</span><span class="tile">南</span><span class="tile">白</span><span class="tile">六</span><span class="tile">四</span>
+                </div>
+                <div class="f-river bottom">
+                  <span class="tile">三</span><span class="tile">七</span><span class="tile">西</span><span class="tile">發</span><span class="tile">四</span><span class="tile">二</span>
+                  <span class="tile">九</span><span class="tile">六</span><span class="tile">北</span><span class="tile">白</span><span class="tile">一</span><span class="tile gold">五</span>
+                </div>
+                <div class="f-river left">
+                  <span class="tile">二</span><span class="tile">五</span><span class="tile">八</span>
+                  <span class="tile">東</span><span class="tile red">中</span><span class="tile">一</span>
+                  <span class="tile">九</span><span class="tile">三</span><span class="tile">白</span>
+                </div>
+                <div class="f-river right">
+                  <span class="tile">四</span><span class="tile">六</span><span class="tile">七</span>
+                  <span class="tile">南</span><span class="tile">發</span><span class="tile">二</span>
+                  <span class="tile">五</span><span class="tile">九</span><span class="tile">北</span>
+                </div>
+
+                <div class="f-center">
+                  <b>東一局 · 0本场</b>
+                  <div class="dice"><i>3</i><i>5</i></div>
+                  <div class="timer">15s</div>
+                  <small>余牌 69 张</small>
+                </div>
+
+                <div class="f-dora">
+                  <div class="dr"><span>表</span><span class="tile">三</span></div>
+                  <div class="dr"><span>里</span><span class="tile back"></span></div>
+                </div>
+
+                <div class="f-tools"><i>规</i><i>房</i><i>聊</i><i>音</i><i>退</i></div>
+                <div class="f-actions"><span class="gold">自摸</span><span>立直</span><span>暗杠</span><span>提示</span></div>
+
+                <div class="f-bottom">
+                  <span class="tile">一</span><span class="tile">二</span><span class="tile">三</span><span class="tile">四</span><span class="tile">五</span><span class="tile">六</span><span class="tile">七</span><span class="tile">八</span><span class="tile">九</span><span class="tile">東</span><span class="tile">南</span><span class="tile red">中</span><span class="tile">白</span>
+                  <span class="tile gold drawn">發</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>外框与毡面</b>1.5% 内缩的金色细框，3% 内缩的圆角毡面；毡面中央有一圈淡淡的椭圆线，帮助读出四向牌河。</span></div>
+            <div><span class="n">2</span><span><b>四家牌面</b>自己持明牌在底部；左右两家是旋转的牌背竖列；对家牌背横排在顶部。自家刚摸到的牌单独拉开 5px 并加金色描边，宝牌加金色高亮，摸/荐角标贴在牌角。</span></div>
+            <div><span class="n">3</span><span><b>牌河</b>上/下各 6 列，左/右各 3 列；最新一张有金色光晕。鸣牌/立直宣言的牌带额外标记，牌河向内侧堆叠。</span></div>
+            <div><span class="n">4</span><span><b>桌心</b>一行“东风一局 · n 本场”，两枚骰子，中央是大号倒计时（15 秒出牌 / 鸣牌 / 抢杠共用），底部“余牌 n 张”。点击桌心就地展开本场、庄家与供托，不重绘整桌。</span></div>
+            <div><span class="n">5</span><span><b>宝牌区</b>右上两行“表 / 里”，里宝未开时为牌背加问号；杠后新增的指示牌闪一下金边。</span></div>
+            <div><span class="n">6</span><span><b>操作区</b>右下横向胶囊：自摸（金）、立直、暗杠/加杠、提示；鸣牌时同一位置换成“荣和/碰/杠/过”，抢杠时整条上移并加金色边框与描边。</span></div>
+            <div><span class="n">7</span><span><b>工具栏</b>右侧竖列六个圆角方钮：规则、房间信息、聊天、音效、退出、金手指（开启时）。图标在窄屏隐藏文字。</span></div>
+            <div><span class="n">8</span><span><b>头像牌</b>四角圆形头像 + 昵称 + 点数；轮到谁出牌，谁的座次箭头高亮。托管时顶部中央出现“临时托管中”横条。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>整页</td><td>固定牌桌</td><td><code>position:fixed inset:0</code>，<code>100dvh</code>，<code>overflow:hidden</code>；背景图 cover</td></tr>
+            <tr><td>毡面</td><td>牌河、桌心、手牌、副露</td><td><code>inset:3%</code>；内圈椭圆 <code>inset:13% 8% 19%</code></td></tr>
+            <tr><td>牌河</td><td>四向弃牌</td><td>上/下 <code>6 列</code>，左/右 <code>3 列</code>；牌宽 <code>clamp(18px,2.55vw,34px)</code></td></tr>
+            <tr><td>手牌</td><td>13–14 张</td><td><code>left/right:7.3% bottom:1.2%</code>，牌宽 <code>clamp(31px,4.15vw,64px)</code>，宽高比 4:3</td></tr>
+            <tr><td>操作栏</td><td>出牌/鸣牌按钮</td><td><code>right:8% bottom:24%</code>，横向 flex；宽 <code>clamp(82px,9vw,124px)</code> 的鸣牌列</td></tr>
+            <tr><td>工具栏</td><td>六个方钮</td><td><code>top:17% right:1%</code>，按钮 <code>clamp(32px,4.3vh,42px)</code>，间距 6px</td></tr>
+            <tr><td>层级</td><td>从下到上</td><td>墙 1 → 对手背牌 5 → 牌河 7 → 座次 8 → 桌心 9 → 宝牌/副露 10 → 头像牌 11–12 → 手牌 16 → 操作 20 → 工具 30 → 抢杠 36 → 托管 38</td></tr>
+            <tr><td>横屏压缩</td><td>≤600px / ≤430px 高</td><td>牌宽降到 31–39px、头像 40px、工具 26px；牌桌 HUD 隐藏，保留核心信息</td></tr>
+          </table>
+
+          <div class="cols2">
+            <div class="note"><b>倒计时与阶段</b>
+              <ul>
+                <li><b>15 秒：</b>出牌、鸣牌、抢杠共用同一枚桌心计时；0 秒时按钮仍保持可读，服务端判定超时。</li>
+                <li><b>发牌：</b>桌心显示“正在发牌 · 第 n 巡”，四家牌背依次入场。</li>
+                <li><b>结算：</b>桌心进入 inactive 状态但保留局数与余牌，弹层叠在其上。</li>
+              </ul>
+            </div>
+            <div class="note"><b>手牌交互</b>
+              <ul>
+                <li>单击选中并抬起，双击或再次点击同张即出牌。</li>
+                <li>立直后非摸切牌锁定，只能打出刚摸到的那张。</li>
+                <li>听牌候选牌下沿有金线；提示推荐的牌带“荐”角标。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="round">
+          <div class="chapter-head">
+            <div class="chapter-num">05</div>
+            <div>
+              <h2>本局结算弹层</h2>
+              <p>牌桌之上盖一张 760px 宽的结算卡：和牌手牌、番符、点数流向与四家确认都在卡内，牌桌整体变暗。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">overlay.type = round</span>
+            <span class="chip">renderTableModal()</span>
+            <span class="chip">z-index 100</span>
+            <span class="chip">30 秒自动关闭</span>
+            <span class="chip">四家确认推进</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>牌桌被 76% 黑绿遮罩压暗，中间浮出圆角结算卡。顶部小字说明自摸/荣和，下面可带“满贯 / 跳满”等档位徽章，中间是和牌者名字、手牌与役种，再往下是“支付方 → 收取方”的点数流，底部一排确认状态与“查看四家手牌 / 翻页 / 继续”按钮。内容超长时只在卡体内部纵向滚动。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>localhost · 本局结算</span><em>overlay: round</em></div>
+            <div class="mock">
+              <div class="modal-stage">
+                <div class="r-modal">
+                  <div class="r-kicker">自摸和牌</div>
+                  <div class="limit-badge"><span>MANGAN</span><strong>满贯</strong><span>5番以上 · 4番40符</span></div>
+                  <h4>夏岳洋</h4>
+
+                  <div class="dora-reveal">
+                    <div class="dh"><span>立直和牌 · 翻开里宝牌</span><b>里宝牌 1 番</b></div>
+                    <div class="dora-pairs">
+                      <span class="dora-pair"><span class="tile">三</span><i>→</i><span class="tile gold">五</span></span>
+                      <span class="dora-pair"><span class="tile">東</span><i>→</i><span class="tile gold">南</span></span>
+                    </div>
+                  </div>
+
+                  <div class="win-hand">
+                    <span class="tile">一</span><span class="tile">二</span><span class="tile">三</span><span class="tile">四</span><span class="tile">五</span><span class="tile">六</span><span class="tile">七</span><span class="tile">八</span><span class="tile">九</span><span class="tile">東</span><span class="tile">南</span><span class="tile red">中</span><span class="tile">白</span><span class="tile gold">發</span>
+                  </div>
+
+                  <div class="yaku-list">
+                    <span>立直 <em>1番</em></span><span>门清自摸 <em>1番</em></span><span>平和 <em>1番</em></span><span>断幺九 <em>1番</em></span><span>宝牌 <em>1番</em></span>
+                  </div>
+
+                  <div class="win-total"><b>5番 30符</b><span>满贯 · 8,000 点</span></div>
+
+                  <div class="flow">
+                    <div class="flow-side">
+                      <h6>支付方</h6>
+                      <div class="flow-row"><span class="m-av green">对</span><span>对面玩家</span><em>-4,000</em></div>
+                      <div class="flow-row"><span class="m-av blue">上</span><span>上家</span><em>-2,000</em></div>
+                      <div class="flow-row"><span class="m-av red">下</span><span>下家</span><em>-2,000</em></div>
+                    </div>
+                    <div class="flow-ar">→</div>
+                    <div class="flow-side recv">
+                      <h6>收取方</h6>
+                      <div class="flow-row"><span class="m-av">夏</span><span>夏岳洋 · 和牌</span><em>+8,000</em></div>
+                    </div>
+                  </div>
+
+                  <p class="r-note">表宝牌 1 番 · 里宝牌 1 番 · 庄家和牌，自动连庄并增加本场数。</p>
+
+                  <div class="close-status">
+                    <div class="close-head"><span>四家确认</span><b>2/4 已关闭</b></div>
+                    <div class="close-seats">
+                      <span class="closed">东 夏岳洋</span><span class="closed">南 阿岚</span><span>西 守门员-西</span><span>北 玩家四</span>
+                    </div>
+                    <span class="close-timer">24s 后自动关闭</span>
+                  </div>
+
+                  <div class="r-actions">
+                    <span class="m-btn ghost sm">查看四家手牌</span>
+                    <span class="m-btn ghost sm">翻页查看更多 ↓</span>
+                    <span class="m-btn gold sm">等待其他玩家 · 2/4</span>
+                  </div>
+                  <div class="scroll-hint">上下滑动查看完整结算</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>和牌类型</b>“自摸和牌”或“荣和”，金牌档位徽章只在满贯及以上出现，并按番数显示满贯/跳满/倍满/三倍满/役满与双倍役满。</span></div>
+            <div><span class="n">2</span><span><b>里宝牌翻动</b>立直和牌时先出现“表指示牌 → 里指示牌”的对，背面翻到正面；未立直或旧对局不显示这一块。</span></div>
+            <div><span class="n">3</span><span><b>和牌手牌</b>和牌张独立加金色描边；副露另起一组排在门前清之后，吃碰杠/暗杠都带类型小标。</span></div>
+            <div><span class="n">4</span><span><b>役种清单</b>按番数从高到低排列成金色胶囊，每个役种右侧标番/符；顶部一行是合计番符与点数。</span></div>
+            <div><span class="n">5</span><span><b>点数流</b>左列支付方逐人列出扣分，中间箭头，右列收取方列加分；流局时换成“四家点数变化 + 逐笔支付 + 供托说明”。</span></div>
+            <div><span class="n">6</span><span><b>四家确认</b>“四家确认 n/4 已关闭” + 四个风位名牌，已关闭变绿；右侧剩余秒数逐秒递减。四家都点关闭或 30 秒到，服务端推进。</span></div>
+            <div><span class="n">7</span><span><b>底部动作</b>“查看四家手牌”进入四家完整牌型检视；长按结算卡可暂时隐藏弹层看牌桌；“继续 / 结算房间”由服务端解锁后可点。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>遮罩</td><td>压暗牌桌</td><td><code>position:fixed inset:0 z-100</code>，76% 黑绿底 + 8px 背景模糊，居中卡片</td></tr>
+            <tr><td>卡片</td><td>结算主体</td><td><code>width:min(760px,94vw)</code>，<code>max-height:90vh</code>，纵向 flex，圆角与金色描边</td></tr>
+            <tr><td>卡体滚动</td><td>手牌、役种、点数流</td><td><code>overflow-y:auto</code>，<code>overscroll-behavior:contain</code>，<code>touch-action:pan-y</code>，9px 滚动条，底部安全区</td></tr>
+            <tr><td>点数流</td><td>支付方 → 收取方</td><td>三列 <code>1fr auto 1fr</code>；流局时改为四行点数变化表</td></tr>
+            <tr><td>确认区</td><td>四家状态 + 倒计时</td><td>头部一行“n/4”，四枚风位胶囊自动换行，倒计时单行金色</td></tr>
+            <tr><td>移动端</td><td>横屏短高</td><td>卡体内部滚动，操作区固定在卡底；≤430px 高时压缩内边距与字号，仍保留完整滚动</td></tr>
+          </table>
+
+          <div class="note gold"><b>结算必须能滚到底</b>
+            <ul>
+              <li>卡片本身不滚动，只有卡体滚动，底部“继续”按钮始终可见。</li>
+              <li>“翻页查看更多 ↓”按页滚动卡体；上下滑动与按钮两种方式都可用。</li>
+              <li>四家确认倒计时在滚动时继续走，不会因为查看手牌而暂停。</li>
+              <li>点击“查看四家手牌”后结算卡隐藏，牌桌露出；再点“回到结算”恢复。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="chapter" id="match">
+          <div class="chapter-head">
+            <div class="chapter-num">06</div>
+            <div>
+              <h2>房间结算弹层</h2>
+              <p>整场结束后的最终名次页：四行排名 + 场终供托 + 返场确认倒计时。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">overlay.type = match</span>
+            <span class="chip">final-ranking</span>
+            <span class="chip">返场确认 4 席</span>
+            <span class="chip">30 秒自动返回房间</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>仍是暗遮罩 + 居中卡片。顶部“房间结束”，大标题是获胜者名字（并列第一用“·”连接），下面四行最终排名：名次、圆形头像、昵称、终局点数，第一名整行金色高亮。再下面是场终供托说明与“同分并列第一”提示。底部显示“返场确认 3/4 已确认”、四枚风位牌和“18 秒后自动返回房间准备”，右侧是金色确认按钮。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>localhost · 房间结算</span><em>overlay: match</em></div>
+            <div class="mock">
+              <div class="modal-stage">
+                <div class="r-modal">
+                  <div class="r-kicker">房间结束</div>
+                  <h4>夏岳洋 获胜</h4>
+
+                  <div class="rank-list" style="margin-bottom:8px">
+                    <div class="rank-row win">
+                      <b>1位</b><span class="m-av">夏</span>
+                      <span class="nm"><b>夏岳洋</b><small>东家 · 最终一位</small></span>
+                      <em>38,200</em>
+                    </div>
+                    <div class="rank-row">
+                      <b>2位</b><span class="m-av green">岚</span>
+                      <span class="nm"><b>阿岚</b><small>南家</small></span>
+                      <em>27,500</em>
+                    </div>
+                    <div class="rank-row">
+                      <b>3位</b><span class="m-av blue">机</span>
+                      <span class="nm"><b>守门员-西</b><small>西家</small></span>
+                      <em>22,300</em>
+                    </div>
+                    <div class="rank-row">
+                      <b>4位</b><span class="m-av red">四</span>
+                      <span class="nm"><b>玩家四</b><small>北家</small></span>
+                      <em>12,000</em>
+                    </div>
+                  </div>
+
+                  <p class="r-note">场终供托：2 枚归 夏岳洋，合计 2,000 点。同分并列第一；中途退出不计入胜率。</p>
+
+                  <div class="close-status">
+                    <div class="close-head"><span>返场确认</span><b>3/4 已确认</b></div>
+                    <div class="close-seats">
+                      <span class="closed">东 夏岳洋</span><span class="closed">南 阿岚</span><span class="closed">西 守门员-西</span><span>北 玩家四</span>
+                    </div>
+                    <span class="close-timer">18s 后自动返回房间准备</span>
+                  </div>
+
+                  <div class="r-actions">
+                    <span class="m-btn ghost sm">查看四家手牌</span>
+                    <span class="m-btn ghost sm">翻页查看更多 ↓</span>
+                    <span class="m-btn gold sm">确认返回房间准备</span>
+                  </div>
+                  <div class="scroll-hint">四家确认或倒计时结束后返回房间准备，再次准备后开始下一场</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>获胜标题</b>并列第一时显示多个名字，用“·”连接；只有一名第一时只显示一人。</span></div>
+            <div><span class="n">2</span><span><b>最终排名</b>四行固定顺序：1 位 → 4 位。每行左侧名次数字，中间头像与昵称，右侧千分位点数；第一名整行金框高亮。</span></div>
+            <div><span class="n">3</span><span><b>供托归属</b>场终剩余立直棒折算为点数给一位；没有供托时这一行不显示。</span></div>
+            <div><span class="n">4</span><span><b>返场确认</b>与上一张同款四席状态条，计时结束后服务端自动返回房间准备，不必等待掉线玩家。</span></div>
+            <div><span class="n">5</span><span><b>房间后继续</b>返回房间后仍保留四个座位与设置，可再次“准备 → 开始对局”；玩家可在大厅看到续局卡直接回到牌桌。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>卡片</td><td>房间结算主体</td><td>与结算卡同宽 <code>min(760px,94vw)</code>；纵向 flex，卡体内部滚动</td></tr>
+            <tr><td>排名行</td><td>名次 / 头像 / 名字 / 点数</td><td>四行等距，第一行金框 + 浅金底；点数右对齐等宽数字</td></tr>
+            <tr><td>返场区</td><td>4 枚确认 + 倒计时</td><td>四枚风位胶囊可换行；<code>30s</code> 服务端自动关闭</td></tr>
+            <tr><td>自动销毁</td><td>全机器人房间</td><td>若为全机器人房间，结算后显示“全机器人房间结算后会自动销毁”，不出现返场按钮</td></tr>
+            <tr><td>并列</td><td>同分第一</td><td>同分并列第一都计入胜场；标题用“·”连接</td></tr>
+          </table>
+        </section>
+
+        <section class="chapter" id="replay">
+          <div class="chapter-head">
+            <div class="chapter-num">07</div>
+            <div>
+              <h2>对局复盘</h2>
+              <p>复用牌桌视觉，但加顶部工具栏、右侧局目抽屉和底部时间轴；可切上帝视角与某个玩家的视角。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">state.replay</span>
+            <span class="chip">renderReplayPage()</span>
+            <span class="chip">.replay-page</span>
+            <span class="chip">工具栏 / 抽屉 / 时间轴</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>画面仍是一张横屏牌桌，但顶部多一条深色工具栏：左侧“‹ 返回”，中间“对局复盘 + 房间号 + 当前局 + 第 n/m 步”，右侧“局目”“音效”“视角切换”。点“局目”从右侧滑出子局列表。底部固定一块时间轴：当前事件读数 + 最初/上一步/进度条/下一步/最终。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>localhost · 对局复盘</span><em>replay</em></div>
+            <div class="mock">
+              <div style="display:flex;align-items:center;gap:10px;padding:7px 11px;border-bottom:1px solid rgba(139,195,157,.2);background:rgba(4,16,11,.92)">
+                <span class="m-btn ghost sm">‹ 返回</span>
+                <span style="display:grid;line-height:1.3"><b style="color:#f0dcaa;font-size:9px">对局复盘</b><small style="color:#86a394;font-size:6.5px">房间 4F7K2Q</small></span>
+                <span style="display:grid;line-height:1.3;margin-left:auto;text-align:right"><b style="color:#dce9df;font-size:8px">东一局</b><small style="color:#86a394;font-size:6.5px">第 12 / 48 步</small></span>
+                <span class="m-btn ghost sm">局目 2/8</span>
+                <span class="m-btn ghost sm">音效 开</span>
+                <span class="m-btn ghost sm" style="border-color:rgba(230,201,122,.4);color:#f0dcaa">上帝视角</span>
+                <span class="m-btn ghost sm">玩家视角</span>
+              </div>
+              <div style="position:relative">
+                <div class="felt-wrap" style="padding:8px">
+                  <div class="felt">
+                    <div class="f-top"><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span></div>
+                    <div class="f-left"><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span></div>
+                    <div class="f-right"><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span></div>
+                    <div class="f-river top"><span class="tile">一</span><span class="tile">九</span><span class="tile">東</span><span class="tile red">中</span><span class="tile">五</span><span class="tile">三</span><span class="tile">二</span><span class="tile">八</span><span class="tile">南</span><span class="tile">白</span><span class="tile">六</span><span class="tile">四</span></div>
+                    <div class="f-river bottom"><span class="tile">三</span><span class="tile">七</span><span class="tile">西</span><span class="tile">發</span><span class="tile">四</span><span class="tile">二</span><span class="tile">九</span><span class="tile">六</span><span class="tile">北</span><span class="tile">白</span><span class="tile">一</span><span class="tile gold">五</span></div>
+                    <div class="f-river left"><span class="tile">二</span><span class="tile">五</span><span class="tile">八</span><span class="tile">東</span><span class="tile red">中</span><span class="tile">一</span></div>
+                    <div class="f-river right"><span class="tile">四</span><span class="tile">六</span><span class="tile">七</span><span class="tile">南</span><span class="tile">發</span><span class="tile">二</span></div>
+                    <div class="f-center"><b>東一局 · 0本场</b><div class="dice"><i>3</i><i>5</i></div><small>余牌 69 张</small></div>
+                    <div class="f-actions" style="right:13%;bottom:22%"><span class="gold">南家 打出 五万</span></div>
+                    <div class="f-bottom"><span class="tile">一</span><span class="tile">二</span><span class="tile">三</span><span class="tile">四</span><span class="tile">五</span><span class="tile">六</span><span class="tile">七</span><span class="tile">八</span><span class="tile">九</span><span class="tile">東</span><span class="tile">南</span><span class="tile red">中</span><span class="tile">白</span><span class="tile gold drawn">發</span></div>
+                  </div>
+                </div>
+                <div style="position:absolute;right:0;top:0;bottom:0;width:150px;padding:8px;background:rgba(5,20,14,.97);border-left:1px solid rgba(230,201,122,.4)">
+                  <div style="display:flex;justify-content:space-between;color:#e6c97a;font-size:7px;margin-bottom:4px"><b>完整对局</b><span>8 局</span></div>
+                  <div style="display:grid;gap:2px">
+                    <span style="padding:3px 5px;border-radius:4px;background:rgba(230,201,122,.14);color:#f0dcaa;font-size:5.8px">东一局<small style="display:block;color:#8fa89a">庄 夏岳洋 · 48步</small></span>
+                    <span style="padding:3px 5px;border-radius:4px;background:rgba(139,195,157,.08);color:#b8d1c2;font-size:5.8px">东二局<small style="display:block;color:#8fa89a">庄 阿岚 · 51步</small></span>
+                    <span style="padding:3px 5px;border-radius:4px;background:rgba(139,195,157,.08);color:#b8d1c2;font-size:5.8px">东三局<small style="display:block;color:#8fa89a">庄 守门员 · 46步</small></span>
+                    <span style="padding:3px 5px;border-radius:4px;background:rgba(139,195,157,.08);color:#b8d1c2;font-size:5.8px">东四局<small style="display:block;color:#8fa89a">庄 玩家四 · 44步</small></span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 11px;border-top:1px solid rgba(139,195,157,.2);background:rgba(4,16,11,.94)">
+                <span style="color:#dce9df;font-size:7px;flex:1 1 150px">第 12 步 <b style="color:#f0dcaa">南家 打出 五万</b></span>
+                <span class="m-btn ghost sm">最初</span><span class="m-btn ghost sm">上一步</span>
+                <span style="flex:1 1 160px;height:5px;border-radius:999px;background:rgba(139,195,157,.2);position:relative"><i style="position:absolute;left:24%;top:-3px;width:9px;height:11px;border-radius:50%;background:#e6c97a"></i></span>
+                <span class="m-btn ghost sm">下一步</span><span class="m-btn gold sm">最终</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>顶部工具栏</b>返回、场次、当前局与步数、局目、音效、上帝/玩家视角；玩家视角时多一个玩家下拉。</span></div>
+            <div><span class="n">2</span><span><b>牌桌舞台</b>复用对局牌桌布局。上帝视角四家手牌都可见；玩家视角只显示所选玩家的手牌，其余按回放时的已知信息遮挡。</span></div>
+            <div><span class="n">3</span><span><b>事件读数</b>时间轴左端显示当前步骤动作，例如“南家 打出 五万”“夏岳洋 碰”“阿岚 立直”。</span></div>
+            <div><span class="n">4</span><span><b>局目抽屉</b>从右侧滑出，逐局列出局名、庄家、事件步数；当前局高亮，点击切换子局。</span></div>
+            <div><span class="n">5</span><span><b>播放控制</b>最初、上一步、可拖动进度条、下一步、最终；首步/末步对应按钮自动禁用。</span></div>
+            <div><span class="n">6</span><span><b>翻页策略</b>每步只替换牌桌舞台片段与读数，进度状态保留，不整页重建。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>整页</td><td>全屏复盘</td><td>同牌桌 <code>fixed 100dvh overflow:hidden</code>，类名 <code>replay-page</code></td></tr>
+            <tr><td>工具栏</td><td>返回、标题、局/步、操作</td><td>顶部横向 flex；窄屏自动换行，按钮保持可点</td></tr>
+            <tr><td>局目抽屉</td><td>子局列表</td><td><code>width:min(440px,48vw)</code>，右侧固定滑出；≤900px 变全宽列表，高度上限 165px 内部滚动</td></tr>
+            <tr><td>时间轴</td><td>事件读数 + 控件</td><td>底部固定条；≤900px 或 ≤520px 高时按钮换行，进度条独占一行</td></tr>
+            <tr><td>视角</td><td>上帝 / 玩家</td><td>玩家视角按所选座次旋转牌桌，使该玩家始终在下方</td></tr>
+          </table>
+        </section>
+
+        <section class="chapter" id="history">
+          <div class="chapter-head">
+            <div class="chapter-num">08</div>
+            <div>
+              <h2>历史对局</h2>
+              <p>最近 100 场房间记录：顶部四个统计块，下面两列房间卡片，带复盘/收藏/删除操作。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">state.page = history</span>
+            <span class="chip">renderHistoryPage()</span>
+            <span class="chip">.account-page</span>
+            <span class="chip">记录 2 列</span>
+            <span class="chip">≥760px</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>内容区收窄到 1180px。最上方是“MATCH ARCHIVE / 历史对局”标题与说明，右侧“刷新记录”。下面一排四个统计块：已完成房间、最终第一、房间胜率、当前归档。再下面是“最近房间”面板，内部用两列排列房间记录卡，每张卡有状态胶囊、房号、时间与人数/终局点数，以及“复盘 / 收藏 / 删除”三个小按钮。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>localhost · 历史对局</span><em>history</em></div>
+            <div class="mock">
+              <div class="mh">
+                <div class="mh-brand"><b>雀</b><span><b>雀局</b><small>四人立直麻将</small></span></div>
+                <div class="mh-nav"><span>大厅</span><span>房间</span><span class="on">历史对局</span><span>排行榜</span><span>个人信息</span><span>役种模拟</span><span>规则</span></div>
+                <div class="mh-profile"><span class="m-av">夏</span><span><b>夏岳洋</b><small>编辑资料</small></span></div>
+                <div class="mh-status"><i></i>服务端权威联机</div>
+              </div>
+              <div class="mb">
+                <div class="m-ph">
+                  <div>
+                    <div class="m-eyebrow">MATCH ARCHIVE</div>
+                    <h3>历史对局</h3>
+                    <p>最近 100 场房间记录保存在独立页面。已完成对局可进入完整复盘，收藏记录会锁定删除。</p>
+                  </div>
+                  <span class="m-btn ghost">刷新记录</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:10px">
+                  <div class="m-card" style="padding:8px 10px"><b style="color:#e6c97a;font-family:Georgia,serif;font-size:16px">37</b><div class="muted" style="font-size:7px">已完成房间</div></div>
+                  <div class="m-card" style="padding:8px 10px"><b style="color:#e6c97a;font-family:Georgia,serif;font-size:16px">12</b><div class="muted" style="font-size:7px">最终第一</div></div>
+                  <div class="m-card" style="padding:8px 10px"><b style="color:#e6c97a;font-family:Georgia,serif;font-size:16px">32.4%</b><div class="muted" style="font-size:7px">房间胜率</div></div>
+                  <div class="m-card" style="padding:8px 10px"><b style="color:#e6c97a;font-family:Georgia,serif;font-size:16px">37</b><div class="muted" style="font-size:7px">当前归档</div></div>
+                </div>
+
+                <div class="m-card">
+                  <div class="m-h"><b>最近房间</b><small>记录按登录账号保存在服务端；返回大厅不会暂停牌局。</small></div>
+                  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px">
+                    <div style="padding:8px 10px;border:1px solid rgba(140,191,158,.2);border-radius:7px;background:rgba(4,20,14,.38)">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                        <span style="padding:1px 7px;border-radius:999px;background:#245f42;color:#bff0d2;font-size:6px">已结算</span>
+                        <b style="color:#e6c97a;font-size:8px;letter-spacing:.08em">4F7K2Q</b>
+                      </div>
+                      <div class="muted" style="font-size:6.5px;margin-top:2px">2026-11-23 05:12:40 · 4 人 · 38,200 / 27,500 / 22,300 / 12,000</div>
+                      <div style="display:flex;gap:4px;margin-top:5px"><span class="m-btn sm">复盘</span><span class="m-btn sm">收藏</span><span class="m-btn sm">删除</span></div>
+                    </div>
+                    <div style="padding:8px 10px;border:1px solid rgba(140,191,158,.2);border-radius:7px;background:rgba(4,20,14,.38)">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                        <span style="padding:1px 7px;border-radius:999px;background:#245f42;color:#bff0d2;font-size:6px">已结算</span>
+                        <b style="color:#e6c97a;font-size:8px;letter-spacing:.08em">9C3M1A</b>
+                      </div>
+                      <div class="muted" style="font-size:6.5px;margin-top:2px">2026-11-22 22:03:11 · 4 人 · 41,000 / 29,000 / 18,500 / 11,500</div>
+                      <div style="display:flex;gap:4px;margin-top:5px"><span class="m-btn sm">复盘</span><span class="m-btn sm">取消收藏</span><span class="m-btn sm" style="opacity:.45">删除</span></div>
+                    </div>
+                    <div style="padding:8px 10px;border:1px solid rgba(140,191,158,.2);border-radius:7px;background:rgba(4,20,14,.38)">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                        <span style="padding:1px 7px;border-radius:999px;background:#5b2929;color:#f0c1bb;font-size:6px">未完成</span>
+                        <b style="color:#e6c97a;font-size:8px;letter-spacing:.08em">2P8D4Z</b>
+                      </div>
+                      <div class="muted" style="font-size:6.5px;margin-top:2px">2026-11-22 19:47:02 · 3 人 · 对局中断</div>
+                      <div style="display:flex;gap:4px;margin-top:5px"><span class="m-btn sm" style="opacity:.5">复盘</span></div>
+                    </div>
+                    <div style="padding:8px 10px;border:1px dashed rgba(140,191,158,.25);border-radius:7px;background:rgba(4,20,14,.28);display:grid;place-items:center;color:#8fa89a;font-size:7px;min-height:62px">还没有更多记录</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>标题行</b>左侧标题与说明，右侧“刷新记录”按钮；≤760px 改为纵向排列。</span></div>
+            <div><span class="n">2</span><span><b>四项指标</b>已完成房间、最终第一、房间胜率、当前归档；数字用金色衬线体，标签用小字灰色。</span></div>
+            <div><span class="n">3</span><span><b>房间卡</b>顶部左侧状态胶囊（已结算 / 未完成 / 进行中），右侧房号；第二行时间、人数、四家终局点数。</span></div>
+            <div><span class="n">4</span><span><b>记录操作</b>复盘 / 收藏 / 删除。收藏后删除按钮禁用；未完成记录不提供完整操作。</span></div>
+            <div><span class="n">5</span><span><b>空状态</b>无记录时在面板内显示虚线框与说明；若只有服务端生涯总量而无明细，会说明“此前明细未保留”。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>页面</td><td>标题 + 指标 + 记录面板</td><td><code>.account-page</code>：<code>min(1180px,100%-24px)</code> 居中，上内边距 26px，底部 80px</td></tr>
+            <tr><td>指标行</td><td>4 个统计块</td><td>4 列等宽；≤760px 变 2×2</td></tr>
+            <tr><td>记录列表</td><td>房间卡</td><td>桌面 2 列、间距 8px；≤760px 单列；内容高时列表内部滚动，上限 <code>min(68vh,760px)</code></td></tr>
+            <tr><td>卡片</td><td>状态、房号、摘要、操作</td><td>内边距 9–12px，圆角 9px，操作按钮 23–26px 高</td></tr>
+          </table>
+        </section>
+
+        <section class="chapter" id="leaderboard">
+          <div class="chapter-head">
+            <div class="chapter-num">09</div>
+            <div>
+              <h2>排行榜</h2>
+              <p>按月赛季的段位分榜：赛季页签 + 两列名次行，自己不在前 100 时单独追加“我的赛季排位”。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">state.page = leaderboard</span>
+            <span class="chip">renderLeaderboardPanel()</span>
+            <span class="chip">名次行 2 列</span>
+            <span class="chip">赛季页签横滑</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>标题“SEASON RANKING / 排行榜”，右侧“刷新排行榜”。下方一个面板：顶部“S11 赛季排行榜”，其下一排可横滑的赛季页签（当前赛季高亮并标“当前”），再往下是两列名次行。每行左边是大号名次，接着圆形头像、昵称、段位与段位分、赛季增减与场次，最右一位率。自己的行加浅金底和“· 我”。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>localhost · 排行榜</span><em>leaderboard</em></div>
+            <div class="mock">
+              <div class="mh">
+                <div class="mh-brand"><b>雀</b><span><b>雀局</b><small>四人立直麻将</small></span></div>
+                <div class="mh-nav"><span>大厅</span><span>房间</span><span>历史对局</span><span class="on">排行榜</span><span>个人信息</span><span>役种模拟</span><span>规则</span></div>
+                <div class="mh-profile"><span class="m-av">夏</span><span><b>夏岳洋</b><small>编辑资料</small></span></div>
+                <div class="mh-status"><i></i>服务端权威联机</div>
+              </div>
+              <div class="mb">
+                <div class="m-ph">
+                  <div>
+                    <div class="m-eyebrow">SEASON RANKING</div>
+                    <h3>排行榜</h3>
+                    <p>S11 赛季 · 2026年11月；按本月段位分变化排序，赛季每月结算一次。自己不在前 100 时仍会单独显示。</p>
+                  </div>
+                  <span class="m-btn ghost">刷新排行榜</span>
+                </div>
+
+                <div class="m-card">
+                  <div class="m-h"><b>S11 赛季排行榜</b><small>共 100 名</small></div>
+                  <div style="display:flex;gap:4px;margin-bottom:7px">
+                    <span class="m-btn gold sm" style="padding:3px 9px">S11<small style="display:block;font-size:5px">2026年11月 · 当前</small></span>
+                    <span class="m-btn ghost sm" style="padding:3px 9px">S10<small style="display:block;font-size:5px">2026年10月</small></span>
+                    <span class="m-btn ghost sm" style="padding:3px 9px">S9<small style="display:block;font-size:5px">2026年9月</small></span>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 9px">
+                    <div>
+                      <div class="rank-row win"><b>1</b><span class="m-av">岚</span><span class="nm"><b>阿岚</b><small class="rank-tone-gold">宗师 · 10,480</small><small>赛季 +1,260 分 · 28 场</small></span><em>46.4%</em></div>
+                      <div class="rank-row"><b>2</b><span class="m-av green">夏</span><span class="nm"><b>夏岳洋 · 我</b><small>大师Ⅳ · 7,860</small><small>赛季 +980 分 · 31 场</small></span><em>41.9%</em></div>
+                      <div class="rank-row"><b>3</b><span class="m-av blue">风</span><span class="nm"><b>起风了</b><small>大师Ⅲ · 5,420</small><small>赛季 +640 分 · 26 场</small></span><em>38.5%</em></div>
+                    </div>
+                    <div>
+                      <div class="rank-row"><b>4</b><span class="m-av red">东</span><span class="nm"><b>东山再起</b><small>大师Ⅱ · 4,310</small><small>赛季 +520 分 · 24 场</small></span><em>37.5%</em></div>
+                      <div class="rank-row"><b>5</b><span class="m-av green">月</span><span class="nm"><b>月见</b><small>大师Ⅰ · 3,140</small><small>赛季 +410 分 · 22 场</small></span><em>36.4%</em></div>
+                      <div class="rank-row"><b>6</b><span class="m-av blue">北</span><span class="nm"><b>北风</b><small>高手Ⅴ · 2,680</small><small>赛季 +300 分 · 19 场</small></span><em>31.6%</em></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>赛季说明</b>标题下显示“Sxx 赛季 · 年月”，并说明按本月段位分变化排序、每月结算。刷新按钮重新拉取服务端榜单。</span></div>
+            <div><span class="n">2</span><span><b>赛季页签</b>横向可滑，按钮内两行：赛季代号 + 月份，当前赛季额外标注“当前”。</span></div>
+            <div><span class="n">3</span><span><b>名次行</b>四列：名次 → 头像 → 昵称/段位分/赛季变化与场次 → 一位率。前 3 名不留特殊底色，仅自己那行加浅金底。</span></div>
+            <div><span class="n">4</span><span><b>段位色调</b>新手白、老手绿、高手蓝、大师紫、宗师金、和牌特效红；段位名随所属档位变色。</span></div>
+            <div><span class="n">5</span><span><b>自己不在榜内</b>列表末尾插入分隔行“我的赛季排位”，再追加自己的完整名次行。</span></div>
+            <div><span class="n">6</span><span><b>点击头像</b>打开玩家资料弹窗：当前段位、段位分、赛季排名、赛季增减、场次、一位率、最高番数与宗师荣誉。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>面板</td><td>标题 +页签 + 名次列表</td><td>单列占满账号页宽；桌面列表 2 列，行间距 0/列间距 10px；≤760px 单列</td></tr>
+            <tr><td>名次行</td><td>名次 / 头像 / 身份 / 一位率</td><td><code>grid-template-columns:24px 30px minmax(0,1fr) auto</code>，行高约 40px</td></tr>
+            <tr><td>页签</td><td>多赛季</td><td>横向滚动条，按钮最小宽度 92px，高度 40px 区域</td></tr>
+            <tr><td>长列表</td><td>前 100 名</td><td>页面滚动；内部列表也保留滚动上限，避免把页脚推得过远</td></tr>
+          </table>
+        </section>
+
+        <section class="chapter" id="profile">
+          <div class="chapter-head">
+            <div class="chapter-num">10</div>
+            <div>
+              <h2>个人资料</h2>
+              <p>头像与昵称页头，下面左侧排位数据 + 好友私聊、右侧跨两行的役满收藏室。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">state.page = profile</span>
+            <span class="chip">renderProfilePage()</span>
+            <span class="chip">2 列 2 行</span>
+            <span class="chip">左：排位 + 社交 · 右：役满</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>标题区不是普通小标题，而是“大头像 + 昵称 + PLAYER PROFILE 说明”，右侧“编辑资料”金色按钮。下方三块面板按两列排：左上“排位数据”，左下“好友与私聊”，右侧整列是“役满收藏室”，高度覆盖左两行。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>localhost · 个人资料</span><em>profile</em></div>
+            <div class="mock">
+              <div class="mh">
+                <div class="mh-brand"><b>雀</b><span><b>雀局</b><small>四人立直麻将</small></span></div>
+                <div class="mh-nav"><span>大厅</span><span>房间</span><span>历史对局</span><span>排行榜</span><span class="on">个人信息</span><span>役种模拟</span><span>规则</span></div>
+                <div class="mh-profile"><span class="m-av">夏</span><span><b>夏岳洋</b><small>编辑资料</small></span></div>
+                <div class="mh-status"><i></i>服务端权威联机</div>
+              </div>
+              <div class="mb">
+                <div class="m-ph" style="align-items:center;margin-bottom:9px">
+                  <div style="display:flex;align-items:center;gap:9px">
+                    <span class="m-av" style="width:46px;height:46px;font-size:18px">夏</span>
+                    <span>
+                      <span class="m-eyebrow">PLAYER PROFILE</span>
+                      <h3 style="margin:1px 0 2px;font-size:19px">夏岳洋</h3>
+                      <p style="font-size:7px">本赛季与历史生涯分别统计；役满收藏室完整展示当时的手牌与副露。</p>
+                    </span>
+                  </div>
+                  <span class="m-btn gold">编辑资料</span>
+                </div>
+
+                <div class="prof3">
+                  <div class="m-card">
+                    <div class="m-h"><b>排位数据</b><small>赛季每月结算一次</small></div>
+                    <div class="tabs"><span class="on">本赛季 · S11</span><span>历史生涯</span></div>
+                    <div class="career-big"><b>大师Ⅳ</b><strong>7,860</strong></div>
+                    <div class="stat-line"><span>31 场</span><span>一位率 <b>41.9%</b></span><span>赛季 <b>+980</b> 分</span></div>
+                    <div class="season-hist">
+                      <span><b>S11</b><em>2026年11月</em><em>+980 分</em></span>
+                      <span><b>S10</b><em>2026年10月</em><em>+420 分</em></span>
+                      <span><b>S9</b><em>2026年9月</em><em>-120 分</em></span>
+                    </div>
+                  </div>
+
+                  <div class="m-card">
+                    <div class="m-h"><b>役满收藏室</b><small>保留和牌时全部手牌与副露</small></div>
+                    <div class="museum-chips">
+                      <span>字面役满 <b>2</b></span><span>国士无双 <b>1</b></span><span>四暗刻 <b>1</b></span><span>累计役满 <b>3</b></span>
+                    </div>
+                    <div class="museum-rec">
+                      <header><span>2026-11-21 23:12</span><span>13 番 · 40 符</span><span>自摸 · 14 张</span></header>
+                      <div class="tiles">
+                        <span class="tile">一</span><span class="tile">一</span><span class="tile">一</span><span class="tile">九</span><span class="tile">九</span><span class="tile">九</span><span class="tile">東</span><span class="tile">東</span><span class="tile">南</span><span class="tile">南</span><span class="tile red">中</span><span class="tile red">中</span><span class="tile">白</span><span class="tile">白</span>
+                      </div>
+                      <div style="display:flex;gap:3px;margin-top:3px;flex-wrap:wrap">
+                        <span style="padding:1px 5px;border-radius:4px;background:rgba(230,201,122,.12);color:#e8d6a8;font-size:5.5px">国士无双</span>
+                        <span style="padding:1px 5px;border-radius:4px;background:rgba(230,201,122,.12);color:#e8d6a8;font-size:5.5px">十三幺</span>
+                      </div>
+                    </div>
+                    <div class="museum-rec">
+                      <header><span>2026-11-19 20:05</span><span>13 番 · 30 符</span><span>荣和 · 14 张</span></header>
+                      <div class="tiles">
+                        <span class="tile">二</span><span class="tile">二</span><span class="tile">二</span><span class="tile">三</span><span class="tile">三</span><span class="tile">三</span><span class="tile">四</span><span class="tile">四</span><span class="tile">四</span><span class="tile">五</span><span class="tile">五</span><span class="tile">五</span><span class="tile">六</span><span class="tile">六</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="m-card">
+                    <div class="m-h"><b>好友与私聊</b><small>牌桌点击其他玩家即可申请</small></div>
+                    <div class="friend-row"><span><b>阿岚</b><small>大师Ⅲ · 好友</small></span><span class="m-btn sm">私聊</span></div>
+                    <div class="friend-row"><span><b>起风了</b><small>高手Ⅴ · 待确认</small></span><span class="m-btn sm">接受</span></div>
+                    <div style="margin-top:5px">
+                      <div class="chat-bub">今晚再开一桌？</div>
+                      <div class="chat-bub out">好，房间号发我</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>身份页头</b>圆形大头像 + “PLAYER PROFILE” + 昵称 + 一句说明；右侧金色“编辑资料”。窄屏头像缩到 58px，按钮换行。</span></div>
+            <div><span class="n">2</span><span><b>排位数据</b>“本赛季 / 历史生涯”两个页签；大号段位 + 段位分，下面一行场次、一位率、赛季增减；再往下是逐赛季历史。</span></div>
+            <div><span class="n">3</span><span><b>役满收藏室</b>右列跨两行。顶部两行快捷标签：字面役满与累计役满，各带达成次数；下面逐条收藏卡，完整显示当时手牌和副露。</span></div>
+            <div><span class="n">4</span><span><b>好友与私聊</b>左下：好友行显示昵称、段位与好友/待确认状态，右侧“私聊”或“接受”；下方是最近 12 条消息气泡，己方在右、对方在左。</span></div>
+            <div><span class="n">5</span><span><b>网格关系</b>桌面为 2 列 2 行：排位在左上、好友在左下、收藏室在右列跨两行；≤760px 全部变成单列依次堆叠。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>页头</td><td>头像、昵称、编辑按钮</td><td>头像 78px 圆形（窄屏 58px）；右侧按钮金色</td></tr>
+            <tr><td>三面板</td><td>排位 / 收藏 / 社交</td><td>桌面 <code>2 列</code>：左列 <code>.92fr</code> 两行，右列 <code>1.08fr</code> 跨两行；间距 10px</td></tr>
+            <tr><td>面板内部</td><td>Tab、统计、列表</td><td>面板内边距 8–12px；列表各自滚动（收藏室、好友、消息）</td></tr>
+            <tr><td>窄屏</td><td>全部单列</td><td>≤760px：三个面板顺序变为排位 → 收藏 → 社交，取消跨行</td></tr>
+          </table>
+        </section>
+
+        <section class="chapter" id="study">
+          <div class="chapter-head">
+            <div class="chapter-num">11</div>
+            <div>
+              <h2>役种实验室</h2>
+              <p>左侧固定牌型预览与和牌结果，右侧可滚动的役种目录；选多个役种会实时检测组合冲突。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">state.page = study</span>
+            <span class="chip">renderStudyPage()</span>
+            <span class="chip">1.45fr / 0.72fr</span>
+            <span class="chip">预览 sticky</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>标题“YAKU LAB / 役种牌型实验室”，右上角有一个圆形“已选择役种”计数。下面左宽右窄：左侧顶部是固定的牌型预览卡（手牌横排、番符点数四格、役种集合），其下是当前役种的说明卡；右侧是一整列“全部役种”，每张卡点击查看详情，右侧有“加入模拟”小按钮。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>localhost · 役种实验室</span><em>study</em></div>
+            <div class="mock">
+              <div class="mh">
+                <div class="mh-brand"><b>雀</b><span><b>雀局</b><small>四人立直麻将</small></span></div>
+                <div class="mh-nav"><span>大厅</span><span>房间</span><span>历史对局</span><span>排行榜</span><span>个人信息</span><span class="on">役种模拟</span><span>规则</span></div>
+                <div class="mh-profile"><span class="m-av">夏</span><span><b>夏岳洋</b><small>编辑资料</small></span></div>
+                <div class="mh-status"><i></i>服务端权威联机</div>
+              </div>
+              <div class="mb">
+                <div class="m-ph">
+                  <div>
+                    <div class="m-eyebrow">YAKU LAB</div>
+                    <h3>役种牌型实验室</h3>
+                    <p>役种卡片只负责选择和查看说明；真正的和牌由牌型判断引擎生成。</p>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:5px"><b style="color:#e6c97a;font-family:Georgia,serif;font-size:17px">3</b><span class="muted" style="font-size:7px">已选择役种</span></div>
+                </div>
+
+                <div class="study-grid">
+                  <div class="study-main">
+                    <div class="m-card preview-box">
+                      <div class="m-h"><b>牌型预览</b><small>组合成立，按实际和牌判定展示</small><span class="m-btn ghost sm">清空选择</span></div>
+                      <div class="preview-tiles">
+                        <span class="tile">一</span><span class="tile">二</span><span class="tile">三</span><span class="tile">四</span><span class="tile">五</span><span class="tile">六</span><span class="tile">七</span><span class="tile">八</span><span class="tile">九</span><span class="tile">東</span><span class="tile">南</span><span class="tile red">中</span><span class="tile">白</span><span class="tile gold">發</span>
+                      </div>
+                      <div class="result-grid">
+                        <div><span>牌型</span><b>标准型</b></div>
+                        <div><span>合计番数</span><b>4 番</b></div>
+                        <div><span>符数 / 点数</span><b>30符 · 满贯</b></div>
+                        <div><span>宝牌</span><b>1 番</b></div>
+                        <div style="grid-column:2 / -1"><span>役种集合 · 按番数从高到低</span><b>立直 1番 · 门清自摸 1番 · 平和 1番 · 断幺九 1番</b></div>
+                      </div>
+                    </div>
+                    <div class="m-card" style="margin-top:7px">
+                      <div class="m-h"><b>立直</b><small>1番役</small><span class="m-btn gold sm">加入模拟</span></div>
+                      <p class="m-p">门清状态听牌时宣言，支付 1000 点供托；宣言后只能摸切，和牌时翻开里宝牌。</p>
+                    </div>
+                  </div>
+
+                  <aside class="m-card">
+                    <div class="m-h"><b>全部役种</b><small>38 种</small></div>
+                    <div class="catalog-m">
+                      <div class="yaku-card-m sel"><span><b>立直</b><small>1番役</small></span><span class="han">1番</span><button>加入</button></div>
+                      <div class="yaku-card-m"><span><b>门清自摸</b><small>1番役</small></span><span class="han">1番</span><button>加入</button></div>
+                      <div class="yaku-card-m"><span><b>平和</b><small>1番役</small></span><span class="han">1番</span><button>加入</button></div>
+                      <div class="yaku-card-m"><span><b>断幺九</b><small>1番役</small></span><span class="han">1番</span><button>加入</button></div>
+                      <div class="yaku-card-m"><span><b>一杯口</b><small>1番役</small></span><span class="han">1番</span><button>加入</button></div>
+                      <div class="yaku-card-m"><span><b>三色同顺</b><small>2番役</small></span><span class="han">2番</span><button>加入</button></div>
+                      <div class="yaku-card-m"><span><b>一气通贯</b><small>2番役</small></span><span class="han">2番</span><button>加入</button></div>
+                      <div class="yaku-card-m"><span><b>混一色</b><small>3番役</small></span><span class="han">3番</span><button>加入</button></div>
+                      <div class="yaku-card-m"><span><b>清一色</b><small>6番役</small></span><span class="han">6番</span><button>加入</button></div>
+                      <div class="yaku-card-m"><span><b>国士无双</b><small>役满</small></span><span class="han">役满</span><button>加入</button></div>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>已选择计数</b>标题右侧显示已加入模拟的役种数量，清空选择按钮回到初始。</span></div>
+            <div><span class="n">2</span><span><b>牌型预览</b>固定（sticky）在滚动区顶部：手牌横排、副露另起、四格结果（牌型、合计番数、符数/点数、宝牌）、最下方役种集合。</span></div>
+            <div><span class="n">3</span><span><b>状态色</b>组合成立时结果区为绿色底；冲突时转红色并显示冲突原因；未选择时显示“等待选择”。</span></div>
+            <div><span class="n">4</span><span><b>役种详情</b>预览下方的一张说明卡：分组小字、役种名、番数、说明与“已加入”状态。</span></div>
+            <div><span class="n">5</span><span><b>全部役种</b>右栏列表，每行“名称 / 分组 / 番数 / 加入按钮”。当前查看的卡金框高亮，已加入的卡带浅金底。</span></div>
+            <div><span class="n">6</span><span><b>滚动</b>预览卡固定在顶部，右栏目录在自身区域内滚动，页面不会因为役种过多而无限拉长。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>两栏</td><td>预览 / 役种目录</td><td><code>grid-template-columns:minmax(0,1.45fr) minmax(350px,.72fr)</code>，间距 18px；≤1100px 变单列</td></tr>
+            <tr><td>预览卡</td><td>手牌 + 结果</td><td><code>position:sticky top:82px</code>，内边距 20px；结果四格，窄屏两列</td></tr>
+            <tr><td>目录</td><td>全部役种</td><td><code>position:sticky top:82px</code>，<code>max-height:calc(100vh-98px)</code>；内部列表滚动</td></tr>
+            <tr><td>役种行</td><td>名称、分组、番数、加入</td><td><code>grid-template-columns:minmax(0,1fr) 88px</code>，行间距 6px</td></tr>
+          </table>
+        </section>
+
+        <section class="chapter" id="rules">
+          <div class="chapter-head">
+            <div class="chapter-num">12</div>
+            <div>
+              <h2>规则页</h2>
+              <p>段位表与 Rating 公式、分节规则清单、完整役种表三部分纵向排列。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">state.page = rules</span>
+            <span class="chip">renderRulesPage()</span>
+            <span class="chip">段位参考 2 列</span>
+            <span class="chip">规则 2 列</span>
+            <span class="chip">役种 3 列</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>标题“RULEBOOK / 标准规则与房间约定”。第一块是段位表与 Rating：六行段位色条两列排列，下面一条金色公式框，再往下是四条宗师荣誉。第二块是规则条款，两列卡片分区。最后是完整役种表，按 1 番 / 2 番 / 3 番 / 6 番 / 役满分节，每节内三列小卡。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>localhost · 规则</span><em>rules</em></div>
+            <div class="mock">
+              <div class="mh">
+                <div class="mh-brand"><b>雀</b><span><b>雀局</b><small>四人立直麻将</small></span></div>
+                <div class="mh-nav"><span>大厅</span><span>房间</span><span>历史对局</span><span>排行榜</span><span>个人信息</span><span>役种模拟</span><span class="on">规则</span></div>
+                <div class="mh-profile"><span class="m-av">夏</span><span><b>夏岳洋</b><small>编辑资料</small></span></div>
+                <div class="mh-status"><i></i>服务端权威联机</div>
+              </div>
+              <div class="mb">
+                <div class="m-ph">
+                  <div>
+                    <div class="m-eyebrow">RULEBOOK</div>
+                    <h3>标准规则与房间约定</h3>
+                    <p>当前实现采用四人立直麻将、无赤五、头跳、食断和累计役满。</p>
+                  </div>
+                </div>
+
+                <div class="m-card">
+                  <div class="m-h"><b>段位表与 Rating</b><small>Rating 不设上下限，也没有降段保护，可以自由升降到负数。</small></div>
+                  <div class="rank-ref">
+                    <div class="rank-ref-row tone-white"><b>新手</b><span>新手Ⅰ 0 · Ⅱ 50 · Ⅲ 100 · Ⅳ 150 · Ⅴ 200</span></div>
+                    <div class="rank-ref-row tone-green"><b>老手</b><span>老手Ⅰ 300 · Ⅱ 400 · Ⅲ 500 · Ⅳ 650 · Ⅴ 800</span></div>
+                    <div class="rank-ref-row tone-blue"><b>高手</b><span>高手Ⅰ 1000 · Ⅱ 1300 · Ⅲ 1600 · Ⅳ 2000 · Ⅴ 2500</span></div>
+                    <div class="rank-ref-row tone-purple"><b>大师</b><span>大师Ⅰ 3000 · Ⅱ 4000 · Ⅲ 5000 · Ⅳ 6500 · Ⅴ 8000</span></div>
+                    <div class="rank-ref-row tone-gold"><b>宗师</b><span>宗师 10000+</span></div>
+                    <div class="rank-ref-row tone-red"><b>和牌特效</b><span>满贯绿 · 跳满蓝 · 倍满紫 · 三倍满金 · 役满红</span></div>
+                  </div>
+                  <div class="formula-box">
+                    <b>ratingDelta = 顺位基础分 + round((终局点数 − 25000) / 1000 × 2)</b>
+                    <span>顺位基础分：1位 +30 · 2位 +10 · 3位 −10 · 4位 −30</span>
+                  </div>
+                  <div style="display:grid;gap:2px;margin-top:6px;color:#a3bdae;font-size:5.8px">
+                    <span>宗师附加荣誉：雀局·传奇 有效半庄 &gt; 1000 局</span>
+                    <span>牌艺·传奇：胜率 &gt; 90% · 时运·传奇：全部标准役满收藏 + 任意 5 种累计役满</span>
+                    <span>雀神：同时满足三项传奇</span>
+                  </div>
+                </div>
+
+                <div class="rule-grid-m">
+                  <section><h6>对局流程</h6><p>四人准备后发牌，庄家先摸；东场、南场连续进行，必要时西入。</p><p>每步 15 秒决策，连续两次超时由服务端托管机器人接管。</p></section>
+                  <section><h6>和牌与结算</h6><p>头跳，食断，无赤五；累计役满可叠加；流局按听牌结算。</p><p>四杠流局、三杠子 2 番、岭上牌与杠宝牌按实现处理。</p></section>
+                  <section><h6>鸣牌与杠</h6><p>吃、碰、明杠、暗杠、加杠、抢杠；副露后立直受限。</p><p>杠后从岭上摸牌，宝牌指示逐张翻开。</p></section>
+                  <section><h6>房间约定</h6><p>可开和了止、金手指、番缚 2–13 番；设置只在开局前生效。</p><p>结算后四家确认或 30 秒到自动返回房间准备。</p></section>
+                </div>
+
+                <div class="m-card" style="margin-top:6px">
+                  <div class="m-h"><b>完整役种表</b><small>按实际拆分计算；更高番替代役种不重复叠加</small></div>
+                  <div style="color:#e6c97a;font-size:6.5px;margin:3px 0">1番役</div>
+                  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px">
+                    <div style="padding:4px 6px;border:1px solid rgba(131,184,149,.2);border-radius:4px"><b style="font-size:6px;color:#e9f0ea">立直</b><span style="color:#e6c97a;font-size:5px;margin-left:4px">1番</span><p style="margin:1px 0;color:#8fa89a;font-size:5px">门清听牌宣言</p></div>
+                    <div style="padding:4px 6px;border:1px solid rgba(131,184,149,.2);border-radius:4px"><b style="font-size:6px;color:#e9f0ea">门清自摸</b><span style="color:#e6c97a;font-size:5px;margin-left:4px">1番</span><p style="margin:1px 0;color:#8fa89a;font-size:5px">门清状态自摸和牌</p></div>
+                    <div style="padding:4px 6px;border:1px solid rgba(131,184,149,.2);border-radius:4px"><b style="font-size:6px;color:#e9f0ea">平和</b><span style="color:#e6c97a;font-size:5px;margin-left:4px">1番</span><p style="margin:1px 0;color:#8fa89a;font-size:5px">无役牌雀头与刻子</p></div>
+                    <div style="padding:4px 6px;border:1px solid rgba(131,184,149,.2);border-radius:4px"><b style="font-size:6px;color:#e9f0ea">断幺九</b><span style="color:#e6c97a;font-size:5px;margin-left:4px">1番</span><p style="margin:1px 0;color:#8fa89a;font-size:5px">全中张，无幺九字牌</p></div>
+                    <div style="padding:4px 6px;border:1px solid rgba(131,184,149,.2);border-radius:4px"><b style="font-size:6px;color:#e9f0ea">役牌</b><span style="color:#e6c97a;font-size:5px;margin-left:4px">1番</span><p style="margin:1px 0;color:#8fa89a;font-size:5px">三元牌或场风自风刻子</p></div>
+                    <div style="padding:4px 6px;border:1px solid rgba(131,184,149,.2);border-radius:4px"><b style="font-size:6px;color:#e9f0ea">一杯口</b><span style="color:#e6c97a;font-size:5px;margin-left:4px">1番</span><p style="margin:1px 0;color:#8fa89a;font-size:5px">两组相同顺子</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>段位参考</b>六行色条：新手白、老手绿、高手蓝、大师紫、宗师金、和牌特效红；每行左侧档位名，右侧各阶门槛。</span></div>
+            <div><span class="n">2</span><span><b>Rating 公式</b>金色框内展示完整公式与顺位基础分，说明 Rating 无上下限、无降段保护。</span></div>
+            <div><span class="n">3</span><span><b>宗师荣誉</b>公式下方的四条说明，明确 1000 局、90% 胜率、役满收藏等解锁条件。</span></div>
+            <div><span class="n">4</span><span><b>规则条款</b>两列卡片，每块标题 + 若干行；≤760px 变单列。</span></div>
+            <div><span class="n">5</span><span><b>完整役种表</b>按番数分组，每组内三列小卡；每卡名称、番数与一句说明。≤760px 单列。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>页面</td><td>段位参考、规则、役种表</td><td><code>.rules-page</code> 全宽，内边距 <code>clamp(20px,3vw,42px)</code></td></tr>
+            <tr><td>段位网格</td><td>六行色条</td><td>2 列等宽，间距 4–8px；≤560px 单列</td></tr>
+            <tr><td>规则网格</td><td>四块规则</td><td><code>repeat(2,minmax(0,1fr))</code>；≤760px 单列</td></tr>
+            <tr><td>役种网格</td><td>按番数分组</td><td>每组 <code>repeat(3,minmax(0,1fr))</code>；≤760px 单列</td></tr>
+          </table>
+        </section>
+
+        <section class="chapter" id="modal">
+          <div class="chapter-head">
+            <div class="chapter-num">13</div>
+            <div>
+              <h2>资料编辑弹窗</h2>
+              <p>点击页头玩家胶囊打开：头像预览、昵称输入、上传图片、四枚内置风牌头像与保存/取消。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">overlay.type = profile</span>
+            <span class="chip">renderProfileModal()</span>
+            <span class="chip">width min(560px,92vw)</span>
+            <span class="chip">8MB 上传上限</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>暗遮罩上浮出一张约 560px 的卡片。右上角圆形“×”。顶部左侧大圆头像，右侧标题“编辑玩家资料”和说明。下面是昵称输入框、圆形头像上传区（按钮 + 说明）以及四枚风牌头像单选，底部右对齐“取消 / 保存资料”。</p>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>localhost · 编辑资料</span><em>overlay: profile</em></div>
+            <div class="mock">
+              <div class="modal-stage" style="min-height:300px">
+                <div class="r-modal" style="width:min(380px,94%);text-align:left;padding:14px 16px">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                    <span class="m-av" style="width:42px;height:42px;font-size:17px">夏</span>
+                    <span>
+                      <span class="m-eyebrow" style="font-size:6.5px">PLAYER PROFILE</span>
+                      <b style="display:block;font-family:Georgia,'Songti SC',serif;font-size:14px;color:#f0f1ea">编辑玩家资料</b>
+                      <small style="display:block;color:#93ac9d;font-size:6.5px">可上传自己的图片，保存后会显示在四个圆形玩家席位中。</small>
+                    </span>
+                    <span style="margin-left:auto;display:grid;place-items:center;width:18px;height:18px;border:1px solid rgba(139,195,157,.3);border-radius:50%;color:#c4d6cb;font-size:10px">×</span>
+                  </div>
+                  <div style="display:grid;gap:7px">
+                    <div>
+                      <div style="color:#a3bdae;font-size:6.5px;margin-bottom:2px">显示昵称</div>
+                      <div class="m-input" style="color:#e9efe9">夏岳洋</div>
+                      <div class="muted" style="font-size:5.8px;margin-top:2px">1–20 个字符，保存后同步到当前房间。</div>
+                    </div>
+                    <div>
+                      <div style="color:#a3bdae;font-size:6.5px;margin-bottom:3px">圆形头像</div>
+                      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+                        <span class="m-btn ghost sm">上传本地图片</span>
+                        <span class="muted" style="font-size:5.8px">支持 JPG、PNG、WebP，自动居中裁剪为圆形，最大 8MB。</span>
+                      </div>
+                      <div style="display:flex;gap:6px">
+                        <span style="display:grid;place-items:center;gap:2px;padding:3px 5px;border:1px solid #e6c97a;border-radius:6px;background:rgba(230,201,122,.1)"><span class="m-av">東</span><small style="color:#e6c97a;font-size:5.5px">东风</small></span>
+                        <span style="display:grid;place-items:center;gap:2px;padding:3px 5px;border:1px solid rgba(139,195,157,.22);border-radius:6px"><span class="m-av green">南</span><small style="color:#9db8a9;font-size:5.5px">南风</small></span>
+                        <span style="display:grid;place-items:center;gap:2px;padding:3px 5px;border:1px solid rgba(139,195,157,.22);border-radius:6px"><span class="m-av blue">西</span><small style="color:#9db8a9;font-size:5.5px">西风</small></span>
+                        <span style="display:grid;place-items:center;gap:2px;padding:3px 5px;border:1px solid rgba(139,195,157,.22);border-radius:6px"><span class="m-av red">北</span><small style="color:#9db8a9;font-size:5.5px">北风</small></span>
+                      </div>
+                    </div>
+                    <div style="display:flex;justify-content:flex-end;gap:5px;margin-top:3px">
+                      <span class="m-btn ghost sm">取消</span><span class="m-btn gold sm">保存资料</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>头部</b>当前头像预览 + “PLAYER PROFILE / 编辑玩家资料” + 一句同步说明；右上角关闭按钮。</span></div>
+            <div><span class="n">2</span><span><b>昵称</b>单行输入，1–20 个字符；保存后同步到当前房间四个圆形玩家席位。</span></div>
+            <div><span class="n">3</span><span><b>上传头像</b>选择 JPG/PNG/WebP，前端自动居中裁剪为圆形，限制 8MB；上传成功后页面提示“当前使用上传图片”。</span></div>
+            <div><span class="n">4</span><span><b>内置头像</b>东风 / 南风 / 西风 / 北风四枚单选，点选后立即更新上方预览；选择内置头像会切回内置模式。</span></div>
+            <div><span class="n">5</span><span><b>底部动作</b>“取消”关闭弹窗，“保存资料”金色提交；≤760px 头像缩小、上传区改为纵向。</span></div>
+          </div>
+
+          <table class="facts">
+            <tr><th>区域</th><th>内容与层级</th><th>布局与尺寸</th></tr>
+            <tr><td>弹窗</td><td>资料表单</td><td><code>width:min(560px,92vw)</code>，<code>max-height:90vh</code>，内边距 24px；短横屏上限 <code>min(94dvh,540px)</code></td></tr>
+            <tr><td>头像预览</td><td>当前头像</td><td>桌面 72–88px 圆形；≤760px 62px</td></tr>
+            <tr><td>头像选项</td><td>四枚风牌</td><td>横向 4 列，图片 54–64px，单选组</td></tr>
+            <tr><td>上传</td><td>文件选择</td><td><code>accept=image/jpeg,image/png,image/webp</code>，最大 8MB</td></tr>
+          </table>
+        </section>
+
+        <section class="chapter" id="drawers">
+          <div class="chapter-head">
+            <div class="chapter-num">14</div>
+            <div>
+              <h2>局内抽屉与浮层</h2>
+              <p>牌桌右侧还有四种临时面板：房间聊天、房间信息、局内规则，以及开关式的金手指面板。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">.table-drawer</span>
+            <span class="chip">z-index 80</span>
+            <span class="chip">width min(440px,48vw)</span>
+            <span class="chip">右侧滑出</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>点右侧工具栏后，从屏幕右缘滑出一张 440px 宽的深色面板，左侧一条金色竖边，顶部标题与圆形关闭按钮，中间内容独立滚动。聊天底部固定输入框；房间信息显示房间摘要、当前排名和最近 8 局；局内规则是分节条款。</p>
+
+          <div class="cols2">
+            <div class="screen">
+              <div class="screen-bar"><i></i><i></i><i></i><span>房间聊天</span><em>drawer: chat</em></div>
+              <div class="drawer-stage">
+                <div class="drawer-m">
+                  <div style="display:flex;justify-content:space-between;align-items:center"><h6>房间聊天</h6><span style="color:#b9cfc2;font-size:7px">×</span></div>
+                  <div class="chat-line"><b style="color:#e6c97a">阿岚</b> 等我一下，马上到</div>
+                  <div class="chat-line"><b style="color:#e6c97a">夏岳洋</b> 好，先准备着</div>
+                  <div class="chat-line"><b style="color:#e6c97a">守门员-西</b> 开局吧</div>
+                  <div style="display:flex;gap:4px;margin-top:8px"><span class="m-input" style="font-size:6px">输入消息…</span><span class="m-btn gold sm">发送</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="screen">
+              <div class="screen-bar"><i></i><i></i><i></i><span>房间信息</span><em>drawer: info</em></div>
+              <div class="drawer-stage">
+                <div class="drawer-m">
+                  <div style="display:flex;justify-content:space-between;align-items:center"><h6>房间信息</h6><span style="color:#b9cfc2;font-size:7px">×</span></div>
+                  <div style="display:grid;grid-template-columns:auto 1fr;gap:2px 6px;padding:5px 6px;border:1px solid rgba(139,195,157,.2);border-radius:5px;font-size:5.8px">
+                    <span style="color:#8fa89a">房间</span><b style="color:#e6c97a">4F7K2Q</b>
+                    <span style="color:#8fa89a">场次</span><b style="color:#e6c97a">东二局 · 1本场</b>
+                    <span style="color:#8fa89a">番缚</span><b style="color:#e6c97a">3番起和</b>
+                  </div>
+                  <div style="margin-top:5px;color:#e7d3a0;font-size:6.5px">当前排名</div>
+                  <div class="score-line"><span>1 · 东 夏岳洋</span><b>32,400</b></div>
+                  <div class="score-line"><span>2 · 南 阿岚</span><b>26,100</b></div>
+                  <div class="score-line"><span>3 · 西 守门员</span><b>23,500</b></div>
+                  <div class="score-line"><span>4 · 北 玩家四</span><b>18,000</b></div>
+                  <div style="margin-top:5px;color:#e7d3a0;font-size:6.5px">牌局记录</div>
+                  <p>东一局 · 夏岳洋 3番 满贯</p>
+                  <p>东一局 · 荒牌流局 · 无人听牌</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>局内规则 / 金手指</span><em>drawer: rules · golden finger</em></div>
+            <div class="drawer-stage" style="justify-content:space-between;padding:10px">
+              <div class="drawer-m" style="width:46%;align-self:stretch;border-left:0;border-right:1px solid rgba(230,201,122,.4)">
+                <div style="display:flex;justify-content:space-between;align-items:center"><h6>局内规则</h6><span style="color:#b9cfc2;font-size:7px">×</span></div>
+                <p style="color:#e7d3a0;margin-top:4px">对局流程</p>
+                <p>四人准备后发牌，庄家先摸；东场、南场连续进行。</p>
+                <p style="color:#e7d3a0">和牌与结算</p>
+                <p>头跳、食断、无赤五；流局按听牌结算。</p>
+                <p style="color:#e7d3a0">鸣牌与杠</p>
+                <p>吃碰杠、暗杠、加杠、抢杠；杠后岭上摸牌。</p>
+              </div>
+              <div class="golden-m" style="width:48%;margin:0">
+                <h6>✦ 金手指</h6>
+                <small style="color:#a3bdae;font-size:5.5px">每巡一次 · 只把一张手牌换成牌墙里还剩的牌</small>
+                <div style="color:#a3bdae;font-size:5.5px;margin-top:5px">1 · 选择要换掉的手牌</div>
+                <div class="golden-row"><span class="tile">一</span><span class="tile">二</span><span class="tile">三</span><span class="tile">四</span><span class="tile">五</span><span class="tile">六</span><span class="tile">七</span><span class="tile">八</span><span class="tile">九</span><span class="tile gold">中</span></div>
+                <div style="color:#a3bdae;font-size:5.5px;margin-top:5px">2 · 选择牌墙中要换入的牌</div>
+                <div class="golden-row"><span class="tile">東</span><span class="tile">南</span><span class="tile">西</span><span class="tile">北</span><span class="tile">白</span><span class="tile">發</span><span class="tile">中</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="color:#a3bdae;font-size:5.5px">已选 五万 → 發</span><span class="m-btn gold sm">确认替换</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div><span class="n">1</span><span><b>滑出方式</b>右侧固定面板从右缘进入，宽 <code>min(440px,48vw)</code>，左侧金边 + 深色模糊背景；关闭按钮是右上圆形“×”。</span></div>
+            <div><span class="n">2</span><span><b>房间聊天</b>消息列表独立滚动，底部输入框与“发送”按钮固定在面板底部；最多显示最近 20 条。</span></div>
+            <div><span class="n">3</span><span><b>房间信息</b>顶部三行摘要（房间、场次、番缚），中间按点数排序的四行当前排名，下方最近 8 局记录。</span></div>
+            <div><span class="n">4</span><span><b>局内规则</b>按“对局流程 / 和牌与结算 / 鸣牌与杠 / 房间约定”分节，长内容在面板内滚动。</span></div>
+            <div><span class="n">5</span><span><b>金手指</b>独立弹层：步骤 1 选手牌、步骤 2 选牌墙牌，底部预览“换掉 X → Y”与金色确认按钮；只在轮到自己出牌且每巡未使用时可用。</span></div>
+            <div><span class="n">6</span><span><b>托管横幅</b>托管时牌桌顶部出现“临时托管中 / 机器人正在继续对局 / 我回来了 · 取消托管”，操作栏也换成托管状态与取消按钮。</span></div>
+          </div>
+        </section>
+
+        <section class="chapter" id="responsive">
+          <div class="chapter-head">
+            <div class="chapter-num">15</div>
+            <div>
+              <h2>响应式与手机横屏</h2>
+              <p>主页面在 1100 / 900 / 760 / 560px 断点逐级收窄；牌桌在 600 / 430 / 360px 高度逐级压缩。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">100dvh</span>
+            <span class="chip">844 × 390</span>
+            <span class="chip">568 × 320</span>
+            <span class="chip">无横向溢出</span>
+          </div>
+          <p class="expect"><b>预期外观：</b>手机横屏时，牌桌仍铺满整个屏幕，头像缩到 40px、牌宽压到 31–39px、工具按钮 26px；牌桌 HUD 与次要文字隐藏，桌心仍在正中，手牌在底部完整排开。568×320 时侧边副露改为单列竖向，避免与牌河争抢横向空间。</p>
+
+          <div class="devices">
+            <div class="device wide">
+              <div class="device-label"><span>横屏手机 · 844 × 390</span><b>16:9 近似</b></div>
+              <div class="felt">
+                <div class="f-top"><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span></div>
+                <div class="f-left"><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span></div>
+                <div class="f-right"><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span></div>
+                <div class="f-plate top"><span class="m-av green">对</span><span><b>对面</b><small>25000</small></span></div>
+                <div class="f-plate left"><span class="m-av blue">上</span><span><b>上家</b><small>25000</small></span></div>
+                <div class="f-plate right"><span class="m-av red">下</span><span><b>下家</b><small>25000</small></span></div>
+                <div class="f-plate bottom"><span class="m-av">夏</span><span><b>夏岳洋</b><small>25000</small></span></div>
+                <div class="f-river top"><span class="tile">一</span><span class="tile">九</span><span class="tile">東</span><span class="tile red">中</span><span class="tile">五</span><span class="tile">三</span><span class="tile">二</span><span class="tile">八</span><span class="tile">南</span><span class="tile">白</span><span class="tile">六</span><span class="tile">四</span></div>
+                <div class="f-river bottom"><span class="tile">三</span><span class="tile">七</span><span class="tile">西</span><span class="tile">發</span><span class="tile">四</span><span class="tile">二</span><span class="tile">九</span><span class="tile">六</span><span class="tile">北</span><span class="tile">白</span><span class="tile">一</span><span class="tile gold">五</span></div>
+                <div class="f-river left"><span class="tile">二</span><span class="tile">五</span><span class="tile">八</span><span class="tile">東</span><span class="tile red">中</span><span class="tile">一</span></div>
+                <div class="f-river right"><span class="tile">四</span><span class="tile">六</span><span class="tile">七</span><span class="tile">南</span><span class="tile">發</span><span class="tile">二</span></div>
+                <div class="f-center"><b>東一局</b><div class="dice"><i>3</i><i>5</i></div><div class="timer">15s</div><small>余牌 69</small></div>
+                <div class="f-dora"><div class="dr"><span>表</span><span class="tile">三</span></div><div class="dr"><span>里</span><span class="tile back"></span></div></div>
+                <div class="f-tools"><i>规</i><i>房</i><i>聊</i><i>音</i><i>退</i></div>
+                <div class="f-actions"><span class="gold">自摸</span><span>立直</span><span>提示</span></div>
+                <div class="f-bottom"><span class="tile">一</span><span class="tile">二</span><span class="tile">三</span><span class="tile">四</span><span class="tile">五</span><span class="tile">六</span><span class="tile">七</span><span class="tile">八</span><span class="tile">九</span><span class="tile">東</span><span class="tile">南</span><span class="tile red">中</span><span class="tile">白</span><span class="tile gold drawn">發</span></div>
+              </div>
+            </div>
+
+            <div class="device">
+              <div class="device-label"><span>小横屏 · 568 × 320</span><b>紧凑模式</b></div>
+              <div class="felt">
+                <div class="f-top"><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span></div>
+                <div class="f-left"><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span></div>
+                <div class="f-right"><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span><span class="tile back"></span></div>
+                <div class="f-plate top"><span class="m-av green">对</span><span><b>对面</b><small>25000</small></span></div>
+                <div class="f-plate left"><span class="m-av blue">上</span><span><b>上家</b><small>25000</small></span></div>
+                <div class="f-plate right"><span class="m-av red">下</span><span><b>下家</b><small>25000</small></span></div>
+                <div class="f-plate bottom"><span class="m-av">夏</span><span><b>夏岳洋</b><small>25000</small></span></div>
+                <div class="f-river top"><span class="tile">一</span><span class="tile">九</span><span class="tile">東</span><span class="tile red">中</span><span class="tile">五</span><span class="tile">三</span><span class="tile">二</span><span class="tile">八</span><span class="tile">南</span><span class="tile">白</span><span class="tile">六</span><span class="tile">四</span></div>
+                <div class="f-river bottom"><span class="tile">三</span><span class="tile">七</span><span class="tile">西</span><span class="tile">發</span><span class="tile">四</span><span class="tile">二</span><span class="tile">九</span><span class="tile">六</span><span class="tile">北</span><span class="tile">白</span><span class="tile">一</span><span class="tile gold">五</span></div>
+                <div class="f-river left"><span class="tile">二</span><span class="tile">五</span><span class="tile">八</span><span class="tile">東</span><span class="tile red">中</span><span class="tile">一</span></div>
+                <div class="f-river right"><span class="tile">四</span><span class="tile">六</span><span class="tile">七</span><span class="tile">南</span><span class="tile">發</span><span class="tile">二</span></div>
+                <div class="f-center"><b>東一局</b><div class="dice"><i>3</i><i>5</i></div><div class="timer">15s</div><small>余牌 69</small></div>
+                <div class="f-dora"><div class="dr"><span>表</span><span class="tile">三</span></div><div class="dr"><span>里</span><span class="tile back"></span></div></div>
+                <div class="f-tools"><i>规</i><i>房</i><i>聊</i><i>音</i><i>退</i></div>
+                <div class="f-actions"><span class="gold">自摸</span><span>立直</span><span>提示</span></div>
+                <div class="f-bottom"><span class="tile">一</span><span class="tile">二</span><span class="tile">三</span><span class="tile">四</span><span class="tile">五</span><span class="tile">六</span><span class="tile">七</span><span class="tile">八</span><span class="tile">九</span><span class="tile">東</span><span class="tile">南</span><span class="tile red">中</span><span class="tile">白</span><span class="tile gold drawn">發</span></div>
+              </div>
+            </div>
+          </div>
+
+          <table class="facts">
+            <tr><th>断点</th><th>变化</th><th>说明</th></tr>
+            <tr><td>≤1100px</td><td>Hero、房间设置、役种布局变单列</td><td>Hero 取消 3D 倾斜；目录取消 sticky 高度限制；牌桌 HUD 隐藏</td></tr>
+            <tr><td>≤900px</td><td>账号两列变单列</td><td>榜单与历史记录变单列；复盘工具栏与控件可换行</td></tr>
+            <tr><td>≤760px</td><td>页头 54px、导航横滑</td><td>座位 2 列、指标 2×2、资料三面板单列、规则单列；玩家胶囊只留头像</td></tr>
+            <tr><td>≤560px</td><td>导航隐藏品牌文字，段位表单列</td><td>结果四格变两列，长按钮内部换行</td></tr>
+            <tr><td>横屏 ≤600px 高</td><td>牌桌进入紧凑模式</td><td>毡面 2% 内缩，头像 38–50px，牌宽缩到 14–22px 的墙牌与 31–39px 手牌</td></tr>
+            <tr><td>横屏 ≤430px 高</td><td>牌桌最小化</td><td>头像 40px、工具 26px、桌心 pill 165px；<code>--tile-w</code> 31–39px，<code>--river-w</code> 16–23px</td></tr>
+            <tr><td>≤620px 宽且 ≤340px 高</td><td>568×320 专项</td><td>左右副露移到 12.3% 内缩位置，采用单列竖向，牌河与手牌保持居中</td></tr>
+          </table>
+
+          <div class="note"><b>横屏验收标准</b>
+            <ul>
+              <li>画面无横向滚动条，四家牌面、牌河、桌心全部在视口内。</li>
+              <li>手牌 13–14 张完整可见，不因安全区或浏览器工具栏被裁切。</li>
+              <li>左右副露为单列竖排，外侧对齐、不侵入牌河。</li>
+              <li>桌心倒计时与余牌可读，工具按钮仍可点击。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="chapter" id="states">
+          <div class="chapter-head">
+            <div class="chapter-num">16</div>
+            <div>
+              <h2>交互状态与验收点</h2>
+              <p>同一布局在不同状态下的差异：倒计时、双击出牌、托管、结算滚动、四家确认与断线重连。</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">15 秒决策</span>
+            <span class="chip">30 秒结算关闭</span>
+            <span class="chip">两次超时托管</span>
+            <span class="chip">双击出牌</span>
+            <span class="chip">服务端权威</span>
+          </div>
+
+          <table class="facts">
+            <tr><th>交互</th><th>视觉表现</th><th>行为与边界</th></tr>
+            <tr><td>出牌倒计时</td><td>桌心中央大号绿色秒数，每秒变化；≤5 秒转暖金</td><td>15 秒；超时由服务端代打；0 秒时按钮仍可读</td></tr>
+            <tr><td>鸣牌 / 抢杠</td><td>右下操作条换成“荣和 / 碰 / 杠 / 过”；抢杠整条上移并加金边</td><td>与出牌共用 15 秒倒计时；抢杠优先级最高</td></tr>
+            <tr><td>双击出牌</td><td>第一次点击抬起选中，第二次同张落下并出牌</td><td>避免误触；选中态金色上浮；出牌后清空选中</td></tr>
+            <tr><td>刚摸牌</td><td>手牌最右端拉开 5px，金边 + “摸”角标</td><td>摸切直接点这张；立直后只能摸切</td></tr>
+            <tr><td>宝牌</td><td>手牌右上角“宝”字角标；指示牌金边闪烁</td><td>杠后新增指示牌逐张翻开；里宝和牌后翻动</td></tr>
+            <tr><td>连续两次超时</td><td>顶部“临时托管中”横条，操作区出现“我回来了 · 取消托管”</td><td>机器人接管出牌、鸣牌与和牌；玩家回来自动取消</td></tr>
+            <tr><td>断线重连</td><td>座位卡显示离线灰度；牌桌保留原局</td><td>重连后恢复服务端快照，倒计时继续，不重新发牌</td></tr>
+            <tr><td>本局结算</td><td>遮罩 + 结算卡；卡体可上下滚动</td><td>30 秒自动关闭；四家确认可提前推进</td></tr>
+            <tr><td>房间结算</td><td>四行最终排名 + 返场确认</td><td>30 秒自动返回房间准备；并列第一都计胜场</td></tr>
+            <tr><td>结算查牌</td><td>点击“查看四家手牌”隐藏结算卡，露出牌桌</td><td>倒计时继续；可点其他玩家切手牌；回到结算恢复</td></tr>
+            <tr><td>金手指</td><td>工具栏“✦ 金手指”，面板分两步选手牌与牌墙牌</td><td>每巡一次；仅自己出牌时可用；确认后服务端校验</td></tr>
+            <tr><td>和牌特效</td><td>满贯以上出现光环、射线与粒子，中央金色印章</td><td>普通和牌粒子少，役满红色；不影响结算按钮</td></tr>
+            <tr><td>可滚动结算</td><td>卡体内部滚动条 + 底部“翻页查看更多 ↓”</td><td>触屏 pan-y，惯性滚动，滚动到顶/底不带动整页</td></tr>
+            <tr><td>四家手牌检视</td><td>逐行显示风位、昵称、门清牌、副露组与张数</td><td>横屏可横向滚动单行手牌；牌数统计含副露</td></tr>
+          </table>
+
+          <div class="cols2">
+            <div class="note gold"><b>布局验收要点</b>
+              <ul>
+                <li>桌面浏览器 1440×900 下页面无横向滚动。</li>
+                <li>手机横屏 844×390 与 568×320 下牌桌完整可见。</li>
+                <li>结算卡内部可滚到底，底部按钮始终可见。</li>
+                <li>倒计时真实递减，非静态文本。</li>
+                <li>浏览器 console 无报错。</li>
+              </ul>
+            </div>
+            <div class="note"><b>本轮文档依据</b>
+              <ul>
+                <li><code>app.js</code> 中各页面 <code>renderXxx</code> 函数的实际 DOM 结构。</li>
+                <li><code>styles.css</code> 中对应类名的栅格、尺寸与断点。</li>
+                <li>设计令牌：深墨绿背景、暖金强调、圆角卡片、细描边。</li>
+                <li>示意图为等效缩略图，真实页面使用 <code>assets/art</code> 中的牌面与背景图。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <b>雀局日麻 · 全部页面详细布局说明</b><br>
+        本文件为单文件 HTML，无外部依赖，可直接在浏览器打开或转交评审。布局结论取自当前 <code>app.js</code>、<code>styles.css</code> 与 <code>index.html</code> 的实际实现。
+      </footer>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const links = Array.from(document.querySelectorAll('.toc a'));
+  const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const sections = Array.from(document.querySelectorAll('.chapter'));
+  const setActive = (id) => {
+    links.forEach((a) => a.classList.toggle('active', a === map.get(id)));
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length) setActive(visible[0].target.id);
+    }, { rootMargin: '-8% 0px -72% 0px', threshold: 0 });
+    sections.forEach((s) => io.observe(s));
+  } else {
+    setActive('map');
+  }
+  if (sections.length) setActive(sections[0].id);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雀局日麻 · 全页面布局方案说明</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #06110d;
+    --bg-2: #0a2118;
+    --panel: #0d2b21;
+    --panel-2: #12392b;
+    --line: rgba(139, 195, 157, .30);
+    --line-strong: rgba(218, 189, 111, .60);
+    --text: #f2f3e9;
+    --muted: #a9c8b7;
+    --gold: #e6c97a;
+    --gold-2: #b8913e;
+    --red: #d96962;
+    --green: #79d4a4;
+    --blue: #8fc7ee;
+    --radius: 14px;
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 8% 4%, rgba(47, 112, 82, .22), transparent 34%),
+      radial-gradient(circle at 92% 0%, rgba(230, 201, 122, .10), transparent 30%),
+      var(--bg);
+    color: var(--text);
+    font: 15px/1.75 "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  a { color: var(--gold); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+  .toc {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--line);
+    padding: 22px 16px 40px;
+    background: rgba(5, 17, 12, .92);
+    backdrop-filter: blur(14px);
+    scrollbar-width: thin;
+  }
+  .toc .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .toc .brand-mark {
+    display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center;
+    border: 1px solid var(--gold-2); border-radius: 50%;
+    color: var(--gold); background: radial-gradient(circle at 35% 30%, #275b43, #0a1a14 68%);
+    font: 600 19px/1 Georgia, "Songti SC", serif;
+  }
+  .toc .brand b { display: block; color: var(--gold); font-size: 15px; letter-spacing: .12em; }
+  .toc .brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+  .toc nav { margin-top: 14px; }
+  .toc nav a {
+    display: block;
+    border-left: 2px solid transparent;
+    padding: 6px 10px;
+    color: #b6cdc0;
+    font-size: 12.5px;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .toc nav a:hover { background: rgba(230, 201, 122, .07); }
+  .toc nav a.active {
+    border-left-color: var(--gold);
+    color: var(--gold);
+    background: linear-gradient(90deg, rgba(230, 201, 122, .10), transparent);
+  }
+  .toc .meta { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; color: #7f9a8b; font-size: 10.5px; line-height: 1.7; }
+  main { min-width: 0; padding: 34px clamp(18px, 4vw, 56px) 90px; max-width: 1180px; }
+  header.hero {
+    border: 1px solid rgba(145, 192, 161, .22);
+    border-radius: 20px;
+    padding: clamp(22px, 3.4vw, 44px);
+    background:
+      radial-gradient(circle at 14% 18%, rgba(47, 112, 82, .26), transparent 42%),
+      linear-gradient(125deg, rgba(10, 39, 29, .95), rgba(5, 18, 13, .97));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .42);
+  }
+  .eyebrow { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .22em; }
+  header.hero h1 { margin: 12px 0 14px; font: 600 clamp(30px, 4vw, 52px)/1.1 Georgia, "Songti SC", serif; letter-spacing: -.02em; }
+  header.hero h1 em { color: var(--gold); font-style: normal; }
+  header.hero p { margin: 0; max-width: 780px; color: var(--muted); }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .hero-tags span {
+    border: 1px solid rgba(230, 201, 122, .32);
+    border-radius: 999px;
+    padding: 4px 12px;
+    color: #e9d9ae;
+    background: rgba(52, 42, 15, .38);
+    font-size: 11px;
+  }
+  section { margin-top: 34px; scroll-margin-top: 18px; }
+  h2 {
+    display: flex; align-items: baseline; gap: 10px;
+    margin: 0 0 14px;
+    font: 600 clamp(21px, 2.4vw, 28px)/1.25 Georgia, "Songti SC", serif;
+  }
+  h2 .num {
+    flex: 0 0 auto;
+    border: 1px solid var(--gold-2);
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    display: grid; place-items: center;
+    color: var(--gold);
+    font: 700 12px/1 var(--mono);
+  }
+  h3 { margin: 22px 0 8px; color: #f4e6c2; font-size: 16.5px; }
+  h4 { margin: 16px 0 6px; color: var(--gold); font-size: 13.5px; letter-spacing: .04em; }
+  p { margin: 8px 0; color: #d5e4da; }
+  ul, ol { margin: 8px 0; padding-left: 22px; color: #cfdfd5; }
+  li { margin: 4px 0; }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    background: linear-gradient(160deg, rgba(13, 43, 33, .90), rgba(7, 23, 17, .95));
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .kv { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 14px; }
+  .kv dt { color: var(--gold); font-size: 12.5px; padding: 5px 0; }
+  .kv dd { margin: 0; padding: 5px 0; border-bottom: 1px dashed rgba(139, 195, 157, .14); color: #d5e4da; font-size: 13px; }
+  code {
+    border: 1px solid rgba(139, 195, 157, .18);
+    border-radius: 5px;
+    padding: 1px 6px;
+    color: #d9e9df;
+    background: rgba(3, 18, 12, .66);
+    font: 12.5px/1.6 var(--mono);
+    overflow-wrap: anywhere;
+  }
+  pre {
+    margin: 10px 0;
+    border: 1px solid rgba(139, 195, 157, .20);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: rgba(3, 16, 11, .82);
+    color: #cfe3d6;
+    font: 12.5px/1.7 var(--mono);
+    overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  th, td { border: 1px solid rgba(139, 195, 157, .18); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { color: var(--gold); background: rgba(18, 57, 43, .55); font-weight: 700; white-space: nowrap; }
+  td { color: #d5e4da; }
+  .note {
+    border-left: 3px solid var(--gold-2);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 14px;
+    background: rgba(52, 42, 15, .30);
+    color: #e9dcbc;
+    font-size: 13px;
+  }
+  .note.warn { border-left-color: var(--red); background: rgba(80, 26, 22, .30); color: #f3d3cd; }
+  .note.ok { border-left-color: var(--green); background: rgba(18, 62, 42, .34); color: #d3f2e0; }
+  .ref { color: #8fd8b0; font: 11.5px/1.6 var(--mono); overflow-wrap: anywhere; }
+  .code-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .code-map div { border: 1px solid rgba(139, 195, 157, .16); border-radius: 9px; padding: 8px 10px; background: rgba(4, 20, 14, .45); font-size: 12.5px; }
+  .code-map b { display: block; color: var(--gold); font-size: 12px; }
+  .layout-diagram { border: 1px solid rgba(139, 195, 157, .22); border-radius: 12px; padding: 12px; background: rgba(3, 16, 11, .55); }
+  .lg-row { display: grid; gap: 8px; margin: 6px 0; }
+  .lg-row.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg-row.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg-row.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg-box {
+    border: 1px dashed rgba(143, 199, 238, .42);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #cfe3f0;
+    background: rgba(20, 48, 66, .28);
+    font-size: 12px;
+    text-align: center;
+  }
+  .lg-box.gold { border-color: rgba(230, 201, 122, .55); background: rgba(70, 55, 18, .30); color: #f2e2b6; }
+  .lg-box.muted { border-color: rgba(139, 195, 157, .22); background: rgba(14, 40, 29, .30); color: #b8cfc1; }
+  .felt {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(191, 157, 77, .55);
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255, 240, 193, .07), transparent 55%),
+      linear-gradient(140deg, #0f3a28, #071a12 70%);
+    overflow: hidden;
+  }
+  .felt .cell {
+    position: absolute;
+    border: 1px solid rgba(230, 201, 122, .36);
+    border-radius: 8px;
+    padding: 4px 7px;
+    color: #f4e6c2;
+    background: rgba(4, 18, 12, .62);
+    font-size: 10.5px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .felt .center { left: 50%; top: 48%; transform: translate(-50%, -50%); }
+  .felt .top { left: 50%; top: 3%; transform: translateX(-50%); }
+  .felt .bottom { left: 50%; bottom: 3%; transform: translateX(-50%); }
+  .felt .left { left: 2%; top: 46%; transform: translateY(-50%); }
+  .felt .right { right: 2%; top: 46%; transform: translateY(-50%); }
+  .felt .river { border-style: dashed; color: #bfe0cf; background: rgba(10, 44, 30, .5); }
+  .felt .river.top { top: 17%; }
+  .felt .river.bottom { bottom: 17%; }
+  .felt .river.left { top: 45%; left: 12%; }
+  .felt .river.right { top: 45%; right: 12%; }
+  .felt .meld { border-color: rgba(143, 199, 238, .45); color: #cfe3f0; background: rgba(18, 42, 62, .5); font-size: 9.5px; }
+  .felt .meld.top { top: 26%; }
+  .felt .meld.bottom { bottom: 26%; }
+  .felt .meld.left { top: 40%; left: 10.5%; }
+  .felt .meld.right { top: 40%; right: 10.5%; }
+  .felt .hand { border-color: rgba(121, 212, 164, .55); color: #d9f6e6; background: rgba(12, 58, 38, .62); }
+  .felt .hud { border-color: rgba(217, 105, 98, .5); color: #f6d4cf; background: rgba(66, 22, 18, .55); font-size: 9.5px; }
+  .stack { display: grid; gap: 4px; margin: 8px 0; }
+  .stack .layer {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    border: 1px solid rgba(139, 195, 157, .18);
+    border-radius: 8px;
+    padding: 5px 10px;
+    background: rgba(6, 26, 18, .55);
+    font-size: 12.5px;
+  }
+  .stack .layer b { color: var(--gold); font: 700 12px/1.4 var(--mono); }
+  .stack .layer em { color: #8fd8b0; font-style: normal; font: 11.5px/1.4 var(--mono); }
+  .pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pill-list span { border-radius: 999px; padding: 3px 10px; color: #cfe3d6; background: rgba(24, 72, 50, .5); font-size: 11.5px; }
+  .split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
+  .mini { color: #96b0a1; font-size: 11.5px; }
+  @media (max-width: 980px) {
+    .shell { grid-template-columns: 1fr; }
+    .toc {
+      position: sticky;
+      top: 0;
+      height: auto;
+      z-index: 30;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 8px 10px 6px;
+    }
+    .toc .brand { margin-bottom: 4px; }
+    .toc .brand-mark { width: 26px; height: 26px; flex-basis: 26px; font-size: 14px; }
+    .toc .brand b { font-size: 12px; }
+    .toc .brand small, .toc .meta { display: none; }
+    .toc nav { display: flex; overflow-x: auto; gap: 2px; margin-top: 4px; padding-bottom: 3px; scrollbar-width: thin; }
+    .toc nav a { border-left: 0; border-bottom: 2px solid transparent; padding: 4px 9px; font-size: 11.5px; white-space: nowrap; }
+    .toc nav a.active { border-left: 0; border-bottom-color: var(--gold); }
+    main { padding: 16px 12px 60px; }
+    .grid-2, .grid-3, .split, .code-map { grid-template-columns: 1fr; }
+    .kv { grid-template-columns: 1fr; }
+    .kv dd { border-bottom: 1px dashed rgba(139, 195, 157, .14); }
+    section { scroll-margin-top: 96px; }
+  }
+  @media (orientation: landscape) and (max-height: 430px) {
+    .toc { padding-top: 4px; padding-bottom: 2px; }
+    .toc .brand { display: none; }
+    .toc nav a { padding: 2px 8px; font-size: 10.5px; }
+    main { padding-top: 10px; }
+    header.hero { padding: 16px 18px; }
+    header.hero h1 { font-size: 26px; margin: 8px 0; }
+    header.hero p { font-size: 12.5px; }
+    .hero-tags span { font-size: 10px; padding: 2px 9px; }
+    section { margin-top: 24px; }
+    .lg-row.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .felt .cell { font-size: 8.5px; padding: 2px 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="toc" id="toc">
+    <div class="brand">
+      <span class="brand-mark">雀</span>
+      <span><b>布局方案</b><small>LAYOUT SPEC</small></span>
+    </div>
+    <nav aria-label="文档目录">
+      <a href="#overview">1 概览与页面地图</a>
+      <a href="#shell">2 全局框架与页头</a>
+      <a href="#lobby">3 大厅</a>
+      <a href="#room">4 房间</a>
+      <a href="#table">5 对局牌桌</a>
+      <a href="#zstack">6 层级与 z-index</a>
+      <a href="#settlement">7 结算弹层</a>
+      <a href="#replay">8 对局复盘</a>
+      <a href="#history">9 历史对局</a>
+      <a href="#leaderboard">10 排行榜</a>
+      <a href="#profile">11 个人资料</a>
+      <a href="#study">12 役种实验室</a>
+      <a href="#rules">13 规则页</a>
+      <a href="#responsive">14 响应式与横屏</a>
+      <a href="#interaction">15 交互挂点</a>
+      <a href="#tokens">16 设计令牌与索引</a>
+    </nav>
+    <div class="meta">
+      依据源码生成<br>
+      app.js / styles.css / index.html<br>
+      2026-11-23
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero" id="top">
+      <div class="eyebrow">RIICHI MAHJONG · LAYOUT SPECIFICATION</div>
+      <h1>雀局日麻<br><em>全页面布局方案</em></h1>
+      <p>本文逐页说明当前源码里已经实现的布局：每个页面的 DOM 挂载点、栅格与定位方式、层级关系、滚动策略、移动横屏适配，以及交互会触发的布局变化。所有结论直接取自 <code>app.js</code>、<code>styles.css</code> 和 <code>index.html</code> 的现有实现。</p>
+      <div class="hero-tags">
+        <span>单页壳 #app 声明式渲染</span>
+        <span>桌面与手机横屏双适配</span>
+        <span>牌桌绝对定位 + 2.5D 投影</span>
+        <span>结算内部滚动</span>
+      </div>
+    </header>
+
+    <section id="overview">
+      <h2><span class="num">1</span>概览与页面地图</h2>
+      <p>应用是单入口单页结构：<code>index.html</code> 与 <code>public/game.html</code> 内容一致，只有 <code>&lt;div id="app"&gt;</code> 挂载点，所有页面由 <code>app.js</code> 的 <code>renderShell()</code> 按 <code>state.page</code> 输出字符串并整页重建。</p>
+      <pre>&lt;body&gt;
+  &lt;div id="app"&gt;&lt;/div&gt;
+  &lt;script type="module" src="./app.js?v=200"&gt;&lt;/script&gt;
+&lt;/body&gt;</pre>
+      <p class="ref">index.html · public/game.html → styles.css?v=200 · app.js?v=200</p>
+
+      <h3>页面路由表</h3>
+      <table>
+        <thead><tr><th>state.page</th><th>渲染函数</th><th>主容器类</th><th>布局形态</th></tr></thead>
+        <tbody>
+          <tr><td>lobby（默认）</td><td>renderLobbyPage</td><td>.lobby-page</td><td>全宽纵向流，Hero 双列 + 服务三列</td></tr>
+          <tr><td>room</td><td>renderRoomPage</td><td>.room-page</td><td>标题 + 四座卡片 + 设置双列</td></tr>
+          <tr><td>table</td><td>renderTablePage</td><td>.table-page</td><td>固定视口牌桌，四向绝对定位</td></tr>
+          <tr><td>replay</td><td>renderReplayPage</td><td>.table-page.replay-page</td><td>复用牌桌 + 复盘工具条</td></tr>
+          <tr><td>history</td><td>renderHistoryPage</td><td>.account-page.history-page</td><td>指标四列 + 可滚动记录列表</td></tr>
+          <tr><td>leaderboard</td><td>renderLeaderboardPage</td><td>.account-page.leaderboard-page</td><td>单列服务面板 + 可滚动榜单</td></tr>
+          <tr><td>profile</td><td>renderProfilePage</td><td>.account-page.profile-page</td><td>三列资料面板</td></tr>
+          <tr><td>study</td><td>renderStudyPage</td><td>.study-page</td><td>左预览右役种目录，双栏粘性</td></tr>
+          <tr><td>rules</td><td>renderRulesPage</td><td>.rules-page</td><td>段位表 + 规则两列 + 役种三列</td></tr>
+        </tbody>
+      </table>
+      <p class="ref">app.js:3711 renderShell · 3714-3720 路由分发</p>
+
+      <h3>浮层与抽屉</h3>
+      <p>浮层不占独立路由，由 <code>state.overlay</code> / <code>state.drawer</code> / <code>state.resultInspect</code> 叠加在牌桌或页面之上，统一以 <code>modal-backdrop</code>、<code>table-drawer</code>、<code>result-inspect</code> 三类容器呈现。</p>
+      <div class="grid-3">
+        <div class="card"><h4>overlay</h4><p class="mini">profile 资料编辑、leaderboard-profile 榜单资料卡、player 玩家详情、round 本局结算、match 整场结算。</p></div>
+        <div class="card"><h4>drawer</h4><p class="mini">rules 局内规则、info 房间信息与排名、chat 房间聊天，右侧固定抽屉。</p></div>
+        <div class="card"><h4>其它浮层</h4><p class="mini">opening-deal 配牌动画、call-announcement 鸣牌提示、golden-finger 金手指、riichi-confirm 立直确认。</p></div>
+      </div>
+    </section>
+
+    <section id="shell">
+      <h2><span class="num">2</span>全局框架与页头</h2>
+      <p>所有非牌桌页面共用 <code>renderNav()</code> 输出的页头：左侧品牌、中部主导航、右侧在线状态与玩家胶囊。页头是唯一的全局粘性元素，滚动时固定在顶部。</p>
+      <pre>&lt;header class="app-header"&gt;
+  &lt;button class="brand"&gt;徽记 + 雀局日麻 + 标语&lt;/button&gt;
+  &lt;nav class="main-nav"&gt;大厅 / 房间 / 历史 / 排行 / 资料 ...&lt;/nav&gt;
+  &lt;div class="header-status"&gt;在线圆点 + 状态文本&lt;/div&gt;
+  &lt;button class="profile-chip"&gt;头像 + 昵称 + 段位&lt;/button&gt;
+&lt;/header&gt;</pre>
+      <div class="grid-2">
+        <div class="card">
+          <h4>页头布局</h4>
+          <dl class="kv">
+            <dt>定位</dt><dd><code>position: sticky; top: 0; z-index: 30</code></dd>
+            <dt>排列</dt><dd><code>display: flex; align-items: center; gap: 22px</code></dd>
+            <dt>高度</dt><dd><code>min-height: 64px</code>，水平内边距 <code>clamp(16px, 3vw, 48px)</code></dd>
+            <dt>质感</dt><dd>半透明深绿 + <code>backdrop-filter: blur(18px)</code> + 底部细描边</dd>
+          </dl>
+        </div>
+        <div class="card">
+          <h4>导航与玩家胶囊</h4>
+          <dl class="kv">
+            <dt>导航按钮</dt><dd>最小宽 88px、水平内边距 18px、选中态金色下边线</dd>
+            <dt>禁用态</dt><dd>透明度 .45、颜色灰化（房间内禁止跳页时）</dd>
+            <dt>玩家胶囊</dt><dd>右侧自动靠边 <code>margin-left: auto</code>，34px 圆形头像，圆角 999px</dd>
+            <dt>昵称</dt><dd><code>max-width: 118px</code>，单行省略</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="ref">styles.css:281-376 · app.js:2708 renderNav</p>
+
+      <h3>页面容器基线</h3>
+      <table>
+        <thead><tr><th>容器</th><th>宽度策略</th><th>内边距</th><th>滚动</th></tr></thead>
+        <tbody>
+          <tr><td>.lobby-page 等业务页</td><td>100% 宽，无 max-width</td><td><code>clamp(20px, 3vw, 42px)</code>；大厅底部 70px</td><td>随文档整页滚动</td></tr>
+          <tr><td>.account-page</td><td><code>min(1180px, 100% - 24px)</code></td><td>顶部 26px，底部 80px</td><td>随文档滚动，列表内部单独滚动</td></tr>
+          <tr><td>.table-page</td><td>固定 100vw × 100dvh</td><td>无</td><td>页面本身不滚动</td></tr>
+        </tbody>
+      </table>
+      <div class="note">全局只禁止横向溢出：<code>body { overflow-x: hidden }</code>，纵向滚动全部交给文档或指定容器。</div>
+    </section>
+
+    <section id="lobby">
+      <h2><span class="num">3</span>大厅</h2>
+      <p>大厅是纵向信息流，从上到下依次是：匹配队列条、可继续牌局提示、Hero 主视觉、对局模式面板。</p>
+      <div class="layout-diagram">
+        <div class="lg-row"><div class="lg-box gold">matchmaking-queue · 4 列：说明 / 人数 / 倒计时 / 操作</div></div>
+        <div class="lg-row"><div class="lg-box">resume-room-card · 3 列：标记 / 房间信息 / 继续按钮</div></div>
+        <div class="lg-row c2"><div class="lg-box">Hero 文案区（min 340px）</div><div class="lg-box">Hero 牌桌预览（min 460px）</div></div>
+        <div class="lg-row c4"><div class="lg-box muted">场次</div><div class="lg-box muted">胜率</div><div class="lg-box muted">最高番</div><div class="lg-box muted">段位</div></div>
+        <div class="lg-row"><div class="lg-box">mode-panel · 对局模式与役种实验室入口</div></div>
+      </div>
+      <h3>关键栅格</h3>
+      <table>
+        <thead><tr><th>区块</th><th>布局规则</th><th>要点</th></tr></thead>
+        <tbody>
+          <tr><td>.matchmaking-queue</td><td><code>grid-template-columns: 1fr 1fr auto auto</code></td><td>宽 <code>min(1180px, 100% - 24px)</code>，窄屏隐藏说明段落只保留数字</td></tr>
+          <tr><td>.resume-room-card</td><td><code>auto minmax(0,1fr) auto</code></td><td>宽 <code>min(1120px, 100% - 32px)</code>，断线续局高亮为绿色系</td></tr>
+          <tr><td>.lobby-hero</td><td><code>minmax(340px,1fr) minmax(460px,1.18fr)</code></td><td>至少 510px 高，内边距最大 66px，右图带 <code>rotateY(-2deg)</code> 透视</td></tr>
+          <tr><td>.metric-row</td><td><code>repeat(4, minmax(0,1fr))</code></td><td>四个统计卡等宽，数字 28px 金色</td></tr>
+          <tr><td>.lobby-grid</td><td><code>1.45fr / 0.7fr</code></td><td>历史列表 + 模式面板；大厅当前实际使用 <code>lobby-grid-single</code> 单列</td></tr>
+          <tr><td>.lobby-service-grid</td><td><code>repeat(3, minmax(0,1fr))</code></td><td>资料页与服务面板的三列底座</td></tr>
+        </tbody>
+      </table>
+      <p class="ref">styles.css:24-47 · 390-405 · 469 · app.js:3397 renderLobbyPage</p>
+      <div class="note">Hero 在 <code>@media (max-width: 900px), (max-height: 520px)</code> 下折叠为单列，服务网格同时变为一列，保证手机横屏首屏不横向溢出。</div>
+    </section>
+
+    <section id="room">
+      <h2><span class="num">4</span>房间</h2>
+      <p>房间页由「标题行 → 四座卡片 → 设置双栏」三段组成。未满四人时显示虚线空位卡，离线玩家整卡降饱和、头像转灰度。</p>
+      <div class="layout-diagram">
+        <div class="lg-row c2"><div class="lg-box">房间号标题 + 说明</div><div class="lg-box gold">复制房间号 / 退出房间</div></div>
+        <div class="lg-row c4"><div class="lg-box">东家座卡</div><div class="lg-box">南家座卡</div><div class="lg-box">西家座卡</div><div class="lg-box">北家座卡</div></div>
+        <div class="lg-row c2"><div class="lg-box">房间设置（和了止 / 金手指 / 番缚）</div><div class="lg-box">座位与开局（补人机 / 准备 / 开始）</div></div>
+      </div>
+      <dl class="kv">
+        <dt>.seat-lobby</dt><dd><code>grid-template-columns: repeat(4, minmax(0,1fr))</code>，卡片最小高度 215px，内部 flex 竖排、居中</dd>
+        <dt>.seat-card img</dt><dd>82×82 圆形头像，2px 金色描边；离线态 <code>grayscale(.88) brightness(.6)</code></dd>
+        <dt>.room-options</dt><dd><code>1.2fr / 0.8fr</code> 双栏，设置块内边距 22px</dd>
+        <dt>.toggle-row</dt><dd><code>minmax(0,1fr) auto</code> 两列：说明文字 + 46×25 开关；原生 checkbox 透明覆盖</dd>
+        <dt>.lobby-buttons</dt><dd>flex 自动换行，按钮间距 8px</dd>
+        <dt>房间记录</dt><dd>左侧 2px 金色竖线 + 半透明底，展示最近事件</dd>
+      </dl>
+      <p class="ref">styles.css:573-640 · app.js:3525 renderRoomPage</p>
+    </section>
+
+    <section id="table">
+      <h2><span class="num">5</span>对局牌桌</h2>
+      <p>牌桌是整站唯一固定视口的页面：<code>position: fixed; inset: 0; height: 100dvh; overflow: hidden</code>。内部不参与文档滚动，所有要素通过百分比定位坐落在同一块毡面上。</p>
+
+      <h3>整体分层</h3>
+      <pre>&lt;main class="table-page"&gt;
+  &lt;div class="table-surface"&gt;
+    &lt;img class="table-bg"&gt;           背景图，cover 铺满
+    &lt;div class="table-frame"&gt;         1.5% 内缩金边
+    &lt;div class="table-felt"&gt;          3% 内缩牌面
+      四向 player-tile-rig（底部手牌 / 上家 / 对家 / 下家）
+      .table-projection              牌河 + 桌心 + 骰子 + 计时
+      .opening-deal-overlay          配牌动画
+    &lt;/div&gt;
+    &lt;div class="table-scene-hud"&gt;     头像、点数牌、宝牌、番数、操作栏
+    &lt;div class="table-tools"&gt;        规则 / 信息 / 聊天 / 音效 / 退出
+  &lt;/div&gt;
+  .call-announcement · .table-drawer · 结算浮层 · 金手指
+&lt;/main&gt;</pre>
+
+      <h3>牌桌平面示意</h3>
+      <div class="felt">
+        <span class="cell top">对家头像 + 牌背</span>
+        <span class="cell left">上家</span>
+        <span class="cell right">下家</span>
+        <span class="cell meld top">对家副露</span>
+        <span class="cell meld bottom">自家副露</span>
+        <span class="cell meld left">上家副露</span>
+        <span class="cell meld right">下家副露</span>
+        <span class="cell river top">对家牌河 6 列</span>
+        <span class="cell river bottom">自家牌河 6 列</span>
+        <span class="cell river left">上家牌河 3 列</span>
+        <span class="cell river right">下家牌河 3 列</span>
+        <span class="cell hud top" style="top:40%;right:18%;left:auto;transform:none">番数提示</span>
+        <span class="cell hud bottom" style="bottom:34%;right:8%;left:auto;transform:none">操作栏</span>
+        <span class="cell center">桌心：局数 / 骰子 / 倒计时 / 余牌</span>
+        <span class="cell bottom">自家手牌（13/14 张）</span>
+      </div>
+
+      <h3>四向定位细则</h3>
+      <table>
+        <thead><tr><th>区域</th><th>定位</th><th>尺寸策略</th></tr></thead>
+        <tbody>
+          <tr><td>牌墙装饰 .wall-strip</td><td>上 / 左 / 右三侧，left/right 为纵向 flex</td><td>牌宽 <code>clamp(16px, 1.9vw, 26px)</code>，透明度 .78</td></tr>
+          <tr><td>头像 .avatar-player</td><td>bottom / left / right / top 四角</td><td><code>clamp(48px, 10.5vh, 94px)</code> 圆形，在线圆点 10px</td></tr>
+          <tr><td>点数牌 .player-plate</td><td>四向贴边，底部左 11%、右侧右 10%</td><td>min 132px / max 190px，圆角 999px，双列栅格</td></tr>
+          <tr><td>对家牌背 .opponent-back</td><td>top 12.5% 居中；左右为纵向列</td><td>按手牌张数逐张竖排</td></tr>
+          <tr><td>牌河 .river</td><td>bottom/top 各 6 列；left/right 各 3 列</td><td>牌宽 <code>clamp(18px, 2.55vw, 34px)</code>，内侧堆叠按列换行</td></tr>
+          <tr><td>破河高亮</td><td>最新一张 <code>.latest</code> 金色光晕</td><td>立直宣言牌加独立竖条标记</td></tr>
+          <tr><td>副露 .meld-zone</td><td>自家右下、上家左下、对家中上、下家右下</td><td>单张 <code>clamp(18px, 2.1vw, 28px)</code>；侧边在横屏下改为连续单列</td></tr>
+          <tr><td>手牌 .hand-zone</td><td>左右各内缩 7.3%，底部 1.2%</td><td>牌宽 <code>clamp(31px, 4.15vw, 64px)</code>，高宽比 4:3</td></tr>
+          <tr><td>桌心 .round-center</td><td>left 50%、top 48.5%，居中</td><td>点击展开局数/庄家/余牌卡片</td></tr>
+        </tbody>
+      </table>
+      <p class="ref">styles.css:752-1070 · app.js:7017 renderTablePage · 6716 renderRoundCenter</p>
+
+      <h3>侧边副露单列规则</h3>
+      <p>横屏下左右两家的副露不再横向铺开，而是整组竖排：副露容器改为 <code>flex-direction: column</code>，每张牌占据固定 22×18 的格子，右侧副露使用 <code>column-reverse</code> 保持从身体向外延伸的视觉顺序。这样不会与牌河争抢水平空间。</p>
+      <p class="ref">styles.css:5649-5672（@media orientation: landscape）</p>
+
+      <h3>桌心与倒计时</h3>
+      <div class="split">
+        <div class="card">
+          <h4>桌心结构</h4>
+          <ul>
+            <li>四个方位的立直棒槽位 <code>.center-riichi-slots</code>，分别贴边排列。</li>
+            <li>回合箭头 <code>.center-turn-arrows</code>，仅当前行动座位高亮。</li>
+            <li>中心读数：局数 + 本场 + 两枚骰子 + 决策倒计时 + 余牌数。</li>
+            <li>点击后 <code>.round-center.is-open</code> 展开 <code>.round-pill</code>，展示庄家与剩余牌数。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>交互细节</h4>
+          <ul>
+            <li>展开/收起只切换已挂载节点上的 class，避免整桌重绘导致骰子和立直棒动画重播。</li>
+            <li>倒计时文本由服务端截止时间驱动，15 秒出牌、鸣牌、抢杠共用同一时钟显示。</li>
+            <li>结算阶段桌心箭头进入 inactive 态，仍保留局数与余牌可读。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ref">app.js:6735-6752 · 7590-7601 toggleCenterInfo</p>
+
+      <h3>操作栏与临时托管</h3>
+      <dl class="kv">
+        <dt>.action-rail</dt><dd>右侧 8.2%、底部 30%，竖排按钮，宽 <code>clamp(82px, 9vw, 124px)</code></dd>
+        <dt>.turn-actions</dt><dd>轮到自己时改为横向一行，右 8%、底 24%，宽度由内容决定</dd>
+        <dt>抢杠 .chankan-actions</dt><dd>z-index 36，金色描边 + <code>0 0 0 100vmax</code> 暗角遮罩，循环呼吸高亮</dd>
+        <dt>托管 .autoplay-banner</dt><dd>顶部居中 z-index 38，AI 徽标 + 两行说明 + 取消托管</dd>
+        <dt>操作按钮</dt><dd>最小高度 <code>clamp(29px, 4.4vh, 44px)</code>，立直按钮放大到 36-54px</dd>
+      </dl>
+      <p class="ref">styles.css:1439-1557 · 3270-3334</p>
+
+      <h3>右侧工具与抽屉</h3>
+      <p>规则、房间信息、聊天、音效、退出五个圆形按钮垂直排列在右侧 1% 处（top 17%）。点击后从右侧滑出 <code>.table-drawer</code>：固定定位、宽 <code>min(440px, 48vw)</code>、内部 <code>.drawer-scroll</code> 独立滚动，聊天抽屉底部固定输入栏。</p>
+      <p class="ref">styles.css:1575-1669 · app.js:6925 renderTableTools · 6972 renderDrawer</p>
+    </section>
+
+    <section id="zstack">
+      <h2><span class="num">6</span>层级与 z-index</h2>
+      <p>牌桌场景的所有要素共处一个定位上下文，靠 z-index 明确前后关系。下表按从底到顶排列，取值来自当前 CSS。</p>
+      <div class="stack">
+        <div class="layer"><b>1</b><span>牌墙装饰 .wall-strip</span><em>装饰层</em></div>
+        <div class="layer"><b>5</b><span>对家牌背 .opponent-back</span><em>牌面下层</em></div>
+        <div class="layer"><b>7</b><span>牌河 .river</span><em>桌面投影内</em></div>
+        <div class="layer"><b>8</b><span>房号标识 .table-identity / 阶段徽标</span><em>信息层</em></div>
+        <div class="layer"><b>9</b><span>桌心 .round-center</span><em>牌河之上</em></div>
+        <div class="layer"><b>10</b><span>宝牌面板 .dora-panel / 副露 .meld-zone</span><em>信息与副露</em></div>
+        <div class="layer"><b>11-12</b><span>点数牌 .player-plate / 头像 .avatar-player</span><em>玩家身份</em></div>
+        <div class="layer"><b>16</b><span>自家手牌 .hand-zone</span><em>最高牌面层</em></div>
+        <div class="layer"><b>18-25</b><span>番数提示 / 操作栏 / 牌桌 HUD</span><em>交互层</em></div>
+        <div class="layer"><b>30</b><span>右侧工具 .table-tools</span><em>工具层</em></div>
+        <div class="layer"><b>36-38</b><span>抢杠操作栏 / 托管横幅</span><em>强提示</em></div>
+        <div class="layer"><b>46</b><span>四家手牌检视 .result-inspect</span><em>结算辅助</em></div>
+        <div class="layer"><b>80</b><span>房间抽屉 .table-drawer</span><em>覆盖牌桌</em></div>
+        <div class="layer"><b>100</b><span>结算与资料浮层 .modal-backdrop</span><em>最高页面层</em></div>
+        <div class="layer"><b>340</b><span>金手指面板 .golden-finger-backdrop</span><em>工具模态</em></div>
+      </div>
+      <div class="note">记忆提示：鸣牌提示动画必须挂在 <code>.table-felt</code> 直层并使用 z-index 190，避免被 3D 投影的 stacking context 吞掉；当前实现已用内联层级覆盖保留这一约定。</div>
+      <p class="ref">styles.css 中 z-index 定义：765 · 769 · 781 · 801 · 835 · 904 · 1002 · 1031 · 1047 · 1056 · 1301 · 1441 · 1577 · 1637 · 1673 · 3272 · 4616 · 4836 · 8128</p>
+    </section>
+
+    <section id="settlement">
+      <h2><span class="num">7</span>结算弹层</h2>
+      <p>本局结算与整场结算共用 <code>modal-backdrop</code> 底座，但内容区结构不同：前者按和牌/流局分两种正文，后者是最终排名。两者都保证「内容可滚动、操作按钮固定」。 </p>
+      <div class="layout-diagram">
+        <div class="lg-row"><div class="lg-box gold">modal-backdrop · fixed inset 0 · grid place-items center · blur(8px)</div></div>
+        <div class="lg-row"><div class="lg-box">round-modal / match-modal · 宽 min(760px, 94vw) · flex column</div></div>
+        <div class="lg-row"><div class="lg-box">round-modal-body · flex 1 · overflow-y auto · 惯性滚动</div></div>
+        <div class="lg-row c3"><div class="lg-box muted">四家确认 2×2</div><div class="lg-box muted">查看四家手牌</div><div class="lg-box muted">继续 / 结算按钮</div></div>
+      </div>
+      <h3>可滚动结算实现</h3>
+      <dl class="kv">
+        <dt>.modal-backdrop</dt><dd>z-index 100，固定全屏，<code>display: grid; place-items: center</code>，背景深色半透明</dd>
+        <dt>.round-modal</dt><dd><code>width: min(760px, 94vw)</code>；<code>display: flex; flex-direction: column; overflow: hidden</code>，让正文区自己滚动</dd>
+        <dt>.round-modal-body</dt><dd><code>flex: 1 1 auto; min-height: 0; overflow-y: auto</code>，<code>overscroll-behavior: contain</code>、<code>-webkit-overflow-scrolling: touch</code>、<code>touch-action: pan-y</code></dd>
+        <dt>安全区</dt><dd>底部内边距 <code>max(10px, env(safe-area-inset-bottom))</code>，按钮区同样处理，避免刘海屏遮挡</dd>
+        <dt>滚动提示</dt><dd><code>.settlement-scroll-hint</code> 粘在正文底部，渐变遮罩提示还能继续下滑</dd>
+        <dt>按钮区</dt><dd><code>.round-modal-actions</code> 不参与滚动，位于正文下方，占满宽度</dd>
+      </dl>
+      <p class="ref">styles.css:1671-1784 · app.js:7440 renderTableModal · 7325 renderResultCloseStatus</p>
+
+      <h3>四家确认与自动推进</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>本局确认</h4>
+          <ul>
+            <li>确认区为 2×2 栅格，逐座显示已关闭状态并用 ✓ 标记。</li>
+            <li>标题行显示 <code>n/4 已关闭</code>，下方显示 30 秒自动关闭倒计时。</li>
+            <li>按钮在本人已确认后改为「等待其他玩家 · n/4」并禁用。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>整场确认</h4>
+          <ul>
+            <li>最终排名列表逐行展示名次、头像、昵称、点数，第一名高亮。</li>
+            <li>含真人房间显示「n 秒后自动返回房间准备」；全机器人房间显示自动销毁提示。</li>
+            <li>确认按钮与自动返回条互斥显示，避免重复操作。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note ok">结算期间仍可点「查看四家手牌」进入 <code>result-inspect</code>，此时结算浮层隐藏、牌桌露出，但服务端倒计时继续走；退出检视后回到结算。</div>
+      <p class="ref">app.js:7344 renderMatchCloseStatus · 7386 renderResultInspect · 7446-7449 检视时隐藏结算</p>
+    </section>
+
+    <section id="replay">
+      <h2><span class="num">8</span>对局复盘</h2>
+      <p>复盘复用牌桌视觉，但换成只读布局：牌桌本体 + 顶部工具条 + 底部时间轴 + 可选局目抽屉。不出现操作栏，所有牌面按当前回放步骤重绘。</p>
+      <div class="layout-diagram">
+        <div class="lg-row"><div class="lg-box gold">replay-toolbar · 返回 / 标题 / 局数步骤 / 视角切换 / 音效</div></div>
+        <div class="lg-row c2"><div class="lg-box">replay-stage · 只读牌桌</div><div class="lg-box">replay-round-drawer · 局目列表（可收起）</div></div>
+        <div class="lg-row"><div class="lg-box">replay-timeline · 事件读数 + 最初/上一步/进度条/下一步/最终</div></div>
+      </div>
+      <h3>两种查看形态</h3>
+      <table>
+        <thead><tr><th>场景</th><th>布局</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>历史页内嵌复盘面板</td><td><code>.replay-workbench</code> 双列：左侧局目列表 260px、右侧主舞台</td><td>视口小于 900px 或高 520px 时改单列，局目列表限高 165px 内部滚动</td></tr>
+          <tr><td>全屏复盘</td><td><code>.table-page.replay-page</code> 固定视口</td><td>工具栏横向排布，局目抽屉从右侧展开，时间轴固定在左下</td></tr>
+        </tbody>
+      </table>
+      <h3>牌面与视角</h3>
+      <ul>
+        <li>上帝视角显示四家已知信息；玩家视角按选中座位旋转到主视角。</li>
+        <li>手牌、副露、牌河都按座向旋转：上家 180°、左右家 ±90°，副露与手牌保持同一列中心线。</li>
+        <li>每一步切换只替换舞台片段与事件读数，进度条保持连续，不重建整页。</li>
+      </ul>
+      <p class="ref">styles.css:102-260 · 3937-4270 · app.js:3253 renderReplayPage · 3325 applyReplayStepToStage</p>
+    </section>
+
+    <section id="history">
+      <h2><span class="num">9</span>历史对局</h2>
+      <div class="layout-diagram">
+        <div class="lg-row c2"><div class="lg-box">页标题 + 说明</div><div class="lg-box gold">刷新记录</div></div>
+        <div class="lg-row c4"><div class="lg-box muted">已完成房间</div><div class="lg-box muted">最终第一</div><div class="lg-box muted">房间胜率</div><div class="lg-box muted">当前归档</div></div>
+        <div class="lg-row"><div class="lg-box">history-panel · 最近房间列表（内部滚动）</div></div>
+      </div>
+      <dl class="kv">
+        <dt>页面容器</dt><dd><code>.account-page.history-page</code>，宽 <code>min(1180px, 100% - 24px)</code></dd>
+        <dt>指标行</dt><dd>四等分栅格，与大厅的 <code>metric-row</code> 共用样式</dd>
+        <dt>列表高度</dt><dd><code>max-height: min(68vh, 760px)</code>，超出后列表内部滚动</dd>
+        <dt>记录卡片</dt><dd>双行头：状态徽章 + 房间号；下方时间、人数、最终点数；已完成记录追加复盘/收藏/删除按钮</dd>
+        <dt>收藏锁定</dt><dd>已收藏记录删除按钮 <code>disabled</code>，避免误删</dd>
+      </dl>
+      <p class="ref">styles.css:5560-5584 · app.js:3456 renderHistoryPage</p>
+    </section>
+
+    <section id="leaderboard">
+      <h2><span class="num">10</span>排行榜</h2>
+      <p>排行榜是账号页里最简单的单列布局：标题 + 一个全宽服务面板。真正的信息密度在面板内部的列表行。</p>
+      <div class="grid-2">
+        <div class="card">
+          <h4>页面结构</h4>
+          <ul>
+            <li>顶部 <code>page-heading</code>：赛季说明 + 刷新按钮。</li>
+            <li>主体 <code>lobby-service-grid.account-single</code>：强制单列全宽。</li>
+            <li>面板内依次是赛季切换、前三摘要、完整榜单。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>榜单行栅格</h4>
+          <ul>
+            <li>基础三列：名次 24px / 玩家信息 1fr / 段位分 auto。</li>
+            <li>账号页放大版：名次 38px、行高至少 42px。</li>
+            <li>列表高度 <code>min(70vh, 860px)</code>，内部滚动并保留滚动条槽位。</li>
+            <li>整行可点击，打开玩家资料浮层。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ref">styles.css:74-78 · 5585-5600 · app.js:3494 renderLeaderboardPage · 2868 renderLeaderboardPanel</p>
+    </section>
+
+    <section id="profile">
+      <h2><span class="num">11</span>个人资料</h2>
+      <p>个人资料页横向三段：左侧生涯数据、中间役满收藏、右侧社交与好友入口。桌面为三列不等宽，平板改为「左两行、右跨行」，手机直接单列。</p>
+      <table>
+        <thead><tr><th>视口</th><th>profile-page .account-three</th></tr></thead>
+        <tbody>
+          <tr><td>宽屏</td><td><code>.94fr / 1.18fr / .88fr</code>，三列等高</td></tr>
+          <tr><td>中等宽度</td><td>两列：第 1、3 块在左列上下排，第 2 块跨两行占右列</td></tr>
+          <tr><td>手机 / 短横屏</td><td>回退单列，三块顺次排列</td></tr>
+        </tbody>
+      </table>
+      <h3>资料弹层</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>编辑资料 .profile-modal</h4>
+          <ul>
+            <li>宽 <code>min(620px, 92vw)</code>，顶部标题行左右并排头像与说明。</li>
+            <li>昵称输入框整行；头像区为 4 个圆形选项的栅格，另提供本地上传按钮。</li>
+            <li>底部操作按钮右对齐。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>玩家详情 .player-detail-modal</h4>
+          <ul>
+            <li>宽 <code>min(880px, 94vw)</code>，最大高 90dvh。</li>
+            <li>两列：左侧身份与段位，右侧本局信息 + 生涯战绩 2×2 栅格。</li>
+            <li>非本人玩家显示加好友、私聊按钮。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ref">styles.css:1681-1726 · 1786-1792 · 9771-9780 · 10095-10116 · app.js:3508 · 3724 · 3816</p>
+    </section>
+
+    <section id="study">
+      <h2><span class="num">12</span>役种实验室</h2>
+      <p>左预览、右目录的经典双栏，两侧都使用粘性定位，让滚动查看役种时预览始终可见。</p>
+      <div class="layout-diagram">
+        <div class="lg-row"><div class="lg-box">page-heading：标题说明 + 已选役种计数</div></div>
+        <div class="lg-row c2"><div class="lg-box">preview-fixed（sticky top 82px）+ detail-card</div><div class="lg-box">catalog-panel（sticky，限高 calc(100vh - 98px)）</div></div>
+      </div>
+      <dl class="kv">
+        <dt>.study-layout</dt><dd><code>minmax(0,1.45fr) minmax(350px,.72fr)</code>，间距 18px</dd>
+        <dt>.preview-fixed</dt><dd><code>position: sticky; top: 82px</code>，为页头预留高度</dd>
+        <dt>.preview-result</dt><dd>四列信息：牌型 / 番数 / 符数点数 / 宝牌，役种集合横跨整行</dd>
+        <dt>.catalog-list</dt><dd>独立滚动，最大高 <code>calc(100vh - 158px)</code>，自定义滚动条</dd>
+        <dt>.yaku-card</dt><dd>两列 <code>1fr / 88px</code>：信息区 + 加入模拟按钮</dd>
+      </dl>
+      <p class="ref">styles.css:645-737 · app.js:3611 renderStudyPage</p>
+    </section>
+
+    <section id="rules">
+      <h2><span class="num">13</span>规则页</h2>
+      <p>规则页是纯文档型布局：段位参考区在前，规则条目两列，完整役种表按番数分组三列。</p>
+      <div class="layout-diagram">
+        <div class="lg-row"><div class="lg-box">rank-reference：段位表 + 公式 + 荣誉称号</div></div>
+        <div class="lg-row c2"><div class="lg-box">规则章节</div><div class="lg-box">规则章节</div></div>
+        <div class="lg-row c3"><div class="lg-box muted">1 番役</div><div class="lg-box muted">2 番役</div><div class="lg-box muted">3/6 番役 + 役满</div></div>
+      </div>
+      <p class="ref">styles.css:739-750 · app.js:3672 renderRulesPage</p>
+      <div class="note">规则页文案里关于 Rating 的说明与后端实现存在已知口径差异，本文只描述布局，不涉及分数规则本身。</div>
+    </section>
+
+    <section id="responsive">
+      <h2><span class="num">14</span>响应式与移动横屏</h2>
+      <p>适配以高度为主、宽度为辅：横屏媒体查询被大量使用，因为牌桌是横向布局的方寸天地。断点从小到大依次生效，后写的规则覆盖先写的。</p>
+      <table>
+        <thead><tr><th>媒体条件</th><th>主要变化</th></tr></thead>
+        <tbody>
+          <tr><td><code>max-width: 900px</code> / <code>max-height: 520px</code></td><td>大厅 Hero 单列、服务网格单列、复盘工作台单列、玩家详情弹层收窄</td></tr>
+          <tr><td><code>max-width: 760px</code></td><td>账号页左右留白缩小、资料标题可换行、榜单行栅格降级</td></tr>
+          <tr><td><code>landscape and (max-height: 600px)</code></td><td>隐藏牌桌 HUD、毡面内缩改 2%、头像 38-50px、按钮与字号整体压缩</td></tr>
+          <tr><td><code>landscape and (max-height: 430px)</code></td><td>牌宽变量降到 <code>clamp(31px,4.05vw,39px)</code>，牌河 <code>clamp(16px,2.35vw,23px)</code>，左右副露改单列</td></tr>
+          <tr><td><code>landscape and (max-width: 620px) and (max-height: 340px)</code></td><td>568×320 级别专项微调：底部头像与副露位置重排，保证手牌、三组副露和四家身份同屏</td></tr>
+          <tr><td><code>max-width: 980px</code></td><td>本文档自身的侧栏折叠为顶部单行滚动目录</td></tr>
+        </tbody>
+      </table>
+      <h3>横屏下的取舍</h3>
+      <ul>
+        <li>高度不足时先隐藏次要 HUD，再缩小牌面与按钮，最后才重排副露与头像。</li>
+        <li>底部手牌区始终保持单行；立直锁定的手牌用「锁」角标与降透明度提示不可选。</li>
+        <li>整页滚动要求依然成立：大厅、房间、账号页可自由滚动；只在对局与复盘固定视口，结算与抽屉内部滚动。</li>
+        <li>安全区使用 <code>env(safe-area-inset-bottom)</code>，避免底部手牌与结算按钮被系统手势区遮挡。</li>
+      </ul>
+      <p class="ref">styles.css:249 · 2176-2186 · 2225-2350 · 5622-5700 · 9647 · 10171</p>
+    </section>
+
+    <section id="interaction">
+      <h2><span class="num">15</span>交互挂点与状态豁免</h2>
+      <p>布局不只会静态重排，若干交互会临时改变层级或行内样式。下面是当前实现里已经存在的挂点。</p>
+      <div class="grid-2">
+        <div class="card">
+          <h4>牌桌</h4>
+          <ul>
+            <li>点击桌心只切换 <code>is-open</code>，不重建页面，避免动画重播。</li>
+            <li>选中手牌为 <code>selected</code>，双击同一张牌 380ms 内完成出牌。</li>
+            <li>摸牌、宝牌、推荐牌分别带独立角标 <code>摸 / 宝 / 荐</code>。</li>
+            <li>立直后手牌进入 <code>riichi-locked</code> 灰度态，仅可切出的牌保持可选。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>浮层</h4>
+          <ul>
+            <li>点击遮罩空白处或关闭按钮收起 overlay。</li>
+            <li>结算正文独立滚动，按钮区固定在底部。</li>
+            <li>长按结算控件隐藏结算页，露出牌桌供查看，服务端倒计时不暂停。</li>
+            <li>金手指面板覆盖在最高层，选牌与确认分两步。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ref">app.js:7590 toggleCenterInfo · 7360 双击判定 · 7860 长按结算检视</p>
+    </section>
+
+    <section id="tokens">
+      <h2><span class="num">16</span>设计令牌与代码索引</h2>
+      <h3>核心设计令牌</h3>
+      <table>
+        <thead><tr><th>变量</th><th>值</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>--bg</td><td>#06110d</td><td>全局深绿底色</td></tr>
+          <tr><td>--panel / --panel-2</td><td>#0d2b21 / #12392b</td><td>卡片与次级面板</td></tr>
+          <tr><td>--gold / --gold-2</td><td>#e6c97a / #b8913e</td><td>强调色、描边、数字</td></tr>
+          <tr><td>--line / --line-strong</td><td>rgba(139,195,157,.32) / rgba(218,189,111,.68)</td><td>普通描边与高亮描边</td></tr>
+          <tr><td>--tile-w / --tile-h</td><td>clamp(31px,4.15vw,64px) / ×1.3333</td><td>手牌尺寸</td></tr>
+          <tr><td>--river-w / --river-h</td><td>clamp(18px,2.55vw,34px) / ×1.3333</td><td>牌河尺寸</td></tr>
+        </tbody>
+      </table>
+
+      <h3>代码索引</h3>
+      <div class="code-map">
+        <div><b>页面路由</b><span class="ref">app.js:3711 renderShell</span></div>
+        <div><b>大厅</b><span class="ref">app.js:3397 · styles.css:377-512</span></div>
+        <div><b>房间</b><span class="ref">app.js:3525 · styles.css:573-640</span></div>
+        <div><b>牌桌</b><span class="ref">app.js:7017 · styles.css:752-1070</span></div>
+        <div><b>桌心</b><span class="ref">app.js:6716 renderRoundCenter</span></div>
+        <div><b>操作栏</b><span class="ref">styles.css:1439-1557</span></div>
+        <div><b>结算</b><span class="ref">app.js:7440 renderTableModal · styles.css:1671-1784</span></div>
+        <div><b>四家检视</b><span class="ref">app.js:7386 · styles.css:4832-4900</span></div>
+        <div><b>复盘</b><span class="ref">app.js:3253 · styles.css:102-260</span></div>
+        <div><b>历史</b><span class="ref">app.js:3456 · styles.css:5560-5584</span></div>
+        <div><b>排行榜</b><span class="ref">app.js:3494 · styles.css:74-78 · 5585-5600</span></div>
+        <div><b>资料</b><span class="ref">app.js:3508 · 3724 · styles.css:9771-10116</span></div>
+        <div><b>实验室</b><span class="ref">app.js:3611 · styles.css:645-737</span></div>
+        <div><b>规则页</b><span class="ref">app.js:3672 · styles.css:739-750</span></div>
+        <div><b>断点</b><span class="ref">styles.css:249 · 2225-2350 · 5622-5700</span></div>
+        <div><b>工具与抽屉</b><span class="ref">app.js:6925 · 6972 · styles.css:1575-1669</span></div>
+      </div>
+      <p class="ref" style="margin-top:16px">源码根目录：C:\Users\TU\AIOA\2026-11-20\task-9DSKXj\sites\riichi-mahjong</p>
+    </section>
+  </main>
+</div>
+<script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc nav a'));
+    var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    function setActive() {
+      var y = window.scrollY + 120;
+      var index = 0;
+      targets.forEach(function (el, i) { if (el && el.offsetTop <= y) index = i; });
+      links.forEach(function (a, i) { a.classList.toggle('active', i === index); });
+    }
+    window.addEventListener('scroll', setActive, { passive: true });
+    window.addEventListener('resize', setActive);
+    setActive();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,856 @@
+{
+  "version": 2,
+  "updatedAt": "2026-11-26",
+  "note": "两套主题并行维护。wa=暗金深红和风，cat=粉蓝猫爪风。两套都保留，后续按 slot 名称对齐替换。",
+  "themes": {
+    "wa": {
+      "label": "和风 · 暗金深红",
+      "dir": "wa",
+      "slots": {
+        "rank-1": {
+          "file": "rank-1.png",
+          "use": "????????????"
+        },
+        "rank-2": {
+          "file": "rank-2.png",
+          "use": "????????????"
+        },
+        "rank-3": {
+          "file": "rank-3.png",
+          "use": "????????????"
+        },
+        "rank-4": {
+          "file": "rank-4.png",
+          "use": "????????????"
+        },
+        "list-row": {
+          "file": "list-row.png",
+          "use": "??????????"
+        },
+        "panel-large": {
+          "file": "panel-large.png",
+          "use": "大面板"
+        },
+        "btn-plus": {
+          "file": "btn-plus.png",
+          "use": "加/上调"
+        },
+        "btn-minus": {
+          "file": "btn-minus.png",
+          "use": "减/下调"
+        },
+        "btn-close": {
+          "file": "btn-close.png",
+          "use": "关闭"
+        },
+        "btn-back": {
+          "file": "btn-back.png",
+          "use": "返回"
+        },
+        "btn-gold": {
+          "file": "btn-gold.png",
+          "use": "主按钮（金色）"
+        },
+        "btn-ghost": {
+          "file": "btn-ghost.png",
+          "use": "次按钮（透明）"
+        },
+        "btn-danger": {
+          "file": "btn-danger.png",
+          "use": "危险按钮"
+        },
+        "btn-primary": {
+          "file": "btn-primary.png",
+          "use": "主按钮（绿色）"
+        },
+        "icon-reach": {
+          "file": "icon-reach.png",
+          "use": "立直图标"
+        },
+        "panel-dialog": {
+          "file": "panel-dialog.png",
+          "use": "弹窗面板 760x440"
+        },
+        "seat-east": {
+          "file": "seat-east.png",
+          "use": "座风东"
+        },
+        "seat-south": {
+          "file": "seat-south.png",
+          "use": "座风南"
+        },
+        "seat-west": {
+          "file": "seat-west.png",
+          "use": "座风西"
+        },
+        "seat-north": {
+          "file": "seat-north.png",
+          "use": "座风北"
+        },
+        "honba-badge": {
+          "file": "honba-badge.png",
+          "use": "本场数徽标"
+        },
+        "riichi-stick": {
+          "file": "riichi-stick.png",
+          "use": "立直棒1000点"
+        },
+        "mark-tenpai": {
+          "file": "mark-tenpai.png",
+          "use": "听牌角标"
+        },
+        "mark-agari": {
+          "file": "mark-agari.png",
+          "use": "可和牌角标"
+        },
+        "panel-rules": {
+          "file": "panel-rules.png",
+          "use": "规则面板背景"
+        },
+        "panel-chat": {
+          "file": "panel-chat.png",
+          "use": "聊天面板背景"
+        },
+        "panel-room": {
+          "file": "panel-room.png",
+          "use": "房间信息面板背景"
+        },
+        "card-create-room": {
+          "file": "card-create-room.png",
+          "use": "创建房间卡片"
+        },
+        "card-join-room": {
+          "file": "card-join-room.png",
+          "use": "加入房间卡片"
+        },
+        "card-han-shibari": {
+          "file": "card-han-shibari.png",
+          "use": "番缚设置卡片"
+        },
+        "badge-owner": {
+          "file": "badge-owner.png",
+          "use": "房主标记"
+        },
+        "badge-ready": {
+          "file": "badge-ready.png",
+          "use": "准备状态标记"
+        },
+        "title-agari": {
+          "file": "title-agari.png",
+          "use": "和牌标题"
+        },
+        "title-draw": {
+          "file": "title-draw.png",
+          "use": "流局标题"
+        },
+        "title-four-kans": {
+          "file": "title-four-kans.png",
+          "use": "四杠流局标题"
+        },
+        "icon-room-info": {
+          "file": "icon-room-info.png",
+          "use": "房间信息入口",
+          "alias": "icon-only/icon-room-info.png"
+        },
+        "icon-chat": {
+          "file": "icon-chat.png",
+          "use": "聊天入口",
+          "alias": "icon-only/icon-chat.png"
+        },
+        "icon-settings": {
+          "file": "icon-settings.png",
+          "use": "设置",
+          "alias": "icon-only/icon-settings.png"
+        },
+        "icon-audio": {
+          "file": "icon-audio.png",
+          "use": "音效",
+          "alias": "icon-only/icon-audio.png"
+        },
+        "icon-close": {
+          "file": "icon-close.png",
+          "use": "关闭",
+          "alias": "icon-only/icon-close.png"
+        },
+        "act-continue": {
+          "file": "act-continue.png",
+          "use": "继续下一局",
+          "alias": "icon-only/act-continue.png"
+        },
+        "act-return-room": {
+          "file": "act-return-room.png",
+          "use": "返回房间",
+          "alias": "icon-only/act-return-room.png"
+        },
+        "act-end-room": {
+          "file": "act-end-room.png",
+          "use": "结束房间",
+          "alias": "icon-only/act-end-room.png"
+        },
+        "act-exit-room": {
+          "file": "act-exit-room.png",
+          "use": "退出房间",
+          "alias": "icon-only/act-exit-room.png"
+        },
+        "act-han-shibari": {
+          "file": "act-han-shibari.png",
+          "use": "番缚模式",
+          "alias": "icon-only/act-han-shibari.png"
+        },
+        "settlement-bg": {
+          "file": "settlement-bg.png",
+          "webp": "settlement-bg.webp",
+          "use": "结算弹窗背景（叠在牌桌上的弹窗，非整页）"
+        },
+        "metric-card": {
+          "file": "metric-card.png",
+          "use": "????????360x160"
+        },
+        "rank-metric": {
+          "file": "rank-metric.png",
+          "use": "???????360x160"
+        },
+        "history-row": {
+          "file": "history-row.png",
+          "use": "??????1200x120"
+        },
+        "rank-row": {
+          "file": "rank-row.png",
+          "use": "???????1200x90"
+        },
+        "rule-section": {
+          "file": "rule-section.png",
+          "use": "????????1200x600"
+        },
+        "yaku-card": {
+          "file": "yaku-card.png",
+          "use": "?????480x120"
+        },
+        "filter-button": {
+          "file": "filter-button.png",
+          "use": "??????????180x44"
+        },
+        "profile-input": {
+          "file": "profile-input.png",
+          "use": "????????600x80"
+        },
+        "profile-avatar-option": {
+          "file": "profile-avatar-option.png",
+          "use": "??????300x180"
+        },
+        "profile-theme-option": {
+          "file": "profile-theme-option.png",
+          "use": "??????300x180"
+        },
+        "player-plate": {
+          "file": "player-plate.png",
+          "use": "???????????"
+        },
+        "seat-avatar-frame": {
+          "file": "seat-avatar-frame.png",
+          "use": "???????????"
+        },
+        "hud-button": {
+          "file": "hud-button.png",
+          "use": "????????"
+        },
+        "fan-hint": {
+          "file": "fan-hint.png",
+          "use": "???????????"
+        },
+        "replay-toolbar": {
+          "file": "replay-toolbar.png",
+          "use": "???????????"
+        },
+        "replay-drawer": {
+          "file": "replay-drawer.png",
+          "use": "????????????"
+        },
+        "replay-timeline": {
+          "file": "replay-timeline.png",
+          "use": "????????????"
+        },
+        "room-center-button": {
+          "file": "room-center-button.png",
+          "use": "????????"
+        },
+        "toast": {
+          "file": "toast.png",
+          "use": "Toast ?????????"
+        },
+        "chat-bubble": {
+          "file": "chat-bubble.png",
+          "use": "????????????"
+        }
+      },
+      "missing": [
+        "avatar-frame-normal",
+        "avatar-frame-dealer",
+        "avatar-frame-riichi",
+        "avatar-frame-agari"
+      ]
+    },
+    "cat": {
+      "label": "猫爪 · 粉蓝",
+      "dir": "cat",
+      "slots": {
+        "icon-room-info": {
+          "file": "icon-room-info.png",
+          "use": "房间信息入口（含标签）",
+          "alias": "icon-only/icon-room-info.png"
+        },
+        "icon-chat": {
+          "file": "icon-chat.png",
+          "use": "聊天入口",
+          "alias": "icon-only/icon-chat.png"
+        },
+        "icon-settings": {
+          "file": "icon-settings.png",
+          "use": "设置",
+          "alias": "icon-only/icon-settings.png"
+        },
+        "icon-audio": {
+          "file": "icon-audio.png",
+          "use": "音效",
+          "alias": "icon-only/icon-audio.png"
+        },
+        "icon-close": {
+          "file": "icon-close.png",
+          "use": "关闭",
+          "alias": "icon-only/icon-close.png"
+        },
+        "act-continue": {
+          "file": "act-continue.png",
+          "use": "继续下一局",
+          "alias": "icon-only/act-continue.png"
+        },
+        "act-return-room": {
+          "file": "act-return-room.png",
+          "use": "返回房间",
+          "alias": "icon-only/act-return-room.png"
+        },
+        "act-end-room": {
+          "file": "act-end-room.png",
+          "use": "结束房间",
+          "alias": "icon-only/act-end-room.png"
+        },
+        "act-exit-room": {
+          "file": "act-exit-room.png",
+          "use": "退出房间",
+          "alias": "icon-only/act-exit-room.png"
+        },
+        "act-han-shibari": {
+          "file": "act-han-shibari.png",
+          "use": "番缚模式",
+          "alias": "icon-only/act-han-shibari.png"
+        },
+        "seat-east": {
+          "file": "seat-east.png",
+          "use": "座风东"
+        },
+        "seat-south": {
+          "file": "seat-south.png",
+          "use": "座风南"
+        },
+        "seat-west": {
+          "file": "seat-west.png",
+          "use": "座风西"
+        },
+        "seat-north": {
+          "file": "seat-north.png",
+          "use": "座风北"
+        },
+        "honba-badge": {
+          "file": "honba-badge.png",
+          "use": "本场数徽标"
+        },
+        "riichi-stick": {
+          "file": "riichi-stick.png",
+          "use": "立直棒1000点"
+        },
+        "mark-tenpai": {
+          "file": "mark-tenpai.png",
+          "use": "听牌角标"
+        },
+        "mark-agari": {
+          "file": "mark-agari.png",
+          "use": "可和牌角标"
+        },
+        "panel-rules": {
+          "file": "panel-rules.png",
+          "use": "规则面板背景"
+        },
+        "panel-chat": {
+          "file": "panel-chat.png",
+          "use": "聊天面板背景"
+        },
+        "panel-room": {
+          "file": "panel-room.png",
+          "use": "房间信息面板背景"
+        },
+        "card-create-room": {
+          "file": "card-create-room.png",
+          "use": "创建房间卡片"
+        },
+        "card-join-room": {
+          "file": "card-join-room.png",
+          "use": "加入房间卡片"
+        },
+        "card-han-shibari": {
+          "file": "card-han-shibari.png",
+          "use": "番缚设置卡片"
+        },
+        "badge-owner": {
+          "file": "badge-owner.png",
+          "use": "房主标记"
+        },
+        "badge-ready": {
+          "file": "badge-ready.png",
+          "use": "准备状态标记"
+        },
+        "title-agari": {
+          "file": "title-agari.png",
+          "use": "和牌标题"
+        },
+        "title-draw": {
+          "file": "title-draw.png",
+          "use": "流局标题"
+        },
+        "title-four-kans": {
+          "file": "title-four-kans.png",
+          "use": "四杠流局标题"
+        },
+        "rank-1": {
+          "file": "rank-1.png",
+          "use": "????????????"
+        },
+        "rank-2": {
+          "file": "rank-2.png",
+          "use": "????????????"
+        },
+        "rank-3": {
+          "file": "rank-3.png",
+          "use": "????????????"
+        },
+        "rank-4": {
+          "file": "rank-4.png",
+          "use": "????????????"
+        },
+        "list-row": {
+          "file": "list-row.png",
+          "use": "??????????"
+        },
+        "panel-large": {
+          "file": "panel-large.png",
+          "use": "大面板"
+        },
+        "btn-plus": {
+          "file": "btn-plus.png",
+          "use": "加/上调"
+        },
+        "btn-minus": {
+          "file": "btn-minus.png",
+          "use": "减/下调"
+        },
+        "btn-close": {
+          "file": "btn-close.png",
+          "use": "关闭"
+        },
+        "btn-back": {
+          "file": "btn-back.png",
+          "use": "返回"
+        },
+        "settlement-bg": {
+          "file": "settlement-bg.png",
+          "webp": "settlement-bg.webp",
+          "use": "结算弹窗背景（叠在牌桌上的弹窗，非整页）"
+        },
+        "metric-card": {
+          "file": "metric-card.png",
+          "use": "????????360x160"
+        },
+        "rank-metric": {
+          "file": "rank-metric.png",
+          "use": "???????360x160"
+        },
+        "history-row": {
+          "file": "history-row.png",
+          "use": "??????1200x120"
+        },
+        "rank-row": {
+          "file": "rank-row.png",
+          "use": "???????1200x90"
+        },
+        "rule-section": {
+          "file": "rule-section.png",
+          "use": "????????1200x600"
+        },
+        "yaku-card": {
+          "file": "yaku-card.png",
+          "use": "?????480x120"
+        },
+        "filter-button": {
+          "file": "filter-button.png",
+          "use": "??????????180x44"
+        },
+        "profile-input": {
+          "file": "profile-input.png",
+          "use": "????????600x80"
+        },
+        "profile-avatar-option": {
+          "file": "profile-avatar-option.png",
+          "use": "??????300x180"
+        },
+        "profile-theme-option": {
+          "file": "profile-theme-option.png",
+          "use": "??????300x180"
+        },
+        "player-plate": {
+          "file": "player-plate.png",
+          "use": "???????????"
+        },
+        "seat-avatar-frame": {
+          "file": "seat-avatar-frame.png",
+          "use": "???????????"
+        },
+        "hud-button": {
+          "file": "hud-button.png",
+          "use": "????????"
+        },
+        "fan-hint": {
+          "file": "fan-hint.png",
+          "use": "???????????"
+        },
+        "replay-toolbar": {
+          "file": "replay-toolbar.png",
+          "use": "???????????"
+        },
+        "replay-drawer": {
+          "file": "replay-drawer.png",
+          "use": "????????????"
+        },
+        "replay-timeline": {
+          "file": "replay-timeline.png",
+          "use": "????????????"
+        },
+        "room-center-button": {
+          "file": "room-center-button.png",
+          "use": "????????"
+        },
+        "toast": {
+          "file": "toast.png",
+          "use": "Toast ?????????"
+        },
+        "chat-bubble": {
+          "file": "chat-bubble.png",
+          "use": "????????????"
+        }
+      },
+      "missing": [
+        "avatar-frame-normal",
+        "avatar-frame-dealer",
+        "avatar-frame-riichi",
+        "avatar-frame-agari",
+        "btn-gold",
+        "btn-ghost",
+        "btn-danger",
+        "btn-primary"
+      ]
+    }
+  },
+  "shared": {
+    "note": "两套通用，不随主题切换",
+    "files": [
+      "../tiles/*",
+      "../avatars/*",
+      "../tables/*",
+      "../backgrounds/*",
+      "../center/*",
+      "../ui/exception-alerts-1.webp",
+      "../ui/exception-alerts-2.webp",
+      "../ui/exception-alerts-3.webp",
+      "../ui/exception-alerts-4.webp",
+      "../ui/rank-badges/*"
+    ]
+  },
+  "cleanup_2026_11_25": {
+    "deleted": [
+      "backgrounds/room_hall_sakura_v4.png",
+      "backgrounds/room_hall_sakura_v4.webp",
+      "backgrounds/room_sakura_night_v2.png",
+      "backgrounds/room_sakura_night_v3.png",
+      "backgrounds/room_hall_emerald.png",
+      "backgrounds/loading_legend.webp",
+      "app_icon-1024.png",
+      "app_icon.jpg",
+      "app_cover.png",
+      "docs/asset-preview.png",
+      "docs/tiles_sheet.png",
+      "effects/noise_dissolve.png",
+      "ui/rank-badges/*.png (11)",
+      "ui/rank-badges/source/"
+    ],
+    "moved_to_wa": [
+      "ui/btn_gold.png -> wa/btn-gold.png",
+      "ui/btn_ghost.png -> wa/btn-ghost.png",
+      "ui/btn_danger.png -> wa/btn-danger.png",
+      "ui/btn_primary.png -> wa/btn-primary.png",
+      "ui/icon_reach.png -> wa/icon-reach.png",
+      "ui/panel_dialog_760x440.png -> wa/panel-dialog.png"
+    ],
+    "bytes_before_mb": 93.6,
+    "bytes_after_mb": 39.0,
+    "status": "superseded_by_cleanup_2026_11_26"
+  },
+  "settlement": {
+    "mode": "on-table-modal",
+    "note": "结算不再是整页背景，而是叠在牌桌之上的弹窗。",
+    "cardAsset": {
+      "wa": "settlement-bg.webp",
+      "cat": "settlement-bg.webp"
+    },
+    "rowsAsset": {
+      "wa": [
+        "rank-1.png",
+        "rank-2.png",
+        "rank-3.png",
+        "rank-4.png",
+        "list-row.png"
+      ],
+      "cat": [
+        "rank-1.png",
+        "rank-2.png",
+        "rank-3.png",
+        "rank-4.png",
+        "list-row.png"
+      ]
+    },
+    "cssHook": "var(--settlement-bg) → .round-modal / .match-modal",
+    "backdrop": "none (无遮罩、无模糊)"
+  },
+  "homeBackground": {
+    "wa": "backgrounds/loading_legend_v2.webp",
+    "cat": "backgrounds/loading_legend_cat_v1.webp",
+    "bootWa": "backgrounds/loading_legend_v2.webp",
+    "bootCat": "backgrounds/loading_legend_cat_v1.webp",
+    "switch": "html[data-ui-theme] / localStorage profile.tableTheme"
+  },
+  "cleanup_2026_11_26": {
+    "reason": "???? WebP ??? PNG???????? UI???????????????????",
+    "deletedCount": 34,
+    "deleted": [
+      "app_cover.png",
+      "app_icon-1024.png",
+      "app_icon.jpg",
+      "backgrounds/loading_legend.webp",
+      "backgrounds/room_hall_emerald.png",
+      "backgrounds/room_hall_sakura_v4.png",
+      "backgrounds/room_hall_sakura_v4.webp",
+      "backgrounds/room_hall_sakura_v5.png",
+      "backgrounds/room_sakura_night.png",
+      "backgrounds/room_sakura_night_v2.png",
+      "backgrounds/room_sakura_night_v3.png",
+      "backgrounds/room_sakura_night_v3.webp",
+      "docs/asset-preview.png",
+      "docs/tiles_sheet.png",
+      "tables/table_sakura_shrine.png",
+      "tiles/back_skins/tile_back_cat.png",
+      "tiles/back_skins/tile_back_sakura.png",
+      "ui/btn_danger.png",
+      "ui/btn_ghost.png",
+      "ui/btn_gold.png",
+      "ui/btn_primary.png",
+      "ui/exception-alerts.png",
+      "ui/icon_audio.png",
+      "ui/icon_chat.png",
+      "ui/icon_menu.png",
+      "ui/icon_reach.png",
+      "ui/icon_ron.png",
+      "ui/icon_settings.png",
+      "ui/panel_dialog_760x440.png",
+      "ui/themes/cat/settlement-bg.png",
+      "ui/themes/wa/settlement-bg.png",
+      "ui\\rank-badges\\source\\honor_pai_yi-source.png",
+      "ui\\rank-badges\\source\\rank-badges-sheet-v1.png",
+      "ui/rank-badges/preview.png"
+    ],
+    "restored": [
+      "ui/panel_main_1200x760.png??????? CSS ???"
+    ],
+    "bytesBeforeMB": 143.2,
+    "bytesAfterMB": 50.0,
+    "backup": null,
+    "permanentDelete": true
+  },
+  "roomBackground": {
+    "wa": "backgrounds/room_hall_sakura_v5.webp",
+    "cat": "backgrounds/room_hall_cat_v1.webp",
+    "note": "????????????? roomTableBackground()?"
+  },
+  "ui_component_pack_2026_11_26": {
+    "version": "20261126-ui-slots-1",
+    "themes": [
+      "wa",
+      "cat"
+    ],
+    "source": "?? 2752x1536 ????????????????",
+    "slots": {
+      "metric-card": {
+        "file": "metric-card.png",
+        "size": [
+          360,
+          160
+        ],
+        "use": "????????360x160"
+      },
+      "rank-metric": {
+        "file": "rank-metric.png",
+        "size": [
+          360,
+          160
+        ],
+        "use": "???????360x160"
+      },
+      "history-row": {
+        "file": "history-row.png",
+        "size": [
+          1200,
+          120
+        ],
+        "use": "??????1200x120"
+      },
+      "rank-row": {
+        "file": "rank-row.png",
+        "size": [
+          1200,
+          90
+        ],
+        "use": "???????1200x90"
+      },
+      "rule-section": {
+        "file": "rule-section.png",
+        "size": [
+          1200,
+          600
+        ],
+        "use": "????????1200x600"
+      },
+      "yaku-card": {
+        "file": "yaku-card.png",
+        "size": [
+          480,
+          120
+        ],
+        "use": "?????480x120"
+      },
+      "filter-button": {
+        "file": "filter-button.png",
+        "size": [
+          180,
+          44
+        ],
+        "use": "??????????180x44"
+      },
+      "profile-input": {
+        "file": "profile-input.png",
+        "size": [
+          600,
+          80
+        ],
+        "use": "????????600x80"
+      },
+      "profile-avatar-option": {
+        "file": "profile-avatar-option.png",
+        "size": [
+          300,
+          180
+        ],
+        "use": "??????300x180"
+      },
+      "profile-theme-option": {
+        "file": "profile-theme-option.png",
+        "size": [
+          300,
+          180
+        ],
+        "use": "??????300x180"
+      }
+    },
+    "rendering": "background-size:100% 100%; transparent exterior; no added border or shadow"
+  },
+  "blank_component_pack_2026_11_26": {
+    "themes": [
+      "wa",
+      "cat"
+    ],
+    "style": {
+      "wa": "???????????",
+      "cat": "?????????????"
+    },
+    "source": "2752x1536 RGBA spritesheets",
+    "output": "?????????????????????????",
+    "slots": {
+      "player-plate": [
+        "player-plate.png",
+        "???????????"
+      ],
+      "seat-avatar-frame": [
+        "seat-avatar-frame.png",
+        "???????????"
+      ],
+      "hud-button": [
+        "hud-button.png",
+        "????????"
+      ],
+      "fan-hint": [
+        "fan-hint.png",
+        "???????????"
+      ],
+      "replay-toolbar": [
+        "replay-toolbar.png",
+        "???????????"
+      ],
+      "replay-drawer": [
+        "replay-drawer.png",
+        "????????????"
+      ],
+      "replay-timeline": [
+        "replay-timeline.png",
+        "????????????"
+      ],
+      "room-center-button": [
+        "room-center-button.png",
+        "????????"
+      ],
+      "toast": [
+        "toast.png",
+        "Toast ?????????"
+      ],
+      "chat-bubble": [
+        "chat-bubble.png",
+        "????????????"
+      ],
+      "list-row": [
+        "list-row.png",
+        "??????????"
+      ],
+      "rank-1": [
+        "rank-1.png",
+        "????????????"
+      ],
+      "rank-2": [
+        "rank-2.png",
+        "????????????"
+      ],
+      "rank-3": [
+        "rank-3.png",
+        "????????????"
+      ],
+      "rank-4": [
+        "rank-4.png",
+        "????????????"
+      ]
+    },
+    "note": "??????????????????????????????"
+  }
+}

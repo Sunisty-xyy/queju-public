@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雀牌传说 · 3D 麻将牌朝向与摆放规则</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07110d;
+      --panel: #0d1d16;
+      --panel-2: #11271d;
+      --ink: #edf7ef;
+      --muted: #a7bcae;
+      --line: rgba(159, 202, 174, .22);
+      --jade: #63d89a;
+      --gold: #f0c768;
+      --blue: #74c8ee;
+      --red: #e98676;
+      --ivory: #f5edda;
+      --green: #176b4b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(41, 132, 89, .24), transparent 32rem),
+        radial-gradient(circle at 92% 18%, rgba(165, 119, 42, .16), transparent 28rem),
+        var(--bg);
+      font: 15px/1.75 "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 72px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 8px; font-size: clamp(27px, 4vw, 44px); line-height: 1.2; }
+    h2 { margin: 0 0 16px; font-size: 23px; line-height: 1.35; }
+    h3 { margin-bottom: 8px; font-size: 17px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+      border: 1px solid rgba(240, 199, 104, .32);
+      border-radius: 22px;
+      padding: clamp(24px, 5vw, 52px);
+      background:
+        linear-gradient(125deg, rgba(31, 93, 65, .9), rgba(8, 23, 17, .94) 62%),
+        var(--panel);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, .34);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -45px;
+      bottom: -78px;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(240, 199, 104, .16);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 38px rgba(240, 199, 104, .035),
+        0 0 0 82px rgba(240, 199, 104, .025);
+      content: "";
+    }
+
+    .eyebrow, .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(99, 216, 154, .3);
+      border-radius: 999px;
+      padding: 4px 11px;
+      color: #a9e9c7;
+      background: rgba(6, 34, 23, .58);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .tag.gold {
+      border-color: rgba(240, 199, 104, .36);
+      color: #ffe4a5;
+      background: rgba(68, 47, 8, .56);
+    }
+
+    .lead {
+      max-width: 800px;
+      margin: 16px 0 0;
+      color: #c9dacf;
+      font-size: 16px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 28px;
+    }
+
+    .summary article, section {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(17, 39, 29, .96), rgba(10, 25, 18, .96));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, .2);
+    }
+
+    .summary article {
+      border-radius: 16px;
+      padding: 17px;
+    }
+
+    .summary b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--gold);
+      font-size: 18px;
+    }
+
+    .summary span { color: var(--muted); font-size: 13px; }
+
+    section {
+      margin-top: 18px;
+      border-radius: 18px;
+      padding: clamp(20px, 4vw, 32px);
+    }
+
+    section.accent { border-color: rgba(240, 199, 104, .3); }
+    section.green { border-color: rgba(99, 216, 154, .28); }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 16px;
+      background: rgba(3, 15, 10, .34);
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .note {
+      margin: 16px 0 0;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 15px;
+      color: #d7e5dc;
+      background: rgba(240, 199, 104, .075);
+    }
+
+    .note strong { color: #ffe39b; }
+
+    .danger {
+      border-left-color: var(--red);
+      background: rgba(233, 134, 118, .075);
+    }
+
+    .danger strong { color: #ffb4a9; }
+
+    code {
+      border: 1px solid rgba(138, 186, 156, .2);
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: #bce8ce;
+      background: rgba(0, 0, 0, .24);
+      font: 12px/1.6 Consolas, monospace;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: #ffe6a8;
+      background: rgba(240, 199, 104, .06);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    td:first-child { white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+
+    .seat-map {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 94px);
+      align-items: center;
+      justify-items: center;
+      margin: 16px 0 8px;
+      border: 1px solid rgba(94, 184, 133, .25);
+      border-radius: 18px;
+      padding: 14px;
+      background:
+        linear-gradient(rgba(75, 156, 111, .1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(75, 156, 111, .1) 1px, transparent 1px),
+        radial-gradient(circle, #176b4b, #0c4935);
+      background-size: 28px 28px, 28px 28px, auto;
+    }
+
+    .seat {
+      display: grid;
+      place-items: center;
+      gap: 4px;
+      min-width: 105px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 12px;
+      padding: 8px 12px;
+      background: rgba(4, 24, 16, .78);
+      text-align: center;
+      box-shadow: 0 7px 20px rgba(0, 0, 0, .25);
+    }
+
+    .seat b { color: #fff3c7; }
+    .seat small { color: #abc4b4; font-size: 11px; }
+    .seat.top { grid-column: 2; grid-row: 1; }
+    .seat.left { grid-column: 1; grid-row: 2; }
+    .seat.right { grid-column: 3; grid-row: 2; }
+    .seat.bottom { grid-column: 2; grid-row: 3; }
+
+    .center {
+      grid-column: 2;
+      grid-row: 2;
+      color: #b9d9c7;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .mini-tiles {
+      display: flex;
+      justify-content: center;
+      gap: 2px;
+      margin-top: 6px;
+    }
+
+    .mini-tiles i {
+      display: block;
+      width: 8px;
+      height: 11px;
+      border-radius: 2px 2px 1px 1px;
+      background: var(--ivory);
+      box-shadow: inset 0 -2px 0 #bca879;
+    }
+
+    .mini-tiles.back i {
+      background: var(--green);
+      box-shadow: inset 0 0 0 1px #5fd49b;
+    }
+
+    .orientation-demo {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .orientation-card {
+      display: grid;
+      justify-items: center;
+      align-content: start;
+      min-height: 180px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 16px;
+      background: rgba(2, 14, 9, .34);
+      text-align: center;
+    }
+
+    .demo-tile {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 56px;
+      margin: 18px 0 14px;
+      border: 1px solid #d9c89f;
+      border-radius: 5px;
+      color: #15271e;
+      background: linear-gradient(145deg, #fffdf5, #e9dfc7);
+      box-shadow: 5px 7px 0 #aa9367, 8px 11px 12px rgba(0, 0, 0, .38);
+      font-weight: 900;
+    }
+
+    .demo-tile.flat {
+      height: 48px;
+      box-shadow: 3px 5px 0 #aa9367, 5px 8px 8px rgba(0, 0, 0, .3);
+    }
+
+    .demo-tile.sideways {
+      width: 56px;
+      height: 42px;
+      box-shadow: 5px 3px 0 #aa9367, 8px 6px 8px rgba(0, 0, 0, .3);
+    }
+
+    .demo-tile.back {
+      border-color: #4eaf81;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .2), transparent 42%),
+        #176b4b;
+      box-shadow: 5px 7px 0 #0b3f2d, 8px 11px 12px rgba(0, 0, 0, .38);
+    }
+
+    .orientation-card b { color: #ffe39b; }
+    .orientation-card span { color: var(--muted); font-size: 12px; }
+
+    ul, ol { margin: 8px 0 0; padding-left: 22px; }
+    li { margin: 4px 0; }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .flow span {
+      border: 1px solid rgba(99, 216, 154, .28);
+      border-radius: 999px;
+      padding: 5px 10px;
+      color: #cfe7da;
+      background: rgba(5, 28, 19, .72);
+      font-size: 12px;
+    }
+
+    .flow i { color: #6e9e83; font-style: normal; }
+
+    .checklist li::marker { color: var(--jade); }
+
+    footer {
+      margin-top: 22px;
+      color: #6f8e7a;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    @media (max-width: 760px) {
+      .summary, .grid-2, .grid-3, .orientation-demo { grid-template-columns: 1fr; }
+      section { padding: 18px; }
+      .seat-map { grid-template-rows: repeat(3, 82px); padding: 8px; }
+      .seat { min-width: 88px; padding: 6px; }
+      th, td { padding: 8px 6px; }
+    }
+
+    @media print {
+      :root { color-scheme: light; }
+      body { color: #17221c; background: #fff; }
+      main { width: 100%; padding: 0; }
+      .hero, section, .summary article, .card {
+        color: #17221c;
+        background: #fff;
+        box-shadow: none;
+      }
+      .hero { border-color: #9c8a5a; }
+      .lead, .meta, .summary span, .orientation-card span { color: #4f6157; }
+      .seat-map { break-inside: avoid; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <span class="eyebrow">雀牌传说 · 3D 牌体规范</span>
+    <h1>麻将牌的朝向与摆放规则</h1>
+    <p class="lead">这份文档说明牌在什么阶段立起、什么阶段平放、什么时候横摆，以及鸣牌、杠、立直、牌河、结算和复盘分别怎么排。角度都以“玩家自己的座位”为基准，因此转到右家、对家或左家后，实际屏幕角度会相加变化。</p>
+    <div class="meta">
+      <span>适用版本：2026-11-24 当前实现</span>
+      <span>模型尺寸：26 × 19 × 16 mm</span>
+      <span>桌面画布：1000 × 1000 逻辑单位</span>
+      <span>渲染：WebGL2 + GLB 实例</span>
+    </div>
+  </header>
+
+  <div class="summary">
+    <article><b>手中牌：立</b><span>四家暗手始终立放，本家面朝自己，其他三家看到牌背。</span></article>
+    <article><b>普通弃牌：平、正</b><span>牌面朝上，牌的长轴朝桌子中心，落在六列牌河中。</span></article>
+    <article><b>立直宣言牌：平、横</b><span>本家坐标再多转 90°，用横置牌明确标出宣言张。</span></article>
+  </div>
+
+  <section class="accent">
+    <h2>一、先定坐标：哪一个方向算“正”，哪一个方向算“横”</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>牌体本身</h3>
+        <ul>
+          <li><b>长：26 mm</b>，立放时是竖向高度。</li>
+          <li><b>宽：19 mm</b>，立放时是横向宽度。</li>
+          <li><b>厚：16 mm</b>，牌面到牌背的厚度。</li>
+          <li>模型必须保持 26:19:16 的比例，不能为了适配贴图把牌压成纸片。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>座位本地方向</h3>
+        <ul>
+          <li><b>正摆：</b>牌面朝上，长轴从桌心指向牌主，本地转角为 0°。</li>
+          <li><b>横摆：</b>牌面朝上，长轴平行于牌主面前的桌边，本地再转 90°。</li>
+          <li><b>立牌：</b>牌面竖直朝向牌主，长轴离桌面向上。</li>
+          <li>所有副露和牌河都先按本地方向制作，再由整个座位旋转到对应桌边。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="orientation-demo">
+      <div class="orientation-card">
+        <div class="demo-tile">五</div>
+        <b>立起来</b>
+        <span>手牌、摸牌飞行、摸牌落入手牌时使用。正面朝向牌主。</span>
+      </div>
+      <div class="orientation-card">
+        <div class="demo-tile flat">五</div>
+        <b>正摆</b>
+        <span>普通弃牌、副露中的普通牌、结算后的手牌使用。</span>
+      </div>
+      <div class="orientation-card">
+        <div class="demo-tile sideways">五</div>
+        <b>横摆</b>
+        <span>立直宣言弃牌、副露中鸣来的那张牌使用。</span>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>不要按屏幕固定角度写死。</strong>“横摆”指相对于该牌主横置。下家为横牌时，在屏幕上可能正好是竖的；这是正确结果，不是方向错误。
+    </div>
+  </section>
+
+  <section>
+    <h2>二、四个座位在屏幕上的角度</h2>
+    <div class="seat-map" aria-label="四家座位与旋转角度示意">
+      <div class="seat top">
+        <b>对家 TOP</b>
+        <small>座位转角 180°</small>
+        <span class="mini-tiles back"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="seat left">
+        <b>上家 LEFT</b>
+        <small>座位转角 +90°</small>
+        <span class="mini-tiles back"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="center">
+        桌面固定<br>
+        中心朝四周生长
+      </div>
+      <div class="seat right">
+        <b>下家 RIGHT</b>
+        <small>座位转角 −90°</small>
+        <span class="mini-tiles back"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="seat bottom">
+        <b>本家 BOTTOM</b>
+        <small>座位转角 0°</small>
+        <span class="mini-tiles"><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>座位</th>
+          <th>整组转角</th>
+          <th>普通牌河</th>
+          <th>立直宣言牌</th>
+          <th>副露鸣牌张</th>
+          <th>屏幕位置</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>本家</td><td>0°</td><td>0°</td><td>90°</td><td>90°</td><td>下方</td></tr>
+        <tr><td>下家</td><td>−90°</td><td>−90°</td><td>0°</td><td>0°</td><td>右侧</td></tr>
+        <tr><td>对家</td><td>180°</td><td>180°</td><td>270°</td><td>270°</td><td>上方</td></tr>
+        <tr><td>上家</td><td>90°</td><td>90°</td><td>180°</td><td>180°</td><td>左侧</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>行动顺序：</strong>本家 → 屏幕右侧下家 → 对家 → 屏幕左侧上家 → 回到本家。座位类固定为 <code>bottom / right / top / left</code>。
+    </div>
+  </section>
+
+  <section class="green">
+    <h2>三、手牌什么时候立，什么时候放平</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>阶段</th>
+          <th>姿态</th>
+          <th>朝向</th>
+          <th>当前实现</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>配牌、对局中</td>
+          <td>立放</td>
+          <td>四家牌面都朝向各自牌主</td>
+          <td>本家显示牌面并向前倾 21°；下家、对家、上家只看到牌背。</td>
+        </tr>
+        <tr>
+          <td>摸牌</td>
+          <td>立放</td>
+          <td>先保持立牌从牌墙飞入</td>
+          <td>整张实体牌沿弧线进入手牌，落桌后自动按牌值排序，并加“摸”标记。</td>
+        </tr>
+        <tr>
+          <td>本家选牌</td>
+          <td>立放并抬起</td>
+          <td>面朝本家</td>
+          <td>单击抬手选中；再单击或双击进入出牌。透明图片只做点击层，视觉由 3D 实例负责。</td>
+        </tr>
+        <tr>
+          <td>立直后摸切</td>
+          <td>立放</td>
+          <td>面朝本家</td>
+          <td>其他牌变暗锁定，只能打出刚摸的那张；牌面仍保持立放。</td>
+        </tr>
+        <tr>
+          <td>本局结算</td>
+          <td>放倒</td>
+          <td>四家全部翻为正面朝上</td>
+          <td>以 0.46 秒放平动画结束；不再保留立牌。</td>
+        </tr>
+        <tr>
+          <td>上帝视角复盘</td>
+          <td>放倒</td>
+          <td>四家全部正面朝上</td>
+          <td>固定牌桌和桌面布局，仅复盘时间轴变化。</td>
+        </tr>
+        <tr>
+          <td>玩家视角复盘</td>
+          <td>立放</td>
+          <td>本人手牌朝本人，其他家牌背朝外</td>
+          <td>转动相机观察，不单独旋转或重排四家牌体。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>排序约定：</strong>当前对局手牌自动排序，摸牌不会长期独立挂在右侧。刚摸到的牌会落在排序后的对应位置，再通过右上角“摸”标记识别。
+    </div>
+  </section>
+
+  <section>
+    <h2>四、牌河：普通牌正摆，立直宣言牌横摆</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>牌河排列</h3>
+        <ul>
+          <li>每家牌河每行 6 张。</li>
+          <li>第一行最靠近桌心，后续行向牌主方向生长。</li>
+          <li>本家、对家按横向 6 张排列；上家、下家整组旋转 90° 后形成纵向牌河。</li>
+          <li>最新弃牌可以发光，但不能改变牌的实际角度和中心坐标。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>立直宣言牌</h3>
+        <ul>
+          <li>只有宣告立直时打出的那一张横摆。</li>
+          <li>其余弃牌继续正摆。</li>
+          <li>横摆以牌主本地坐标 +90° 为准。</li>
+          <li>数据层保存宣言张在牌河中的索引，复盘必须还原到同一位置。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flow">
+      <span>手牌立放</span><i>→</i>
+      <span>抬牌</span><i>→</i>
+      <span>飞向牌河</span><i>→</i>
+      <span>边移动边放平</span><i>→</i>
+      <span>普通牌 0°</span>
+      <i>或</i>
+      <span>立直牌 90°</span>
+    </div>
+
+    <div class="note">
+      <strong>动画要点：</strong>飞行中的牌仍是一整张立牌；到达牌河后才放平。目标牌在落点完成前保持隐藏，避免同一张牌出现两个可见副本。
+    </div>
+  </section>
+
+  <section class="green">
+    <h2>五、吃、碰、明杠：整组平放，鸣来的牌横置</h2>
+    <p>副露放在牌主右手边，沿牌主自己的手牌方向继续延伸。牌组整组平放，鸣来的那一张再横转 90°，用来与自家原来的三张区分。</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>副露</th>
+          <th>张数</th>
+          <th>普通牌姿态</th>
+          <th>鸣牌张姿态</th>
+          <th>组内顺序</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>吃</td><td>3</td><td>平放、正摆</td><td>平放、横摆</td><td>按顺子顺序排列，鸣牌张横置</td></tr>
+        <tr><td>碰</td><td>3</td><td>平放、正摆</td><td>平放、横摆</td><td>同一牌三张，其中鸣来的一张横置</td></tr>
+        <tr><td>明杠</td><td>4</td><td>平放、正摆</td><td>平放、横摆</td><td>三张自家牌正摆，鸣来的一张横置</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card"><h3>本家</h3><p>副露接在手牌右侧，即屏幕右侧。</p></div>
+      <div class="card"><h3>对家</h3><p>整组转 180°，副露在牌主右手边，即屏幕左侧。</p></div>
+      <div class="card"><h3>上家 / 下家</h3><p>整组转 ±90°，副露沿纵向接在手牌的下方或上方。</p></div>
+    </div>
+
+    <div class="note danger">
+      <strong>当前实现与实体规则的差异：</strong>当前程序已经做到“鸣牌张横置”，但还没有用横牌在组内的左、中、右位置表示“从上家、对家或下家鸣来”。如果后续要严格还原实体牌桌，建议补上来源位置规则；仅做读牌用途时，横置本身已经足够区分鸣牌张。
+    </div>
+  </section>
+
+  <section class="accent">
+    <h2>六、暗杠、加杠与杠牌</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>暗杠</h3>
+        <ul>
+          <li>四张整组平放。</li>
+          <li>对局中默认外侧第 1、4 张显示牌背，中间第 2、3 张显示牌面。</li>
+          <li>本家自己操作时也会采用同样的桌面公开姿态。</li>
+          <li>本局结算后，四张全部翻开。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>加杠</h3>
+        <ul>
+          <li>原碰的三张保留平放。</li>
+          <li>新加入的第四张牌平放并加到同一组。</li>
+          <li>加杠期间先进入抢杠窗口，第三家可荣和。</li>
+          <li>抢杠成立后，这张牌进入和牌结算；不成立才补杠宝牌。</li>
+        </ul>
+      </div>
+    </div>
+
+    <table style="margin-top:16px">
+      <thead>
+        <tr>
+          <th>类型</th>
+          <th>牌面状态</th>
+          <th>横置标记</th>
+          <th>结算后</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>明杠</td><td>四张全开</td><td>鸣来的牌横置</td><td>维持全开</td></tr>
+        <tr><td>暗杠</td><td>外侧两张背、内侧两张正面</td><td>无鸣牌张</td><td>四张全开</td></tr>
+        <tr><td>加杠</td><td>原碰与新牌全开</td><td>原鸣来牌保留横置</td><td>维持全开</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>七、宝牌、里宝牌、牌墙和立直棒</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>宝牌指示牌</h3>
+        <ul>
+          <li>桌面上的宝牌指示牌应平放、正面朝上。</li>
+          <li>杠后新翻的指示牌先出现翻面动画，再保持正面。</li>
+          <li>当前程序把宝牌区作为信息面板显示，不把它混进四家手牌或牌河。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>里宝牌</h3>
+        <ul>
+          <li>和牌前显示牌背和问号。</li>
+          <li>和牌结算时逐张翻转，露出牌面。</li>
+          <li>可滚动的结算列表里，宝牌与里宝牌标记必须保留。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>牌墙</h3>
+        <ul>
+          <li>实体牌墙是四面、每面 17 叠、每叠上下两张，全部牌背朝上。</li>
+          <li>王牌区为 7 叠。当前程序已经实现王牌、岭上牌、宝牌和里宝牌的数据逻辑。</li>
+          <li>当前桌面只显示“剩余张数”，还没有铺满 136 张实体牌墙。后续添加 3D 牌墙时，应继续使用 26×19×16 牌体并保持两高一叠。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>立直棒</h3>
+        <ul>
+          <li>立直棒平放在桌心，牌主门前方向摆放。</li>
+          <li>本家、对家的立直棒在各自桌边方向横放；上家、下家沿桌面旋转 90°。</li>
+          <li>立直棒与“立直宣言牌”是两件东西：前者在桌心，后者在牌河里。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="green">
+    <h2>八、结算、和牌和复盘</h2>
+    <ul>
+      <li><b>本局结束：</b>四家暗手全部翻面并放倒，所有手牌正面朝上。</li>
+      <li><b>和牌结算：</b>和牌手牌、副露、宝牌、里宝牌、番符和点数流全部保留，结算内容可滚动。</li>
+      <li><b>荣和张：</b>当前程序把荣和牌并入和牌手牌后按牌值排序。若要进一步贴近实体牌桌，可以把和牌张单独放在最右端并加光效或分隔；这属于展示增强，不改变番符计算。</li>
+      <li><b>复盘上帝视角：</b>四家手牌全部平铺、正面朝上，适合检查整局。</li>
+      <li><b>复盘玩家视角：</b>本人手牌立放可见，其他三家显示牌背；相机按座位环绕，牌桌与牌体坐标不重新生成。</li>
+      <li><b>旋转设备：</b>手机竖屏只旋转整张桌面画布；大厅、房间、历史、排行榜等局外页面保持正向。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>九、3D 渲染器必须遵守的接口约定</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>字段</th>
+          <th>含义</th>
+          <th>要求</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>data-tile-render</code></td><td><code>face</code> 或 <code>back</code></td><td>决定使用牌面图集还是客户端预设牌背。</td></tr>
+        <tr><td><code>data-tile-value</code></td><td>0–33</td><td>决定牌面图集中的具体牌种。</td></tr>
+        <tr><td>来源节点尺寸</td><td>宽、高</td><td>由现有 HTML 锚点提供，不能重新写一套牌尺寸。</td></tr>
+        <tr><td>座位角度</td><td>0 / −90 / 180 / 90</td><td>来自 <code>bottom / right / top / left</code> 整组。</td></tr>
+        <tr><td>平面附角</td><td>牌河与副露</td><td>立直宣言牌、鸣牌张额外加 90°。</td></tr>
+        <tr><td>厚度</td><td>实体厚度</td><td>立牌使用较厚侧边；牌河、副露和结算手牌使用平放厚度。</td></tr>
+        <tr><td>朝向</td><td>正面 / 背面</td><td>牌背使用客户端当前预设，不重新生成 GLB。</td></tr>
+        <tr><td>标记层</td><td>宝、摸、听、立、荐</td><td>跟随牌的角度和位置，不能固定在全屏坐标。</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>资源策略：</strong>GLB 几何和牌面图集只加载一次；运行时按每个牌种、每张牌实例复用。切换牌背时只替换牌背贴图，不重新加载或重建全部牌模型。
+    </div>
+  </section>
+
+  <section class="accent">
+    <h2>十、验收清单</h2>
+    <ol class="checklist">
+      <li>四家暗手在对局中全部立放；本家牌面朝本家，另外三家显示牌背。</li>
+      <li>普通弃牌全部平放正摆；立直宣言牌只横置一张。</li>
+      <li>吃、碰、明杠的鸣牌张横置，其余牌正摆。</li>
+      <li>暗杠对局中外两张显示牌背、内两张显示牌面。</li>
+      <li>加杠先检查抢杠，抢杠成立后不能继续翻杠宝牌。</li>
+      <li>四家牌河每行 6 张，行数从桌心向牌主增长。</li>
+      <li>副露接在牌主右手边，不压住牌河、桌心或操作按钮。</li>
+      <li>结算阶段四家手牌全部放倒翻开，结算内容可滚动。</li>
+      <li>上帝视角全部平铺；玩家视角只翻转视角，不重排牌桌。</li>
+      <li>电脑与手机横屏看到同一套牌体方向；手机竖屏只旋转桌面，不旋转局外页面。</li>
+      <li>宝牌、摸牌、听牌、立直和推荐标记始终贴在正确牌体的右上角。</li>
+      <li>浏览器控制台无 WebGL、贴图、牌面或牌背加载错误。</li>
+    </ol>
+  </section>
+
+  <footer>
+    雀牌传说 · 3D 麻将牌朝向与摆放规则 · 2026-11-24
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+// 立直/听牌牌面呼吸描边
+// Cocos Creator 3.x Sprite 材质，适用 Sprite / SpriteFrame
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: sprite-vs:vert
+      frag: sprite-fs:frag
+      properties:
+        mainTexture: { value: white }
+        tintColor: { value: [1.0, 1.0, 1.0, 1.0], editor: { type: color } }
+        glowColor: { value: [1.0, 0.80, 0.42, 1.0], editor: { type: color } }
+        glowWidth: { value: 0.010 }
+        glowIntensity: { value: 1.6 }
+        speed: { value: 2.2 }
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+}%
+
+CCProgram sprite-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #include <builtin/uniforms/cc-local>
+  #include <builtin/functions/cc-local>
+
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec2 v_uv;
+  out vec4 v_color;
+
+  vec4 vert () {
+    vec4 pos = vec4(a_position, 1.0);
+    #if CC_USE_MODEL
+      pos = cc_matViewProj * cc_matWorld * pos;
+    #else
+      pos = cc_matViewProj * pos;
+    #endif
+    v_uv = a_texCoord;
+    v_color = a_color;
+    return pos;
+  }
+}%
+
+CCProgram sprite-fs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+
+  in vec2 v_uv;
+  in vec4 v_color;
+  uniform sampler2D mainTexture;
+  uniform Constant {
+    vec4 tintColor;
+    vec4 glowColor;
+    float glowWidth;
+    float glowIntensity;
+    float speed;
+  };
+
+  float alphaAt (vec2 uv) {
+    return texture(mainTexture, uv).a;
+  }
+
+  vec4 frag () {
+    vec4 base = texture(mainTexture, v_uv) * tintColor * v_color;
+    float w = max(glowWidth, 0.001);
+    float a0 = base.a;
+    float a1 = alphaAt(v_uv + vec2(w, 0.0));
+    float a2 = alphaAt(v_uv - vec2(w, 0.0));
+    float a3 = alphaAt(v_uv + vec2(0.0, w));
+    float a4 = alphaAt(v_uv - vec2(0.0, w));
+    float outer = max(max(a1, a2), max(a3, a4));
+    float edge = clamp((outer - a0) * 2.0, 0.0, 1.0);
+    float pulse = 0.62 + 0.38 * sin(cc_time.x * speed);
+    vec3 glow = glowColor.rgb * glowColor.a * edge * pulse * glowIntensity;
+    float outA = max(base.a, edge * glowColor.a * 0.90);
+    return vec4(base.rgb + glow, outA);
+  }
+}%

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10221c">
+<title>联赛统计 · 雀牌传说</title>
+<link rel="icon" href="./favicon.ico">
+<style>
+  :root{color-scheme:dark;--bg:#10221c;--text:#efede3;--muted:#b2c3b8;--line:#3b5449;--gold:#f2cd80;--mint:#9ee3c3;--red:#ffb4a2;font:16px/1.5 system-ui,sans-serif}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}[hidden]{display:none!important}
+  a{color:var(--gold)}button,select,input{font:inherit;color:inherit}button,select,input{background:#192e25;border:1px solid var(--line);border-radius:6px;padding:.38rem .65rem;min-height:40px}button{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}button:disabled{cursor:wait;opacity:.65}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}header{border-bottom:1px solid var(--line)}
+  .top,main{margin:auto;width:min(100% - 2rem,1160px)}.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;flex-wrap:wrap}.brand{font-weight:750;text-decoration:none;color:var(--text)}main{padding:1.3rem 0 2.5rem}h1{font-size:1.75rem;margin:0 0 .75rem}h2{font-size:1.125rem;margin:.1rem 0 .55rem}
+  form,.filters,.presets{display:flex;align-items:end;flex-wrap:wrap;gap:.6rem}.presets{margin:0 0 .65rem}.filters{border-bottom:1px solid var(--line);padding-bottom:.8rem}label{display:grid;gap:.25rem;color:var(--muted);font-size:.9rem}input,select{color:var(--text)}input{width:8.5ch}input[name=gap]{width:12ch}button[type=submit]{background:var(--gold);color:#182119;font-weight:700}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}.toolbar p{margin:0;color:var(--muted)}.legend{color:var(--muted);margin:0 0 .7rem;font-size:.88rem}#error{color:var(--red)}
+  .scroll{overflow:auto;border:1px solid var(--line);border-radius:6px}table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}thead{background:#1a3428}tr:nth-child(even){background:#152a21}th,td{padding:.47rem .65rem;border-bottom:1px solid var(--line)}tr:last-child td,tr:last-child th[scope=row]{border-bottom:0}thead th button{font-weight:650;padding:0;min-height:30px;color:inherit;border:0;background:none;border-radius:0}thead th[aria-sort]{color:var(--gold)}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#14291f;z-index:1}thead th:first-child{background:#1a3428}small{color:var(--muted)}td b{font-weight:650}.variant{color:var(--mint)}
+  .examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.2rem}.examples ul{list-style:none;margin:0;padding:0}.examples li{border-top:1px solid var(--line);padding:.45rem 0;display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}.examples a{white-space:nowrap}.examples small{display:block}.empty{color:var(--muted)}
+  @media(max-width:680px){.examples{grid-template-columns:1fr;gap:1rem}.top,main{width:calc(100% - 1.2rem)}th,td{padding:.38rem .5rem}h1{font-size:1.45rem}}
+</style>
+<header><div class="top"><a class="brand" href="./" style="display:inline-flex;align-items:center;gap:.55rem"><img src="./assets/art/app_icon-192.png?v=270" width="30" height="30" style="border-radius:6px" alt="">雀牌传说</a><div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap"><a href="./" style="display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 .9rem;border:1px solid var(--line);border-radius:6px;color:var(--gold);text-decoration:none">← 返回主页</a><a href="./game.html?spectate=bot-exhibition&amp;match=1">机器人观战</a></div></div></header>
+<main>
+  <h1>机器人联赛统计</h1>
+  <div class="presets" aria-label="常用场次范围">
+    <button type="button" data-preset="30">前 30 场</button><button type="button" data-preset="60">前 60 场</button>
+    <button type="button" data-preset="200">前 200 场</button><button type="button" data-preset="all">全部</button>
+  </div>
+  <form class="filters" id="filters">
+    <label>起始场次<input type="number" name="from" min="1" required value="1"></label>
+    <label>结束场次<input type="number" name="to" min="1" placeholder="全部" aria-label="结束场次，留空为最后一场"></label>
+    <label>大牌门槛<select name="limit"><option value="mangan">满贯及以上</option><option value="haneman">跳满及以上</option><option value="baiman" selected>倍满及以上</option><option value="sanbaiman">三倍满及以上</option><option value="yakuman">役满及以上</option></select></label>
+    <label>逆转最低分差<input type="number" name="gap" min="0" max="500000" step="100" required value="0"></label>
+    <button type="submit">应用</button>
+  </form>
+  <div class="toolbar">
+    <p id="status" role="status">正在读取联赛数据…</p>
+    <div class="filters-view"><label style="display:inline-block">机器人 <select id="family"><option value="">全部</option></select></label>
+    <label style="display:inline-block">策略 <select id="variant"><option value="">A / B</option><option value="A">A 版</option><option value="B">B 版</option></select></label></div>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <p class="legend">胡牌率、点炮率以出场小局数为分母；点炮只计荣和。逆转指最后一小局开打时落后、最终拿到第一；括号中为符合分差条件的机会数。</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="机器人统计表" id="result" hidden>
+    <table><thead id="head"></thead><tbody id="rows"></tbody></table>
+  </div>
+  <div class="examples" id="examples" hidden>
+    <section><h2>高点数牌例</h2><ul id="big"></ul></section>
+    <section><h2>末局逆转牌例</h2><ul id="comeback"></ul></section>
+  </div>
+</main>
+<script type="module" src="./league-stats.js?v=1"></script>
+</html>

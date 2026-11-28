@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.env
+tsconfig.tsbuildinfo
+data/*
+!data/.gitkeep
+work/

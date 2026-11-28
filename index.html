@@ -1,0 +1,364 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="screen-orientation" content="landscape">
+  <meta name="x5-orientation" content="landscape">
+  <meta name="x5-fullscreen" content="true">
+  <meta name="full-screen" content="yes">
+  <meta name="browsermode" content="application">
+  <meta name="theme-color" content="#071b14">
+  <meta name="description" content="雀牌传说 · 四人立直麻将联机对局">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="来战">
+  <meta property="og:description" content="雀局日麻四人房间，点击加入同桌">
+  <meta property="og:image" content="./assets/art/app_icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="来战">
+  <meta name="twitter:description" content="雀局日麻四人房间，点击加入同桌">
+  <meta name="twitter:image" content="./assets/art/app_icon-512.png">
+  <title>雀牌传说</title>
+  <link rel="icon" href="./favicon.ico?v=270" sizes="any">
+  <link rel="icon" href="./assets/art/app_icon-192.png?v=270" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./assets/art/apple-touch-icon.png?v=270">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script>
+    (() => {
+      let theme = 'cat';
+      const requestedTheme = new URLSearchParams(location.search).get('theme');
+      const cookieTheme = (document.cookie.match(/(?:^|;\s*)riichi_theme=(cat|wa)(?:;|$)/) || [])[1];
+      try {
+        const profile = JSON.parse(localStorage.getItem('queju-riichi-player-profile-v1') || '{}');
+        if (profile.tableTheme === 'cat_cloud' || profile.tableTheme === 'emerald_classic') {
+          theme = profile.tableTheme === 'cat_cloud' ? 'cat' : 'wa';
+        }
+      } catch {}
+      if (cookieTheme === 'cat' || cookieTheme === 'wa') theme = cookieTheme;
+      if (requestedTheme === 'cat' || requestedTheme === 'wa') theme = requestedTheme;
+      document.documentElement.dataset.uiTheme = theme;
+      const bootImage = theme === 'cat'
+        ? './assets/art/backgrounds/loading_legend_cat_v1.webp?v=20261126-theme'
+        : './assets/art/backgrounds/loading_legend_v2.webp?v=270';
+      const preload = document.createElement('link');
+      preload.rel = 'preload';
+      preload.as = 'image';
+      preload.href = bootImage;
+      document.head.appendChild(preload);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #071b14;
+      --boot-bg: url("./assets/art/backgrounds/loading_legend_v2.webp?v=270");
+    }
+    html[data-ui-theme="cat"] {
+      color-scheme: light;
+      background: #f7f1ff;
+      --boot-bg: url("./assets/art/backgrounds/loading_legend_cat_v1.webp?v=20261126-theme");
+    }
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+      background: #071b14;
+    }
+    html[data-force-landscape="rotate"] {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+    html[data-force-landscape="rotate"] body {
+      position: fixed;
+      top: var(--frame-top, 0px);
+      left: var(--frame-left, 100vw);
+      width: var(--app-vw, 960px);
+      height: var(--app-vh, 540px);
+      max-width: none;
+      max-height: none;
+      overflow: hidden;
+      transform: rotate(90deg) scale(var(--frame-scale, 1));
+      transform-origin: top left;
+    }
+    html[data-force-landscape="rotate"] #app {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    html[data-force-landscape="rotate"] #app:has(.physical-table-page) {
+      overflow: hidden;
+    }
+    #app {
+      min-height: 100%;
+      opacity: 1;
+      transition: opacity 280ms ease;
+    }
+    #app[aria-busy="true"] {
+      opacity: 0;
+    }
+    #boot-screen {
+      position: fixed;
+      z-index: 2147483647;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      color: #fff9ec;
+      background: var(--boot-bg) center / cover no-repeat #06110d;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "Microsoft YaHei", sans-serif;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 360ms ease, visibility 0s linear 360ms;
+    }
+    html[data-force-landscape="rotate"] #boot-screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #boot-screen::before {
+      display: none;
+    }
+    #boot-screen::after {
+      display: none;
+    }
+    #boot-screen.is-ready {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #boot-screen.is-ready .boot-shell {
+      transform: translateY(-5px) scale(0.985);
+    }
+    .boot-shell {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      width: min(440px, calc(100vw - 40px));
+      text-align: center;
+      transition: transform 300ms ease;
+      text-shadow: none;
+    }
+    .boot-kicker {
+      margin: 0 0 8px;
+      color: rgba(224, 196, 126, 0.78);
+      font: 600 10px/1.4 "Microsoft YaHei", sans-serif;
+      letter-spacing: 0.24em;
+    }
+    .boot-title {
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(22px, 2.2vw, 28px);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      -webkit-text-stroke: 0.7px rgba(7, 12, 11, 0.92);
+      paint-order: stroke fill;
+    }
+    .boot-status {
+      min-height: 22px;
+      margin: 7px 0 10px;
+      color: #ffffff;
+      font: 700 16px/1.5 "Microsoft YaHei", sans-serif;
+      letter-spacing: 0.06em;
+      -webkit-text-stroke: 0.55px rgba(7, 12, 11, 0.94);
+      paint-order: stroke fill;
+    }
+    .boot-progress {
+      position: relative;
+      width: min(320px, 76vw);
+      height: 6px;
+      overflow: hidden;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      background: rgba(4, 10, 8, 0.72);
+    }
+    .boot-progress-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      min-width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, transparent, #ffd469 28%, #ffffff 58%, #ffd469 78%, transparent);
+      transition: width 180ms ease-out;
+    }
+    .boot-progress-fill::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .72), transparent);
+      content: "";
+      animation: boot-progress-shimmer 1.15s linear infinite;
+    }
+    .boot-slow {
+      margin-top: 14px;
+      color: rgba(242, 203, 125, 0.9);
+      font: 11px/1.6 "Microsoft YaHei", sans-serif;
+      opacity: 0;
+      animation: boot-slow-hint 0.5s ease 8s forwards;
+    }
+    @keyframes boot-progress-shimmer {
+      from {
+        transform: translateX(-120%);
+      }
+      to {
+        transform: translateX(220%);
+      }
+    }
+    @keyframes boot-slow-hint {
+      to {
+        opacity: 1;
+      }
+    }
+    @media (max-height: 430px) and (orientation: landscape) {
+      .boot-title {
+        font-size: 20px;
+        letter-spacing: 0.14em;
+      }
+      .boot-status {
+        margin: 5px 0 8px;
+        font-size: 14px;
+      }
+      .boot-progress {
+        width: min(300px, 80vw);
+        height: 5px;
+      }
+      .boot-slow {
+        margin-top: 7px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #boot-screen *,
+      #boot-screen *::before,
+      #boot-screen *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+      #boot-screen .boot-tile {
+        opacity: 0.55;
+        transform: none;
+      }
+      .boot-slow {
+        opacity: 1;
+        animation: none;
+      }
+    }
+  </style>
+  <script>
+    (() => {
+      const width = Math.max(1, Math.round(window.innerWidth || 1));
+      const height = Math.max(1, Math.round(window.innerHeight || 1));
+      const forceLandscape = height > width && Math.min(width, height) <= 1100;
+      const root = document.documentElement;
+      if (forceLandscape) {
+        root.dataset.forceLandscape = 'rotate';
+      } else {
+        delete root.dataset.forceLandscape;
+      }
+      root.dataset.viewportOrientation = forceLandscape || width > height
+        ? 'landscape'
+        : 'portrait';
+      if (forceLandscape) {
+        const designWidth = 960;
+        const designHeight = 540;
+        const scale = Math.min(width / designHeight, height / designWidth);
+        root.style.setProperty('--app-vw', `${designWidth}px`);
+        root.style.setProperty('--app-vh', `${designHeight}px`);
+        root.style.setProperty('--frame-scale', scale.toFixed(6));
+        root.style.setProperty('--frame-left', `${((width + designHeight * scale) / 2).toFixed(3)}px`);
+        root.style.setProperty('--frame-top', `${((height - designWidth * scale) / 2).toFixed(3)}px`);
+      } else {
+        root.style.setProperty('--app-vw', `${forceLandscape || width > height ? Math.max(width, height) : width}px`);
+        root.style.setProperty('--app-vh', `${forceLandscape || width > height ? Math.min(width, height) : height}px`);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=20261128-public-2">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./assets/3d/vendor/three.module.js?v=20261125-3"
+      }
+    }
+  </script>
+<!-- 2026-11-25 双主题开关：?theme=cat 或 localStorage 记忆，默认 wa -->
+<script>
+(function () {
+  var theme = 'cat';
+  try {
+    var q = new URLSearchParams(location.search).get('theme');
+    if (q === 'cat' || q === 'wa') { theme = q; localStorage.setItem('riichi-ui-theme', q); }
+    else { theme = localStorage.getItem('riichi-ui-theme') || 'cat'; }
+  } catch (e) {}
+  document.documentElement.dataset.uiTheme = theme;
+})();
+</script></head>
+<body>
+  <div id="boot-screen" role="status" aria-live="polite">
+    <div class="boot-shell">
+      <h1 class="boot-title">雀牌传说</h1>
+      <p class="boot-status" id="boot-status">加载资源中 0/0</p>
+      <div class="boot-progress" aria-hidden="true"><span class="boot-progress-fill" id="boot-progress-fill"></span></div>
+      <small class="boot-slow">网络较慢，仍在恢复房间与对局状态</small>
+    </div>
+  </div>
+  <div id="app" aria-busy="true"></div>
+  <div id="landscape-gate" role="alertdialog" aria-modal="true" aria-labelledby="landscape-gate-title" hidden>
+    <div class="landscape-gate-card">
+      <span class="landscape-gate-device" aria-hidden="true"></span>
+      <p class="landscape-gate-title" id="landscape-gate-title">请将设备横屏使用</p>
+      <p class="landscape-gate-hint">全部界面按横屏布局，横握手机或平板后会自动继续。</p>
+      <button type="button" class="landscape-gate-button" data-landscape-lock>自动横屏</button>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const bootStatus = document.querySelector('#boot-status');
+      const reloadKey = 'riichi-boot-recovery-281';
+      const reportFailure = (message) => {
+        if (!bootStatus) return;
+        bootStatus.textContent = message;
+        let alreadyRetried = false;
+        try {
+          alreadyRetried = sessionStorage.getItem(reloadKey) === '1';
+          if (!alreadyRetried) sessionStorage.setItem(reloadKey, '1');
+        } catch {
+          alreadyRetried = true;
+        }
+        if (!alreadyRetried) {
+          const target = new URL(window.location.href);
+          target.searchParams.set('_recovery', '281');
+          window.setTimeout(() => window.location.replace(target), 700);
+          return;
+        }
+        bootStatus.textContent = `${message}，请刷新页面`;
+      };
+      window.__riichiBootStartedAt = performance.now();
+      window.addEventListener('error', (event) => {
+        if (event.target?.id === 'riichi-app-module') {
+          reportFailure('主程序加载失败，正在获取最新版本');
+        }
+      }, true);
+      window.setTimeout(() => {
+        if (window.__riichiBootReadyAt) return;
+        if (/0\s*\/\s*0/.test(bootStatus?.textContent || '')) {
+          reportFailure('资源入口未启动，正在获取最新版本');
+        }
+      }, 12000);
+    })();
+  </script>
+  <script id="riichi-app-module" type="module" src="./app.js?v=20261128-public-2"></script>
+</body>
+</html>

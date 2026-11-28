@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>雀牌传说 · UI 资源替换台</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07110e;
+      --panel: #0c1b16;
+      --panel-2: #10251d;
+      --line: rgba(196, 220, 202, .18);
+      --line-strong: rgba(227, 197, 113, .55);
+      --text: #f4f2e8;
+      --muted: #9fb4a7;
+      --gold: #e5c46f;
+      --green: #74d6a2;
+      --red: #e07b72;
+      --blue: #70b8da;
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(31, 80, 58, .24), transparent 42%),
+        var(--bg);
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .page { max-width: 1760px; margin: 0 auto; padding: 18px clamp(14px, 2vw, 30px) 48px; }
+    header { display: grid; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .head-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .mark {
+      display: grid; width: 44px; height: 44px; place-items: center;
+      border: 1px solid var(--line-strong); border-radius: 12px;
+      color: #1c1608; background: linear-gradient(145deg, #f2dc99, #b98d34);
+      font-family: "Songti SC", serif; font-size: 25px; font-weight: 800;
+    }
+    h1 { margin: 0; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: .04em; }
+    .sub { margin-top: 3px; color: var(--muted); font-size: clamp(10px, .8vw, 12px); }
+    .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 38px; padding: 7px 14px; border: 1px solid var(--line);
+      border-radius: 8px; color: var(--text); background: rgba(255, 255, 255, .04); font-size: 12px;
+    }
+    .btn:hover { border-color: rgba(229, 196, 111, .5); background: rgba(229, 196, 111, .08); }
+    .btn.primary { border-color: rgba(116, 214, 162, .55); color: #07130d; background: var(--green); font-weight: 800; }
+    .toolbar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, .025);
+    }
+    .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tab {
+      min-height: 34px; padding: 5px 12px; border: 1px solid transparent; border-radius: 7px;
+      color: var(--muted); background: transparent; font-size: 12px;
+    }
+    .tab.active { border-color: rgba(229, 196, 111, .5); color: #201a0b; background: var(--gold); font-weight: 700; }
+    input[type="search"] {
+      height: 36px; min-width: min(320px, 44vw); padding: 6px 10px;
+      border: 1px solid var(--line); border-radius: 7px; color: var(--text); background: #091510; outline: none;
+    }
+    input[type="search"]:focus { border-color: var(--gold); }
+    .meta { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 11px; }
+    .meta b { color: var(--green); font-weight: 700; }
+    .notice {
+      display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0;
+      padding: 10px 12px; border: 1px solid rgba(112, 184, 218, .28); border-radius: 8px;
+      color: #b9d7e5; background: rgba(112, 184, 218, .07); font-size: 11px; line-height: 1.6;
+    }
+    .grid {
+      display: grid; margin-top: 16px; gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    }
+    .card {
+      display: grid; gap: 9px; min-width: 0; padding: 10px;
+      border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, .025);
+      cursor: pointer;
+    }
+    .card:hover { border-color: rgba(229, 196, 111, .38); }
+    .card.copied { border-color: var(--green); box-shadow: 0 0 0 1px rgba(116, 214, 162, .35); }
+    .thumb {
+      position: relative; display: grid; place-items: center; min-height: 124px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .08); border-radius: 7px;
+      background-color: #16241f;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,.045) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,.045) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,.045) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.045) 75%);
+      background-size: 18px 18px; background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+    }
+    .thumb img { max-width: 100%; max-height: 160px; object-fit: contain; display: block; }
+    .thumb::after {
+      content: "点击查看大图";
+      position: absolute; right: 6px; bottom: 6px; padding: 3px 7px;
+      border-radius: 999px; color: #06110d; background: rgba(116, 214, 162, .92);
+      font-size: 9px; font-weight: 700; opacity: 0; transition: opacity .14s ease;
+      pointer-events: none;
+    }
+    .card:hover .thumb::after { opacity: 1; }
+    .theme-chip {
+      position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 999px;
+      color: #07130d; background: var(--gold); font-size: 9px; font-weight: 800;
+    }
+    .theme-chip.cat { background: #f3b7d3; }
+    .theme-chip.shared { background: #9fc6d8; }
+    .name { overflow: hidden; font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .path { overflow: hidden; color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .facts { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; }
+    .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+    .card-actions .btn { min-height: 34px; padding: 5px 10px; font-size: 11px; }
+    .replace-input { display: none; }
+    .empty { padding: 60px 16px; color: var(--muted); text-align: center; font-size: 13px; }
+    .toast {
+      position: fixed; right: 18px; bottom: 18px; z-index: 20; max-width: min(520px, calc(100vw - 36px));
+      padding: 10px 14px; border: 1px solid rgba(229, 196, 111, .5); border-radius: 8px;
+      color: var(--text); background: rgba(10, 25, 19, .97); box-shadow: 0 16px 44px rgba(0, 0, 0, .5);
+      font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(8px);
+      transition: opacity .16s ease, transform .16s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { border-color: rgba(224, 123, 114, .7); }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 30; display: none; place-items: center;
+      padding: clamp(12px, 2vw, 28px); background: rgba(2, 8, 6, .88);
+    }
+    .lightbox.open { display: grid; }
+    .lightbox-card {
+      display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+      width: min(1480px, 96vw); height: min(92vh, 1100px);
+      overflow: hidden; border: 1px solid rgba(229, 196, 111, .45);
+      border-radius: 12px; background: #0a1712; box-shadow: 0 30px 90px rgba(0, 0, 0, .65);
+    }
+    .lightbox-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, .03);
+    }
+    .lightbox-head b { font-size: 13px; }
+    .lightbox-head span { color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 10px; }
+    .lightbox-stage {
+      display: grid; place-items: center; min-height: 0; overflow: auto; padding: 14px;
+      background-color: #16241f;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,.045) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,.045) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,.045) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.045) 75%);
+      background-size: 24px 24px; background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+    .lightbox-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .lightbox-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .03);
+    }
+    .lightbox-meta { display: grid; gap: 3px; min-width: 0; }
+    .lightbox-meta span { overflow: hidden; color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .lightbox-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    @media (min-width: 1600px) {
+      .grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+      .btn { min-height: 42px; font-size: 13px; }
+      .tab { min-height: 38px; font-size: 13px; }
+      .name { font-size: 13px; }
+      .path, .facts { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="head-row">
+        <div class="brand">
+          <div class="mark">雀</div>
+          <div>
+            <h1>UI 资源替换台</h1>
+            <div class="sub">替换结果直接写入 public 资源目录，下一次构建会使用新文件。</div>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="./ui-css-tuner.html">打开 CSS 调参器</a>
+          <button class="btn" id="exportBtn" type="button">导出资源清单</button>
+          <button class="btn primary" id="batchBtn" type="button">批量上传到当前主题</button>
+          <input class="replace-input" id="batchInput" type="file" accept="image/png,image/webp,image/jpeg" multiple>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="tabs" id="themeTabs">
+          <button class="tab active" type="button" data-theme="all">全部</button>
+          <button class="tab" type="button" data-theme="wa">和风</button>
+          <button class="tab" type="button" data-theme="cat">猫爪</button>
+          <button class="tab" type="button" data-theme="shared">共享</button>
+        </div>
+        <input id="search" type="search" placeholder="搜索文件名或路径，例如 player-plate">
+        <button class="btn" id="refreshBtn" type="button">重新扫描</button>
+        <div class="meta">
+          <span>资源 <b id="count">0</b></span>
+          <span>当前主题 <b id="currentTheme">和风</b></span>
+        </div>
+      </div>
+      <div class="notice">
+        单张替换：点卡片里的「替换图片」。批量上传：文件名与现有资源同名时会覆盖对应槽位；没有同名时写入当前主题目录。
+        旧文件自动备份到 work/ui-backups。
+      </div>
+    </header>
+    <main id="grid" class="grid" aria-live="polite"></main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看 UI 资源大图">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <b id="lightboxTitle">资源预览</b>
+        <span id="lightboxDim"></span>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxImage" alt="">
+      </div>
+      <div class="lightbox-foot">
+        <div class="lightbox-meta">
+          <span id="lightboxPath"></span>
+          <span id="lightboxFacts"></span>
+        </div>
+        <div class="lightbox-actions">
+          <button class="btn" id="lightboxCopyBtn" type="button">复制路径</button>
+          <a class="btn" id="lightboxOpenLink" target="_blank" rel="noopener">新窗口打开</a>
+          <button class="btn primary" id="lightboxCloseBtn" type="button">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      'use strict';
+      let items = [];
+      let theme = 'all';
+      let query = '';
+      let activeUploadCount = 0;
+      let lightboxItem = null;
+
+      const $ = (selector) => document.querySelector(selector);
+      const themeNames = { wa: '和风', cat: '猫爪', shared: '共享' };
+
+      function toast(message, error = false) {
+        const box = $('#toast');
+        box.textContent = message;
+        box.classList.toggle('error', error);
+        box.classList.add('show');
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(() => box.classList.remove('show'), 2600);
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+      }
+
+      function openLightbox(item) {
+        lightboxItem = item;
+        const url = `${item.url}?v=${item.mtime}`;
+        $('#lightboxTitle').textContent = item.name;
+        $('#lightboxPath').textContent = item.path;
+        $('#lightboxFacts').textContent = `${themeNames[item.theme] || item.theme} · ${formatBytes(item.size)}`;
+        $('#lightboxDim').textContent = '加载中';
+        const image = $('#lightboxImage');
+        image.alt = item.name;
+        image.src = url;
+        image.onload = () => {
+          $('#lightboxDim').textContent = `${image.naturalWidth}×${image.naturalHeight}`;
+        };
+        $('#lightboxOpenLink').href = url;
+        $('#lightbox').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        $('#lightbox').classList.remove('open');
+        $('#lightboxImage').removeAttribute('src');
+        document.body.style.overflow = '';
+        lightboxItem = null;
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          const ok = document.execCommand('copy');
+          area.remove();
+          return ok;
+        }
+      }
+
+      function filtered() {
+        const q = query.trim().toLowerCase();
+        return items.filter((item) => {
+          if (theme !== 'all' && item.theme !== theme) return false;
+          if (!q) return true;
+          return item.path.toLowerCase().includes(q) || item.name.toLowerCase().includes(q);
+        });
+      }
+
+      function render() {
+        const grid = $('#grid');
+        const list = filtered();
+        $('#count').textContent = String(list.length);
+        $('#currentTheme').textContent = theme === 'all' ? '全部' : themeNames[theme] || theme;
+        grid.replaceChildren();
+        if (!list.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = items.length ? '当前筛选没有匹配资源。' : '没有扫描到 UI 资源。';
+          grid.appendChild(empty);
+          return;
+        }
+        list.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.title = '点击查看大图';
+          card.addEventListener('click', (event) => {
+            if (event.target.closest('button, input, label, a')) return;
+            openLightbox(item);
+          });
+
+          const thumb = document.createElement('div');
+          thumb.className = 'thumb';
+          const img = document.createElement('img');
+          img.loading = 'lazy';
+          img.alt = item.name;
+          img.src = `${item.url}?v=${item.mtime}`;
+          img.onload = () => {
+            const dim = card.querySelector('.dim');
+            if (dim) dim.textContent = `${img.naturalWidth}×${img.naturalHeight}`;
+          };
+          const chip = document.createElement('span');
+          chip.className = `theme-chip ${item.theme}`;
+          chip.textContent = themeNames[item.theme] || item.theme;
+          thumb.append(img, chip);
+
+          const name = document.createElement('div');
+          name.className = 'name';
+          name.textContent = item.name;
+          name.title = item.path;
+          const path = document.createElement('div');
+          path.className = 'path';
+          path.textContent = item.path;
+          const facts = document.createElement('div');
+          facts.className = 'facts';
+          facts.innerHTML = `<span class="dim">加载中</span><span>${formatBytes(item.size)}</span>`;
+
+          const actions = document.createElement('div');
+          actions.className = 'card-actions';
+          const replace = document.createElement('button');
+          replace.className = 'btn primary';
+          replace.type = 'button';
+          replace.textContent = '替换图片';
+          const copy = document.createElement('button');
+          copy.className = 'btn';
+          copy.type = 'button';
+          copy.textContent = '复制路径';
+          copy.addEventListener('click', async () => {
+            if (await copyText(item.path)) {
+              toast(`已复制：${item.path}`);
+            } else {
+              toast('复制失败，请手动选择路径。', true);
+            }
+          });
+          const input = document.createElement('input');
+          input.className = 'replace-input';
+          input.type = 'file';
+          input.accept = 'image/png,image/webp,image/jpeg';
+          replace.addEventListener('click', () => input.click());
+          input.addEventListener('change', async () => {
+            const file = input.files?.[0];
+            input.value = '';
+            if (!file) return;
+            await uploadOne(item, file);
+          });
+          actions.append(replace, copy);
+          card.append(thumb, name, path, facts, actions, input);
+          grid.appendChild(card);
+        });
+      }
+
+      async function scan(showToast = false) {
+        const response = await fetch('/api/ui-assets', { cache: 'no-store' });
+        if (!response.ok) throw new Error(`扫描失败：HTTP ${response.status}`);
+        const data = await response.json();
+        items = Array.isArray(data.items) ? data.items : [];
+        render();
+        if (showToast) toast(`已扫描 ${items.length} 个 UI 资源。`);
+      }
+
+      async function uploadBinary(path, file) {
+        const response = await fetch(`/api/ui-assets/upload?path=${encodeURIComponent(path)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': file.type || 'application/octet-stream' },
+          body: file,
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok) throw new Error(data.error || `HTTP ${response.status}`);
+        return data;
+      }
+
+      async function uploadOne(item, file) {
+        try {
+          setBusy(true);
+          await uploadBinary(`assets/art/ui/${item.path}`, file);
+          await scan();
+          toast(`已替换：${item.path}`);
+        } catch (error) {
+          toast(`替换失败：${error.message}`, true);
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      function setBusy(busy) {
+        activeUploadCount += busy ? 1 : -1;
+        if (activeUploadCount < 0) activeUploadCount = 0;
+        document.body.style.cursor = activeUploadCount ? 'progress' : '';
+      }
+
+      async function batchUpload(files) {
+        const list = Array.from(files || []);
+        if (!list.length) return;
+        const targetTheme = theme === 'all' ? 'wa' : theme;
+        try {
+          setBusy(true);
+          let done = 0;
+          for (const file of list) {
+            const stem = file.name.replace(/\.[^.]+$/, '').toLowerCase();
+            const match = items.find((item) => item.theme === targetTheme && item.name.toLowerCase() === stem);
+            const rel = match
+              ? `assets/art/ui/${match.path}`
+              : `assets/art/ui/themes/${targetTheme}/${file.name}`;
+            await uploadBinary(rel, file);
+            done += 1;
+            toast(`批量替换 ${done}/${list.length}：${file.name}`);
+          }
+          await scan();
+          toast(`批量替换完成，共 ${done} 个文件。`);
+        } catch (error) {
+          toast(`批量替换失败：${error.message}`, true);
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      function exportManifest() {
+        const payload = {
+          version: 1,
+          generatedAt: new Date().toISOString(),
+          count: items.length,
+          items,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'ui-assets-manifest.json';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1200);
+        toast('资源清单已导出。');
+      }
+
+      $('#themeTabs').addEventListener('click', (event) => {
+        const tab = event.target.closest('[data-theme]');
+        if (!tab) return;
+        theme = tab.dataset.theme;
+        document.querySelectorAll('#themeTabs .tab').forEach((node) => node.classList.toggle('active', node === tab));
+        render();
+      });
+      $('#search').addEventListener('input', (event) => {
+        query = event.target.value;
+        render();
+      });
+      $('#refreshBtn').addEventListener('click', () => scan(true).catch((error) => toast(error.message, true)));
+      $('#exportBtn').addEventListener('click', exportManifest);
+      $('#batchBtn').addEventListener('click', () => $('#batchInput').click());
+      $('#batchInput').addEventListener('change', (event) => {
+        const files = event.target.files;
+        event.target.value = '';
+        batchUpload(files);
+      });
+      $('#lightboxCloseBtn').addEventListener('click', closeLightbox);
+      $('#lightbox').addEventListener('click', (event) => {
+        if (event.target === $('#lightbox')) closeLightbox();
+      });
+      $('#lightboxCopyBtn').addEventListener('click', async () => {
+        if (!lightboxItem) return;
+        if (await copyText(lightboxItem.path)) {
+          toast(`已复制：${lightboxItem.path}`);
+        } else {
+          toast('复制失败，请手动选择路径。', true);
+        }
+      });
+      window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && $('#lightbox').classList.contains('open')) closeLightbox();
+      });
+
+      scan().catch((error) => {
+        toast(`无法读取资源：${error.message}`, true);
+        $('#grid').innerHTML = '<div class="empty">资源服务未启动。请用本地资源配置服务打开此页面。</div>';
+      });
+    })();
+  </script>
+</body>
+</html>

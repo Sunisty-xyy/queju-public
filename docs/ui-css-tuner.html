@@ -1,0 +1,2217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>雀牌传说 · 线上 DOM / CSS 调参器</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07110e;
+      --panel: #0c1b16;
+      --panel-2: #10251d;
+      --line: rgba(196, 220, 202, .18);
+      --line-strong: rgba(227, 197, 113, .55);
+      --text: #f4f2e8;
+      --muted: #9fb4a7;
+      --gold: #e5c46f;
+      --green: #74d6a2;
+      --red: #e07b72;
+      --blue: #70b8da;
+      --header-h: 104px;
+      --left-w: 224px;
+      --right-w: 340px;
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body {
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(31, 80, 58, .24), transparent 42%),
+        var(--bg);
+    }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    .app { display: grid; grid-template-rows: var(--header-h) minmax(0, 1fr); height: 100dvh; }
+
+    .topbar {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: minmax(210px, 1fr) auto minmax(210px, 1fr);
+      align-items: center;
+      gap: 16px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 17, 14, .96);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      color: #1c1608;
+      background: linear-gradient(145deg, #f2dc99, #b98d34);
+      font-family: "Songti SC", serif;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .brand-copy { display: grid; gap: 1px; min-width: 0; }
+    .brand-copy b { font-family: "Songti SC", "Noto Serif SC", serif; font-size: 18px; letter-spacing: .06em; }
+    .brand-copy small { overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px; }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, .025);
+    }
+    .control-label { padding-inline: 5px; color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .seg { display: flex; gap: 3px; }
+    .seg button, .tool-button, .tiny-button, .scene-button {
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .seg button {
+      min-height: 26px;
+      padding: 4px 9px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .seg button:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
+    .seg button.active { border-color: rgba(229, 196, 111, .42); color: #201a0b; background: var(--gold); }
+    select, input, textarea {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--text);
+      background: #091510;
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--gold); }
+    select { height: 28px; padding: 2px 24px 2px 8px; font-size: 11px; }
+    input { height: 30px; min-width: 0; padding: 4px 8px; font-size: 11px; }
+    .custom-size { display: none; align-items: center; gap: 4px; }
+    .custom-size.visible { display: flex; }
+    .custom-size input { width: 62px; }
+    .top-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+    .tool-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 6px 10px;
+      border-color: var(--line);
+      color: var(--text);
+      background: rgba(255, 255, 255, .035);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .tool-button:hover { border-color: rgba(229, 196, 111, .5); background: rgba(229, 196, 111, .08); }
+    .tool-button.primary { border-color: rgba(116, 214, 162, .5); color: #08130d; background: var(--green); font-weight: 800; }
+    .tool-button.danger:hover { border-color: rgba(224, 123, 114, .62); color: #ffd4d0; background: rgba(224, 123, 114, .12); }
+    .tool-button:disabled { opacity: .38; cursor: default; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: var(--left-w) minmax(0, 1fr) var(--right-w);
+      min-height: 0;
+    }
+    .sidebar {
+      display: flex;
+      min-height: 0;
+      flex-direction: column;
+      gap: 12px;
+      overflow: auto;
+      padding: 12px;
+      background: rgba(8, 20, 16, .82);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(229, 196, 111, .25) transparent;
+    }
+    .sidebar.left { border-right: 1px solid var(--line); }
+    .sidebar.right { border-left: 1px solid var(--line); }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 7px;
+      color: #dfeadf;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+    .panel-title small { color: var(--muted); font-size: 9px; font-weight: 400; letter-spacing: 0; }
+    .scene-list { display: grid; gap: 4px; }
+    .scene-button {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 5px 7px;
+      border-color: var(--line);
+      color: #dce9df;
+      background: rgba(255, 255, 255, .025);
+      text-align: left;
+    }
+    .scene-button:hover { border-color: rgba(229, 196, 111, .42); background: rgba(229, 196, 111, .06); }
+    .scene-button.active { border-color: rgba(116, 214, 162, .55); background: rgba(41, 107, 74, .28); }
+    .scene-icon {
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 5px;
+      color: var(--gold);
+      background: rgba(229, 196, 111, .08);
+      font-size: 10px;
+    }
+    .scene-copy { display: grid; gap: 1px; min-width: 0; }
+    .scene-copy b { overflow: hidden; font-size: 11px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    .scene-copy small { overflow: hidden; color: var(--muted); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+    .scene-button em { color: var(--muted); font-size: 8px; font-style: normal; }
+
+    .help-box, .mini-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px;
+      background: rgba(255, 255, 255, .022);
+    }
+    .help-box { color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .help-box b { color: var(--text); }
+    .key {
+      display: inline-flex;
+      min-width: 18px;
+      justify-content: center;
+      margin-inline: 1px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0 4px;
+      color: #e9e0c5;
+      background: rgba(255, 255, 255, .055);
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 9px;
+    }
+
+    .stage-wrap {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      min-height: 0;
+      flex-direction: column;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px),
+        #050b08;
+      background-size: 24px 24px;
+    }
+    .stage-status {
+      display: flex;
+      min-height: 34px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(7, 17, 14, .84);
+      font-size: 10px;
+    }
+    .stage-status-left, .stage-status-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .stage-url { overflow: hidden; max-width: min(620px, 52vw); text-overflow: ellipsis; white-space: nowrap; }
+    .status-dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: #7b877f; }
+    .status-dot.ready { background: var(--green); box-shadow: 0 0 8px rgba(116, 214, 162, .62); }
+    .status-dot.error { background: var(--red); box-shadow: 0 0 8px rgba(224, 123, 114, .62); }
+    .stage-scroll {
+      position: relative;
+      display: flex;
+      min-height: 0;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 24px;
+    }
+    .frame-host {
+      position: relative;
+      flex: 0 0 auto;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .55);
+    }
+    .frame-host::after {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(229, 196, 111, .24);
+      content: "";
+      pointer-events: none;
+    }
+    iframe {
+      display: block;
+      width: 1366px;
+      height: 768px;
+      border: 0;
+      background: #071b14;
+      transform-origin: top left;
+    }
+    .stage-empty {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      gap: 8px;
+      color: var(--muted);
+      text-align: center;
+      pointer-events: none;
+    }
+    .stage-empty b { color: var(--text); font-size: 15px; }
+    .stage-empty small { font-size: 10px; }
+
+    .inspector { display: grid; gap: 10px; }
+    .selection-summary {
+      display: grid;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px;
+      background: rgba(255, 255, 255, .024);
+    }
+    .selection-name {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .selection-name b { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .selection-name span { color: var(--green); font-family: ui-monospace, Consolas, monospace; font-size: 9px; }
+    .breadcrumb { overflow: hidden; color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 9px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+    .selector-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; }
+    .selector-row input { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 9px; }
+    .selection-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+    .batch-box {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+      border: 1px solid rgba(112, 184, 218, .28);
+      border-radius: 7px;
+      padding: 8px;
+      background: rgba(48, 95, 117, .11);
+    }
+    .batch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .batch-head b { color: #cce7f2; font-size: 10px; }
+    .batch-head span { color: var(--blue); font-size: 9px; }
+    .batch-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .component-picker { display: grid; gap: 7px; }
+    .component-picker select { width: 100%; height: 34px; }
+    .component-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .component-actions .tiny-button { width: 100%; }
+    .tiny-button {
+      min-height: 25px;
+      padding: 4px 7px;
+      border-color: var(--line);
+      color: #dce8df;
+      background: rgba(255, 255, 255, .035);
+      font-size: 9px;
+    }
+    .tiny-button:hover { border-color: rgba(229, 196, 111, .46); }
+    .tiny-button:disabled { opacity: .35; cursor: default; }
+
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .field { display: grid; gap: 3px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { display: flex; align-items: center; justify-content: space-between; gap: 5px; color: var(--muted); font-size: 9px; }
+    .field label em { color: #6f8377; font-style: normal; }
+    .field input, .field textarea { width: 100%; }
+    .field textarea { min-height: 76px; resize: vertical; padding: 7px 8px; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 10px; line-height: 1.5; }
+    .check-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; }
+    .check-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    input[type="checkbox"] { width: 14px; height: 14px; accent-color: var(--green); }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .metric {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px;
+      background: rgba(0, 0, 0, .16);
+    }
+    .metric span { color: var(--muted); font-size: 8px; }
+    .metric b { overflow: hidden; color: #e7eee8; font-family: ui-monospace, Consolas, monospace; font-size: 10px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+    .empty-selection { padding: 14px 8px; color: var(--muted); font-size: 10px; line-height: 1.65; text-align: center; }
+    .toast {
+      position: fixed;
+      z-index: 100;
+      right: 18px;
+      bottom: 18px;
+      max-width: min(460px, calc(100vw - 36px));
+      border: 1px solid rgba(229, 196, 111, .48);
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: var(--text);
+      background: rgba(10, 25, 19, .97);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, .48);
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .16s ease, transform .16s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { border-color: rgba(224, 123, 114, .68); }
+    .hidden { display: none !important; }
+
+    @media (max-width: 1180px) {
+      :root { --left-w: 188px; --right-w: 300px; }
+      .topbar { grid-template-columns: 1fr auto; grid-template-rows: auto auto; }
+      .brand { grid-column: 1; }
+      .top-actions { grid-column: 2; }
+      .controls { grid-column: 1 / -1; grid-row: 2; }
+    }
+    @media (max-width: 900px) {
+      :root { --header-h: 126px; --left-w: 168px; --right-w: 276px; }
+      .brand-copy small, .control-label { display: none; }
+      .stage-scroll { padding: 12px; }
+    }
+    @media (max-width: 720px) {
+      :root { --header-h: 150px; --left-w: 0px; --right-w: 0px; }
+      .workspace { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 280px; }
+      .sidebar.left { display: none; }
+      .sidebar.right { grid-row: 2; border-top: 1px solid var(--line); border-left: 0; }
+      .topbar { display: flex; flex-wrap: wrap; }
+      .controls { justify-content: flex-start; }
+      .brand { flex: 1; }
+      .top-actions { flex: 1 1 100%; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">雀</span>
+        <span class="brand-copy">
+          <b>雀牌传说 · CSS 调参器</b>
+          <small>真实客户端 DOM · 同源 iframe · 导出线上 CSS</small>
+        </span>
+      </div>
+
+      <div class="controls" aria-label="调参环境">
+        <div class="control-group">
+          <span class="control-label">风格</span>
+          <div class="seg" id="themeSeg">
+            <button type="button" data-theme="wa" class="active">和风</button>
+            <button type="button" data-theme="cat">猫爪</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">视口</span>
+          <select id="viewportSelect" aria-label="视口预设">
+            <option value="1366x768">电脑 1366 × 768</option>
+            <option value="844x390">手机横屏 844 × 390</option>
+            <option value="2832x1280">手机 CSS 2832 × 1280</option>
+            <option value="1920x1080">电脑 1920 × 1080</option>
+            <option value="custom">自定义</option>
+          </select>
+          <div class="custom-size" id="customSize">
+            <input id="customWidth" type="number" min="240" value="1366" aria-label="自定义宽度">
+            <span>×</span>
+            <input id="customHeight" type="number" min="200" value="768" aria-label="自定义高度">
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">模式</span>
+          <div class="seg" id="modeSeg">
+            <button type="button" data-mode="browse" class="active">交互</button>
+            <button type="button" data-mode="select">选取</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="undoBtn" class="tool-button" type="button" title="撤销">撤销</button>
+        <button id="redoBtn" class="tool-button" type="button" title="重做">重做</button>
+        <button id="reloadBtn" class="tool-button" type="button">重载</button>
+        <button id="exportCurrentBtn" class="tool-button" type="button">当前页 CSS</button>
+        <button id="exportAllBtn" class="tool-button primary" type="button">导出全部 CSS</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar left">
+        <section>
+          <h2 class="panel-title">真实页面 <small>同源加载</small></h2>
+          <nav class="scene-list" id="sceneList">
+            <button class="scene-button active" type="button" data-scene="lobby">
+              <span class="scene-icon">主</span><span class="scene-copy"><b>主页</b><small>大厅 / 背景 / 主导航</small></span><em>01</em>
+            </button>
+            <button class="scene-button" type="button" data-scene="rooms">
+              <span class="scene-icon">房</span><span class="scene-copy"><b>房间列表</b><small>公开房间与观战入口</small></span><em>02</em>
+            </button>
+            <button class="scene-button" type="button" data-scene="room">
+              <span class="scene-icon">备</span><span class="scene-copy"><b>房间准备</b><small>四席、人机与准备状态</small></span><em>03</em>
+            </button>
+            <button class="scene-button" type="button" data-scene="table">
+              <span class="scene-icon">局</span><span class="scene-copy"><b>局内牌桌</b><small>真实发牌后的 DOM 与 HUD</small></span><em>04</em>
+            </button>
+            <button class="scene-button" type="button" data-scene="replay">
+              <span class="scene-icon">复</span><span class="scene-copy"><b>对局复盘</b><small>本机已有回放时进入</small></span><em>05</em>
+            </button>
+            <button class="scene-button" type="button" data-scene="history">
+              <span class="scene-icon">史</span><span class="scene-copy"><b>历史对局</b><small>记录、收藏与操作</small></span><em>06</em>
+            </button>
+            <button class="scene-button" type="button" data-scene="leaderboard">
+              <span class="scene-icon">榜</span><span class="scene-copy"><b>排行榜</b><small>榜单与统计卡</small></span><em>07</em>
+            </button>
+            <button class="scene-button" type="button" data-scene="profile">
+              <span class="scene-icon">人</span><span class="scene-copy"><b>玩家档案</b><small>资料、头像与主题</small></span><em>08</em>
+            </button>
+            <button class="scene-button" type="button" data-scene="study">
+              <span class="scene-icon">役</span><span class="scene-copy"><b>役种实验室</b><small>牌型选择与番数结果</small></span><em>09</em>
+            </button>
+            <button class="scene-button" type="button" data-scene="rules">
+              <span class="scene-icon">规</span><span class="scene-copy"><b>规则说明</b><small>规则段落与役种卡</small></span><em>10</em>
+            </button>
+            <button class="scene-button" type="button" data-scene="loading">
+              <span class="scene-icon">载</span><span class="scene-copy"><b>加载页</b><small>冻结真实启动画面</small></span><em>11</em>
+            </button>
+          </nav>
+        </section>
+
+        <section class="mini-panel">
+          <h2 class="panel-title">快捷查找 <small>按真实选择器</small></h2>
+          <div class="selector-row">
+            <input id="findSelector" type="text" placeholder="#app, .lobby-page, [data-room-seat]">
+            <button id="findBtn" class="tiny-button" type="button">定位</button>
+          </div>
+        </section>
+
+        <section class="help-box">
+          <b>操作：</b>先在“交互”模式里打开弹窗、听牌详情或结算页，再切“选取”点击真实元素。拖动选中框移动，拖八个控制点缩放。
+          <br><br>
+          <span class="key">Alt</span> + 单击选父级，<span class="key">Esc</span> 回到交互，<span class="key">Ctrl</span> + <span class="key">Z</span> 撤销。
+          <br><br>
+          调整结果按“风格 + 页面 + 视口 + 选择器”保存，不会污染正常游戏。
+        </section>
+      </aside>
+
+      <section class="stage-wrap">
+        <div class="stage-status">
+          <div class="stage-status-left">
+            <i id="statusDot" class="status-dot"></i>
+            <span id="stageStatus">正在连接真实客户端</span>
+            <span id="pageBadge">页面：--</span>
+          </div>
+          <div class="stage-status-right">
+            <span id="viewportBadge">1366 × 768</span>
+            <span id="scaleBadge">100%</span>
+            <span class="stage-url" id="stageUrl">./game.html</span>
+          </div>
+        </div>
+
+        <div class="stage-scroll" id="stageScroll">
+          <div class="frame-host" id="frameHost">
+            <iframe id="gameFrame" title="雀牌传说真实客户端" src="about:blank"></iframe>
+          </div>
+          <div class="stage-empty hidden" id="stageEmpty">
+            <b>客户端加载失败</b>
+            <small>确认调参器与 game.html 由同一个 HTTP 服务提供。</small>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar right">
+        <div class="inspector">
+          <section>
+            <h2 class="panel-title">选中元素 <small id="scopeLabel">--</small></h2>
+            <div class="selection-summary">
+              <div class="selection-name">
+                <b id="selectedName">尚未选择元素</b>
+                <span id="selectedTag">--</span>
+              </div>
+              <div class="breadcrumb" id="breadcrumb">切到“选取”后点击真实页面元素</div>
+              <div class="selector-row">
+                <input id="selectedSelector" type="text" readonly aria-label="元素选择器">
+                <button id="copySelectorBtn" class="tiny-button" type="button">复制</button>
+              </div>
+              <div class="selection-actions">
+                <button id="parentBtn" class="tiny-button" type="button" disabled>选父级</button>
+                <button id="childBtn" class="tiny-button" type="button" disabled>首个内容子元素</button>
+                <button id="historyParentBtn" class="tiny-button" type="button" disabled>回到已选父级</button>
+                <button id="clearSelectionBtn" class="tiny-button" type="button">取消选择</button>
+              </div>
+              <div class="batch-box">
+                <div class="batch-head">
+                  <b>同类批量调整</b>
+                  <span id="sameCount">0 个同类元素</span>
+                </div>
+                <div class="selector-row">
+                  <input id="sameSelector" type="text" readonly aria-label="同类元素选择器">
+                  <button id="copySameSelectorBtn" class="tiny-button" type="button">复制</button>
+                </div>
+                <div class="batch-actions">
+                  <label class="check-row" style="gap:5px"><input id="batchToggle" type="checkbox"> 同类联动</label>
+                  <button id="applySameBtn" class="tiny-button" type="button">应用当前值到同类</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="mini-panel component-picker">
+            <div class="batch-head">
+              <b>整块组件</b>
+              <button id="refreshGroupsBtn" class="tiny-button" type="button">重新扫描</button>
+            </div>
+            <select id="componentGroups" aria-label="选择同类组件组">
+              <option value="">等待扫描当前页面组件</option>
+            </select>
+            <div class="component-actions">
+              <button id="locateGroupBtn" class="tiny-button" type="button">选中整组</button>
+              <button id="growGroupBtn" class="tiny-button" type="button">一键放大 10%</button>
+              <button id="growGroupFontBtn" class="tiny-button" type="button">字号 +2px</button>
+              <button id="growGroupHeightBtn" class="tiny-button" type="button">高度 +8px</button>
+            </div>
+          </section>
+
+          <section class="empty-selection" id="emptySelection">
+            选择元素后，这里会显示当前尺寸、字号、位置和全部可导出的覆盖值。
+          </section>
+
+          <section class="hidden" id="editSection">
+            <h2 class="panel-title">布局覆盖 <small>独立 translate</small></h2>
+            <div class="fields">
+              <div class="field"><label for="fieldX">横向偏移 <em>X</em></label><input id="fieldX" data-css-field="x" type="number" step="1" placeholder="0"></div>
+              <div class="field"><label for="fieldY">纵向偏移 <em>Y</em></label><input id="fieldY" data-css-field="y" type="number" step="1" placeholder="0"></div>
+              <div class="field"><label for="fieldWidth">宽度 <em>px</em></label><input id="fieldWidth" data-css-field="width" type="number" min="0" step="1" placeholder="原始"></div>
+              <div class="field"><label for="fieldHeight">高度 <em>px</em></label><input id="fieldHeight" data-css-field="height" type="number" min="0" step="1" placeholder="原始"></div>
+              <div class="field"><label for="fieldFontSize">字号 <em>px</em></label><input id="fieldFontSize" data-css-field="fontSize" type="number" min="0" step="0.5" placeholder="原始"></div>
+              <div class="field"><label for="fieldZIndex">层级 <em>z-index</em></label><input id="fieldZIndex" data-css-field="zIndex" type="number" step="1" placeholder="原始"></div>
+              <div class="field"><label for="fieldOpacity">透明度 <em>0–1</em></label><input id="fieldOpacity" data-css-field="opacity" type="number" min="0" max="1" step="0.01" placeholder="原始"></div>
+              <div class="field"><label for="fieldRadius">圆角 <em>px</em></label><input id="fieldRadius" data-css-field="borderRadius" type="number" min="0" step="1" placeholder="原始"></div>
+              <div class="field full"><label for="fieldColor">文字颜色 <em>CSS color</em></label><input id="fieldColor" data-css-field="color" type="text" placeholder="不覆盖"></div>
+              <div class="field full"><label for="fieldBackground">背景 <em>CSS background</em></label><input id="fieldBackground" data-css-field="backgroundColor" type="text" placeholder="不覆盖"></div>
+              <div class="field full"><label for="fieldCustom">附加声明 <em>例如 padding: 12px; gap: 8px;</em></label><textarea id="fieldCustom" data-css-field="custom" placeholder="每个声明用分号分隔。可写 layout、border、shadow、filter 等任意 CSS。"></textarea></div>
+            </div>
+            <div class="check-row" style="margin-top:8px">
+              <label><input id="importantToggle" type="checkbox" checked> 导出并预览时使用 !important</label>
+              <button id="resetElementBtn" class="tiny-button danger" type="button">重置此元素</button>
+            </div>
+          </section>
+
+          <section class="hidden" id="metricsSection">
+            <h2 class="panel-title">真实计算值 <small>getComputedStyle</small></h2>
+            <div class="metric-grid">
+              <div class="metric"><span>盒模型</span><b id="metricBox">--</b></div>
+              <div class="metric"><span>屏幕矩形</span><b id="metricRect">--</b></div>
+              <div class="metric"><span>字体</span><b id="metricFont">--</b></div>
+              <div class="metric"><span>显示</span><b id="metricDisplay">--</b></div>
+              <div class="metric"><span>层级</span><b id="metricZ">--</b></div>
+              <div class="metric"><span>覆盖规则</span><b id="metricRuleCount">0</b></div>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="panel-title">数据 <small>自动本地保存</small></h2>
+            <div class="selection-actions">
+              <button id="importBtn" class="tiny-button" type="button">导入 JSON</button>
+              <button id="exportJsonBtn" class="tiny-button" type="button">导出 JSON</button>
+              <button id="resetPageBtn" class="tiny-button danger" type="button">重置本页</button>
+              <button id="resetAllBtn" class="tiny-button danger" type="button">清空全部</button>
+            </div>
+            <input id="importFile" class="hidden" type="file" accept="application/json,.json">
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'quepai-online-css-tuner-v1';
+      const BOOT_QUERY_KEY = 'css-tuner-boot';
+      const VIEWPORT_PRESETS = {
+        '1366x768': { width: 1366, height: 768, label: '电脑' },
+        '844x390': { width: 844, height: 390, label: '手机横屏' },
+        '2832x1280': { width: 2832, height: 1280, label: '手机 CSS' },
+        '1920x1080': { width: 1920, height: 1080, label: '电脑' },
+      };
+      const SCENE_LABELS = {
+        lobby: '主页',
+        rooms: '房间列表',
+        room: '房间准备',
+        table: '局内牌桌',
+        replay: '对局复盘',
+        history: '历史对局',
+        leaderboard: '排行榜',
+        profile: '玩家档案',
+        study: '役种实验室',
+        rules: '规则说明',
+        loading: '加载页',
+      };
+      const STABLE_DATA_ATTRS = [
+        'data-page', 'data-room-seat', 'data-seat', 'data-hand-index', 'data-discard-index',
+        'data-player-seat', 'data-replay-player', 'data-replay-hand', 'data-replay-river',
+        'data-replay-meld-zone', 'data-overlay-card', 'data-fan-panel', 'data-result-panel',
+        'data-chat-message', 'data-bot-id', 'data-room-code',
+      ];
+      const CSS_FIELD_MAP = {
+        x: 'x',
+        y: 'y',
+        width: 'width',
+        height: 'height',
+        fontSize: 'fontSize',
+        zIndex: 'zIndex',
+        opacity: 'opacity',
+        borderRadius: 'borderRadius',
+        color: 'color',
+        backgroundColor: 'backgroundColor',
+        custom: 'custom',
+      };
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+      const frame = $('#gameFrame');
+      const frameHost = $('#frameHost');
+      const stageScroll = $('#stageScroll');
+      const statusDot = $('#statusDot');
+      const stageStatus = $('#stageStatus');
+      const stageUrl = $('#stageUrl');
+      const stageEmpty = $('#stageEmpty');
+      const viewportBadge = $('#viewportBadge');
+      const scaleBadge = $('#scaleBadge');
+      const pageBadge = $('#pageBadge');
+      const scopeLabel = $('#scopeLabel');
+      const selectedName = $('#selectedName');
+      const selectedTag = $('#selectedTag');
+      const selectedSelector = $('#selectedSelector');
+      const breadcrumb = $('#breadcrumb');
+      const emptySelection = $('#emptySelection');
+      const editSection = $('#editSection');
+      const metricsSection = $('#metricsSection');
+      const toastEl = $('#toast');
+
+      let theme = 'wa';
+      let viewport = { key: '1366x768', ...VIEWPORT_PRESETS['1366x768'] };
+      let mode = 'browse';
+      let scene = 'lobby';
+      let scale = 1;
+      let iframeWindow = null;
+      let iframeDocument = null;
+      let selected = null;
+      let hovered = null;
+      let selectionPath = [];
+      let overlay = null;
+      let hoverBox = null;
+      let groupOverlay = null;
+      let overlayLabel = null;
+      let mutationObserver = null;
+      let readyTimer = 0;
+      let pageRenderTimer = 0;
+      let dragState = null;
+      let toastTimer = 0;
+      let activeScope = '';
+      let bootHold = false;
+      let important = true;
+      let rules = loadRules();
+      let undoStack = [];
+      let redoStack = [];
+      let pendingInputSnapshot = null;
+      let batchMode = false;
+      let sameSelectorValue = '';
+      let componentGroups = [];
+
+      function loadRules() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveRules() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(rules));
+        } catch (error) {
+          showToast('浏览器拒绝保存本地数据。', true);
+        }
+      }
+
+      function showToast(message, isError = false) {
+        clearTimeout(toastTimer);
+        toastEl.textContent = String(message || '');
+        toastEl.classList.toggle('error', Boolean(isError));
+        toastEl.classList.add('show');
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      function setStatus(text, kind = '') {
+        stageStatus.textContent = text;
+        statusDot.classList.remove('ready', 'error');
+        if (kind) statusDot.classList.add(kind);
+      }
+
+      function currentPage() {
+        if (!iframeDocument) return scene === 'loading' ? 'loading' : scene;
+        if (bootHold && iframeDocument.querySelector('#boot-screen')) return 'loading';
+        const app = iframeDocument.querySelector('#app');
+        return String(app?.dataset.page || scene || 'lobby');
+      }
+
+      function currentScope() {
+        return `${theme}|${viewport.key}|${currentPage()}`;
+      }
+
+      function ruleKey(selector, page = currentPage()) {
+        return `${theme}|${viewport.key}|${page}|${selector}`;
+      }
+
+      function roundValue(value, digits = 1) {
+        const factor = 10 ** digits;
+        return Math.round(Number(value || 0) * factor) / factor;
+      }
+
+      function parseDimension(value) {
+        const number = Number.parseFloat(String(value || '').replace('px', ''));
+        return Number.isFinite(number) ? roundValue(number, 1) : 0;
+      }
+
+      function computeScale() {
+        const availableWidth = Math.max(240, stageScroll.clientWidth - 48);
+        const availableHeight = Math.max(180, stageScroll.clientHeight - 48);
+        scale = Math.min(1, availableWidth / viewport.width, availableHeight / viewport.height);
+        if (!Number.isFinite(scale) || scale <= 0) scale = 1;
+      }
+
+      function applyViewportLayout() {
+        computeScale();
+        frame.style.width = `${viewport.width}px`;
+        frame.style.height = `${viewport.height}px`;
+        frame.style.transform = `scale(${scale})`;
+        frameHost.style.width = `${Math.round(viewport.width * scale)}px`;
+        frameHost.style.height = `${Math.round(viewport.height * scale)}px`;
+        viewportBadge.textContent = `${viewport.width} × ${viewport.height}`;
+        scaleBadge.textContent = `${Math.round(scale * 100)}%`;
+        requestAnimationFrame(updateOverlay);
+      }
+
+      function defaultGamePath() {
+        return /\/docs\//.test(location.pathname) ? '../game.html' : './game.html';
+      }
+
+      function loadGame(nextScene = scene, options = {}) {
+        scene = nextScene;
+        bootHold = scene === 'loading' || Boolean(options.bootHold);
+        setMode('browse');
+        clearSelection(false);
+        setStatus(bootHold ? '正在加载真实启动画面' : '正在连接真实客户端');
+        stageEmpty.classList.add('hidden');
+        const url = new URL(defaultGamePath(), location.href);
+        url.searchParams.set('v', String(Date.now()));
+        url.searchParams.set('qa', '');
+        url.searchParams.set('fast', '');
+        url.searchParams.set('css-tuner', '1');
+        url.searchParams.set('theme', theme);
+        url.searchParams.set('view', 'lobby');
+        if (bootHold) url.searchParams.set(BOOT_QUERY_KEY, '1');
+        stageUrl.textContent = `${url.pathname}${url.search}`;
+        markScene(scene);
+        frame.src = url.href;
+        waitForFrame(scene, Date.now() + 18000);
+      }
+
+      async function waitForFrame(targetScene, deadline) {
+        clearTimeout(readyTimer);
+        if (frame.contentWindow === iframeWindow) {
+          iframeWindow = null;
+        }
+        const poll = async () => {
+          if (Date.now() > deadline) {
+            setStatus('客户端加载超时', 'error');
+            stageEmpty.classList.remove('hidden');
+            return;
+          }
+          try {
+            const win = frame.contentWindow;
+            const doc = frame.contentDocument;
+            if (!win || !doc || doc.readyState === 'loading') {
+              readyTimer = setTimeout(poll, 120);
+              return;
+            }
+            const api = win.__riichiCssTuner;
+            const app = doc.querySelector('#app');
+            if (!app || !api) {
+              readyTimer = setTimeout(poll, 120);
+              return;
+            }
+            iframeWindow = win;
+            iframeDocument = doc;
+            setStatus(bootHold ? '加载页已冻结，可直接选取' : '真实客户端已连接', 'ready');
+            stageUrl.textContent = doc.location.pathname + doc.location.search;
+            attachFrameDocument();
+            if (!bootHold && targetScene && targetScene !== 'lobby') {
+              const opened = await api.openCssTunerScene(targetScene);
+              if (opened === false && targetScene === 'replay') {
+                showToast('本机没有带完整回放的对局；已打开历史对局页。', true);
+                scene = 'history';
+                markScene('history');
+              }
+              await nextFrame();
+            }
+            detectPageChange(true);
+            applyAllRules();
+            refreshComponentGroups();
+            setTimeout(() => {
+              detectPageChange(true);
+              refreshComponentGroups();
+              requestAnimationFrame(updateOverlay);
+            }, 260);
+          } catch (error) {
+            setStatus('无法读取真实客户端 DOM', 'error');
+            stageEmpty.classList.remove('hidden');
+            console.error('[css-tuner]', error);
+          }
+        };
+        readyTimer = setTimeout(poll, 120);
+      }
+
+      function nextFrame() {
+        return new Promise((resolve) => requestAnimationFrame(() => resolve()));
+      }
+
+      function attachFrameDocument() {
+        if (!iframeDocument) return;
+        mutationObserver?.disconnect();
+        ensureOverlay();
+        mutationObserver = new MutationObserver((mutations) => {
+          if (mutations.every((entry) => (
+            entry.target === overlay
+            || overlay?.contains(entry.target)
+            || entry.target === hoverBox
+          ))) return;
+          clearTimeout(pageRenderTimer);
+          pageRenderTimer = setTimeout(() => {
+            detectPageChange();
+            applyAllRules();
+            refreshComponentGroups();
+            requestAnimationFrame(updateOverlay);
+          }, 35);
+        });
+        mutationObserver.observe(iframeDocument.body, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['data-page', 'class', 'style'],
+        });
+        iframeDocument.addEventListener('pointerdown', handleFramePointerDown, true);
+        iframeDocument.addEventListener('dblclick', handleFrameDoubleClick, true);
+        iframeDocument.addEventListener('pointermove', handleFramePointerMove, true);
+        iframeDocument.addEventListener('pointerleave', clearHover, true);
+        iframeWindow.addEventListener('resize', applyViewportLayout, { passive: true });
+        iframeWindow.addEventListener('scroll', updateOverlay, { passive: true });
+        iframeWindow.addEventListener('keydown', handleFrameKeydown, true);
+      }
+
+      function ensureOverlay() {
+        if (!iframeDocument?.body) return;
+        overlay = iframeDocument.getElementById('__css_tuner_overlay');
+        hoverBox = iframeDocument.getElementById('__css_tuner_hover');
+        groupOverlay = iframeDocument.getElementById('__css_tuner_group_overlay');
+        if (!overlay) {
+          overlay = iframeDocument.createElement('div');
+          overlay.id = '__css_tuner_overlay';
+          overlay.setAttribute('data-ct-control', '');
+          overlay.innerHTML = `
+            <div class="__ct_label" data-move></div>
+            <i class="__ct_move" data-move title="拖动选中元素"></i>
+            ${['nw','n','ne','e','se','s','sw','w'].map((dir) => (
+              `<i class="__ct_handle __ct_${dir}" data-resize="${dir}"></i>`
+            )).join('')}
+          `;
+          iframeDocument.body.appendChild(overlay);
+          const style = iframeDocument.createElement('style');
+          style.id = '__css_tuner_overlay_style';
+          style.textContent = `
+            #__css_tuner_hover,#__css_tuner_overlay{position:fixed;z-index:2147483646;pointer-events:none;box-sizing:border-box}
+            #__css_tuner_hover{display:none;border:1px dashed rgba(229,196,111,.95);background:rgba(229,196,111,.075)}
+            #__css_tuner_overlay{display:none;border:2px solid #74d6a2;background:rgba(116,214,162,.025);box-shadow:0 0 0 1px rgba(0,0,0,.62),0 0 20px rgba(116,214,162,.22);pointer-events:none}
+            #__css_tuner_overlay.__ct_active{display:block}
+            #__css_tuner_overlay .__ct_label{position:absolute;left:-2px;bottom:calc(100% + 4px);max-width:360px;overflow:hidden;padding:3px 6px;color:#06110d;background:#74d6a2;font:10px/1.35 ui-monospace,Consolas,monospace;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:move}
+            #__css_tuner_overlay .__ct_move{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-7px 0 0 -7px;border:1px solid #06110d;border-radius:50%;background:#74d6a2;pointer-events:auto;cursor:move;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+            #__css_tuner_overlay .__ct_handle{position:absolute;display:block;width:10px;height:10px;border:1px solid #06110d;border-radius:2px;background:#74d6a2;pointer-events:auto;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+            #__css_tuner_overlay .__ct_nw{left:-6px;top:-6px;cursor:nwse-resize}
+            #__css_tuner_overlay .__ct_n{left:50%;top:-6px;margin-left:-5px;cursor:ns-resize}
+            #__css_tuner_overlay .__ct_ne{right:-6px;top:-6px;cursor:nesw-resize}
+            #__css_tuner_overlay .__ct_e{right:-6px;top:50%;margin-top:-5px;cursor:ew-resize}
+            #__css_tuner_overlay .__ct_se{right:-6px;bottom:-6px;cursor:nwse-resize}
+            #__css_tuner_overlay .__ct_s{left:50%;bottom:-6px;margin-left:-5px;cursor:ns-resize}
+            #__css_tuner_overlay .__ct_sw{left:-6px;bottom:-6px;cursor:nesw-resize}
+            #__css_tuner_overlay .__ct_w{left:-6px;top:50%;margin-top:-5px;cursor:ew-resize}
+            #__css_tuner_group_overlay{position:fixed;inset:0;z-index:2147483645;display:none;pointer-events:none}
+            #__css_tuner_group_overlay.__ct_active{display:block}
+            #__css_tuner_group_overlay .__ct_group_box{position:fixed;border:1px dashed rgba(112,184,218,.92);background:rgba(112,184,218,.045);box-shadow:0 0 0 1px rgba(5,12,10,.35)}
+            #__css_tuner_group_overlay .__ct_group_index{position:absolute;right:1px;top:1px;padding:0 3px;color:#06110d;background:#70b8da;font:8px/1.3 ui-monospace,Consolas,monospace}
+          `;
+          iframeDocument.head.appendChild(style);
+          overlay.addEventListener('pointerdown', beginResize);
+          overlay.addEventListener('pointerdown', beginMove);
+        }
+        if (!groupOverlay) {
+          groupOverlay = iframeDocument.createElement('div');
+          groupOverlay.id = '__css_tuner_group_overlay';
+          groupOverlay.setAttribute('data-ct-control', '');
+          iframeDocument.body.appendChild(groupOverlay);
+        }
+        hoverBox = hoverBox || iframeDocument.getElementById('__css_tuner_hover');
+        if (!hoverBox) {
+          hoverBox = iframeDocument.createElement('div');
+          hoverBox.id = '__css_tuner_hover';
+          hoverBox.setAttribute('data-ct-control', '');
+          iframeDocument.body.appendChild(hoverBox);
+        }
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        $$('#modeSeg button').forEach((button) => {
+          button.classList.toggle('active', button.dataset.mode === mode);
+        });
+        if (mode === 'browse') {
+          clearHover();
+          if (iframeDocument?.body) iframeDocument.body.style.cursor = '';
+          setStatus('交互模式：可以直接操作真实客户端');
+        } else {
+          if (iframeDocument?.body) iframeDocument.body.style.cursor = 'crosshair';
+          setStatus('选取模式：点击真实元素，拖动选中框移动');
+        }
+      }
+
+      function frameElementFromEvent(event) {
+        if (!iframeDocument) return null;
+        const target = event.composedPath?.().find((node) => node instanceof iframeWindow.Element)
+          || event.target;
+        if (!target || target.nodeType !== 1) return null;
+        if (target.closest?.('[data-ct-control]')) return null;
+        if (target === iframeDocument.documentElement) return null;
+        return target;
+      }
+
+      function handleFramePointerDown(event) {
+        if (mode !== 'select') return;
+        const target = frameElementFromEvent(event);
+        if (!target) return;
+        if (!event.altKey && isPageRoot(target)) {
+          showToast('该位置是页面根容器。先直接点击里面的控件，或按住 Alt 选择整个页面。');
+          event.preventDefault();
+          event.stopPropagation();
+          event.stopImmediatePropagation?.();
+          return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation?.();
+        const chosen = event.altKey ? (target.parentElement || target) : target;
+        selectElement(chosen);
+      }
+
+      function handleFrameDoubleClick(event) {
+        if (mode !== 'select') return;
+        const target = frameElementFromEvent(event);
+        if (!target?.parentElement) return;
+        event.preventDefault();
+        event.stopPropagation();
+        selectElement(target.parentElement);
+      }
+
+      function handleFramePointerMove(event) {
+        if (mode !== 'select' || dragState) return;
+        const target = frameElementFromEvent(event);
+        if (!target || target === selected) {
+          clearHover();
+          return;
+        }
+        hovered = target;
+        const rect = target.getBoundingClientRect();
+        hoverBox.style.display = 'block';
+        hoverBox.style.left = `${rect.left}px`;
+        hoverBox.style.top = `${rect.top}px`;
+        hoverBox.style.width = `${Math.max(0, rect.width)}px`;
+        hoverBox.style.height = `${Math.max(0, rect.height)}px`;
+      }
+
+      function clearHover() {
+        hovered = null;
+        if (hoverBox) hoverBox.style.display = 'none';
+      }
+
+      function handleFrameKeydown(event) {
+        if (event.key === 'Escape' && mode === 'select') {
+          setMode('browse');
+        }
+      }
+
+      function selectElement(element, options = {}) {
+        if (!element || element.nodeType !== 1 || element.closest?.('[data-ct-control]')) return;
+        batchMode = false;
+        selected = element;
+        const selector = cssPath(element);
+        if (!options.keepPath) {
+          if (!selectionPath.includes(element)) selectionPath.push(element);
+          if (selectionPath.length > 24) selectionPath.shift();
+        }
+        selectedSelector.value = selector;
+        selectedName.textContent = elementLabel(element);
+        selectedTag.textContent = `<${element.localName}>`;
+        breadcrumb.textContent = elementPathLabel(element);
+        emptySelection.classList.add('hidden');
+        editSection.classList.remove('hidden');
+        metricsSection.classList.remove('hidden');
+        $('#parentBtn').disabled = element === iframeDocument.documentElement;
+        $('#childBtn').disabled = !element.firstElementChild;
+        $('#historyParentBtn').disabled = selectionPath.length <= 1;
+        updateSameTypeInfo();
+        syncFieldsFromRule();
+        updateMetrics();
+        updateOverlay();
+        ensureOverlay();
+        overlay.classList.add('__ct_active');
+      }
+
+      function clearSelection(updateUi = true) {
+        selected = null;
+        hovered = null;
+        selectionPath = [];
+        if (overlay) {
+          overlay.classList.remove('__ct_active');
+          overlay.style.display = 'none';
+        }
+        if (groupOverlay) {
+          groupOverlay.classList.remove('__ct_active');
+          groupOverlay.replaceChildren();
+        }
+        clearHover();
+        if (updateUi) {
+          selectedSelector.value = '';
+          selectedName.textContent = '尚未选择元素';
+          selectedTag.textContent = '--';
+          breadcrumb.textContent = '切到“选取”后点击真实页面元素';
+          emptySelection.classList.remove('hidden');
+          editSection.classList.add('hidden');
+          metricsSection.classList.add('hidden');
+          $('#parentBtn').disabled = true;
+          $('#childBtn').disabled = true;
+          $('#historyParentBtn').disabled = true;
+        }
+      }
+
+      function cssPath(element) {
+        if (!iframeDocument) return '';
+        if (element === iframeDocument.documentElement) return 'html';
+        if (element === iframeDocument.body) return 'body';
+        if (element.id) return `#${iframeWindow.CSS.escape(element.id)}`;
+        const parts = [];
+        let current = element;
+        while (current && current.nodeType === 1) {
+          if (current.id) {
+            parts.unshift(`#${iframeWindow.CSS.escape(current.id)}`);
+            break;
+          }
+          let segment = iframeWindow.CSS.escape(current.localName || '*');
+          const stableAttr = STABLE_DATA_ATTRS.find((name) => (
+            current.hasAttribute(name) && String(current.getAttribute(name)).length < 80
+          ));
+          if (stableAttr) {
+            const value = String(current.getAttribute(stableAttr));
+            segment += `[${stableAttr}="${iframeWindow.CSS.escape(value)}"]`;
+          } else {
+            const classes = Array.from(current.classList)
+              .filter((name) => name && !name.startsWith('__ct_') && name !== 'is-ready')
+              .slice(0, 2);
+            if (classes.length) segment += `.${classes.map((name) => iframeWindow.CSS.escape(name)).join('.')}`;
+          }
+          const parent = current.parentElement;
+          if (parent) {
+            const siblings = Array.from(parent.children).filter((node) => node.localName === current.localName);
+            if (siblings.length > 1) segment += `:nth-of-type(${siblings.indexOf(current) + 1})`;
+          }
+          parts.unshift(segment);
+          current = parent;
+          if (current === iframeDocument.body) {
+            parts.unshift('body');
+            break;
+          }
+        }
+        const selector = parts.join(' > ');
+        try {
+          if (iframeDocument.querySelectorAll(selector).length === 1) return selector;
+        } catch {}
+        return selector;
+      }
+
+      function isPageRoot(element) {
+        return Boolean(element && (
+          element === iframeDocument?.documentElement
+          || element === iframeDocument?.body
+          || element.id === 'app'
+        ));
+      }
+
+      function updateSameTypeInfo() {
+        if (!selected || !iframeDocument) {
+          sameSelectorValue = '';
+          $('#sameSelector').value = '';
+          $('#sameCount').textContent = '0 个同类元素';
+          $('#batchToggle').checked = false;
+          batchMode = false;
+          return;
+        }
+        sameSelectorValue = deriveSameSelector(selected);
+        let count = 0;
+        try {
+          count = sameSelectorValue ? iframeDocument.querySelectorAll(sameSelectorValue).length : 0;
+        } catch {}
+        $('#sameSelector').value = sameSelectorValue;
+        $('#sameCount').textContent = `${count} 个同类元素`;
+        $('#applySameBtn').disabled = count < 2;
+        $('#batchToggle').disabled = count < 2;
+        if (count < 2) {
+          batchMode = false;
+        }
+        $('#batchToggle').checked = batchMode;
+      }
+
+      function deriveSameSelector(element) {
+        if (!element || isPageRoot(element)) return cssPath(element);
+        const tag = element.localName || '*';
+        const stateClass = /^(active|selected|current|disabled|is-|has-|open|closed|on|off)/;
+        const classes = Array.from(element.classList)
+          .filter((name) => name && !name.startsWith('__ct_') && !stateClass.test(name));
+        const stableAttr = STABLE_DATA_ATTRS.find((name) => element.hasAttribute(name));
+        const candidates = [];
+        if (stableAttr) candidates.push(`[${stableAttr}]`);
+        if (classes.length) {
+          candidates.push(`${tag}.${iframeWindow.CSS.escape(classes[0])}`);
+          if (classes.length > 1) {
+            candidates.push(`${tag}.${classes.slice(0, 2).map((name) => iframeWindow.CSS.escape(name)).join('.')}`);
+          }
+        }
+        const parent = element.parentElement;
+        const parentClass = parent
+          ? Array.from(parent.classList).find((name) => !name.startsWith('__ct_') && !stateClass.test(name))
+          : '';
+        if (parentClass) {
+          const parentPart = `${parent.localName}.${iframeWindow.CSS.escape(parentClass)}`;
+          if (classes.length) {
+            candidates.unshift(`${parentPart} > ${tag}.${iframeWindow.CSS.escape(classes[0])}`);
+          }
+          if (stableAttr) candidates.unshift(`${parentPart} > [${stableAttr}]`);
+        }
+        const uniqueCandidates = [...new Set(candidates)];
+        let best = '';
+        let bestCount = 1;
+        for (const candidate of uniqueCandidates) {
+          try {
+            const count = iframeDocument.querySelectorAll(candidate).length;
+            if (count > bestCount) {
+              best = candidate;
+              bestCount = count;
+            }
+          } catch {}
+        }
+        return best || cssPath(element);
+      }
+
+      function componentSignature(element) {
+        if (!element || element.nodeType !== 1 || isPageRoot(element)) return '';
+        const stateClass = /^(active|selected|current|disabled|is-|has-|open|closed|on|off)/;
+        const stableAttr = STABLE_DATA_ATTRS.find((name) => (
+          name !== 'data-page' && element.hasAttribute(name)
+        ));
+        if (stableAttr) return `[${stableAttr}]`;
+        const classes = Array.from(element.classList)
+          .filter((name) => name && !name.startsWith('__ct_') && !stateClass.test(name));
+        const keyword = /btn|button|card|panel|row|seat|tile|action|chip|tag|badge|option|input|item|tab|menu|toolbar|hud|player|field|group/i;
+        const primary = classes.find((name) => keyword.test(name)) || classes[0];
+        if (primary) return `${element.localName}.${iframeWindow.CSS.escape(primary)}`;
+        if (['button', 'a', 'input', 'select', 'label'].includes(element.localName)) {
+          return element.localName;
+        }
+        return '';
+      }
+
+      function refreshComponentGroups() {
+        const select = $('#componentGroups');
+        if (!select || !iframeDocument) return;
+        const app = iframeDocument.querySelector('#app');
+        if (!app) return;
+        const previous = select.value || sameSelectorValue;
+        const found = new Map();
+        Array.from(app.querySelectorAll('*')).slice(0, 5000).forEach((element) => {
+          const rect = element.getBoundingClientRect();
+          if (rect.width < 2 || rect.height < 2) return;
+          const selector = componentSignature(element);
+          if (!selector) return;
+          let count = 0;
+          try {
+            count = app.querySelectorAll(selector).length;
+          } catch {}
+          if (count < 2 || count > 120) return;
+          const interactive = ['button', 'a', 'input', 'select', 'label'].includes(element.localName);
+          const existing = found.get(selector);
+          if (existing) {
+            existing.interactive ||= interactive;
+            if (!existing.sampleText) existing.sampleText = elementLabel(element);
+            return;
+          }
+          found.set(selector, {
+            selector,
+            count,
+            interactive,
+            sampleText: elementLabel(element),
+          });
+        });
+        componentGroups = Array.from(found.values())
+          .sort((a, b) => (
+            Number(b.interactive) - Number(a.interactive)
+            || b.count - a.count
+            || a.selector.localeCompare(b.selector)
+          ))
+          .slice(0, 100);
+        select.replaceChildren();
+        if (!componentGroups.length) {
+          const option = document.createElement('option');
+          option.value = '';
+          option.textContent = '当前页面没有识别到重复组件';
+          select.appendChild(option);
+          return;
+        }
+        componentGroups.forEach((group) => {
+          const option = document.createElement('option');
+          option.value = group.selector;
+          const kind = group.interactive ? '按钮/交互' : '重复组件';
+          const sample = String(group.sampleText || '').slice(0, 18);
+          option.textContent = `${kind} · ${group.selector} · ${group.count} 个${sample ? ` · ${sample}` : ''}`;
+          select.appendChild(option);
+        });
+        if (componentGroups.some((group) => group.selector === previous)) {
+          select.value = previous;
+        } else if (sameSelectorValue && componentGroups.some((group) => group.selector === sameSelectorValue)) {
+          select.value = sameSelectorValue;
+        }
+      }
+
+      function effectiveRuleSelector() {
+        return batchMode && sameSelectorValue ? sameSelectorValue : selectedSelector.value;
+      }
+
+      function elementLabel(element) {
+        if (!element) return '尚未选择元素';
+        const dataLabel = element.getAttribute('aria-label')
+          || element.getAttribute('title')
+          || element.dataset.label
+          || '';
+        const text = String(element.textContent || '').replace(/\s+/g, ' ').trim();
+        const label = dataLabel || text;
+        if (label) return label.slice(0, 42);
+        const className = Array.from(element.classList).filter(Boolean).filter((name) => !name.startsWith('__ct_')).slice(0, 2).join('.');
+        return className ? `.${className}` : `<${element.localName}>`;
+      }
+
+      function elementPathLabel(element) {
+        const parts = [];
+        let current = element;
+        while (current && current.nodeType === 1 && parts.length < 7) {
+          const className = Array.from(current.classList)
+            .filter((name) => !name.startsWith('__ct_'))
+            .slice(0, 1)[0];
+          parts.unshift(`${current.localName}${current.id ? `#${current.id}` : className ? `.${className}` : ''}`);
+          if (current.id === 'app') break;
+          current = current.parentElement;
+        }
+        return parts.join(' › ');
+      }
+
+      function ensureStyleElement() {
+        if (!iframeDocument?.head) return null;
+        let style = iframeDocument.getElementById('__css_tuner_runtime_style');
+        if (!style) {
+          style = iframeDocument.createElement('style');
+          style.id = '__css_tuner_runtime_style';
+          iframeDocument.head.appendChild(style);
+        }
+        return style;
+      }
+
+      function declarationFor(rule) {
+        const declarations = [];
+        const suffix = important ? ' !important' : '';
+        if (rule.x != null || rule.y != null) {
+          declarations.push(`translate: ${Number(rule.x) || 0}px ${Number(rule.y) || 0}px${suffix}`);
+        }
+        if (rule.width != null) declarations.push(`width: ${Number(rule.width)}px${suffix}`);
+        if (rule.height != null) declarations.push(`height: ${Number(rule.height)}px${suffix}`);
+        if (rule.fontSize != null) declarations.push(`font-size: ${Number(rule.fontSize)}px${suffix}`);
+        if (rule.zIndex != null) declarations.push(`z-index: ${Number(rule.zIndex)}${suffix}`);
+        if (rule.opacity != null) declarations.push(`opacity: ${Number(rule.opacity)}${suffix}`);
+        if (rule.borderRadius != null) declarations.push(`border-radius: ${Number(rule.borderRadius)}px${suffix}`);
+        if (rule.color) declarations.push(`color: ${rule.color}${suffix}`);
+        if (rule.backgroundColor) declarations.push(`background-color: ${rule.backgroundColor}${suffix}`);
+        if (rule.custom) {
+          const custom = String(rule.custom).trim().replace(/;+\s*$/, '');
+          if (custom) declarations.push(`${custom}${important ? ' !important' : ''}`);
+        }
+        return declarations.join('; ');
+      }
+
+      function scopedSelector(rule) {
+        const target = String(rule.selector || '').trim();
+        const themePrefix = `html[data-ui-theme="${rule.theme}"]`;
+        if (!target) return '';
+        if (rule.page === 'loading' || target.startsWith('#boot-screen') || target === 'html' || target === 'body') {
+          return `${themePrefix} ${target}`;
+        }
+        const pageSelector = `#app[data-page="${rule.page}"]`;
+        if (target === '#app') return `${themePrefix} ${pageSelector}`;
+        if (target.startsWith('#app >')) return `${themePrefix} ${pageSelector}${target.slice(4)}`;
+        if (target.startsWith('body')) return `${themePrefix} ${target}`;
+        return `${themePrefix} ${pageSelector} ${target}`;
+      }
+
+      function applyAllRules() {
+        if (!iframeDocument) return;
+        const style = ensureStyleElement();
+        if (!style) return;
+        const page = currentPage();
+        activeScope = currentScope();
+        const output = [];
+        Object.values(rules).forEach((rule) => {
+          if (!rule?.selector || rule.theme !== theme || rule.viewport !== viewport.key || rule.page !== page) return;
+          const declarations = declarationFor(rule);
+          if (!declarations) return;
+          output.push(`${scopedSelector(rule)} { ${declarations}; }`);
+        });
+        style.textContent = output.join('\n');
+        updateMetrics();
+        updateOverlay();
+      }
+
+      function currentRule(create = false) {
+        if (!selected) return null;
+        const selector = effectiveRuleSelector() || cssPath(selected);
+        const key = ruleKey(selector);
+        if (!rules[key] && create) {
+          rules[key] = {
+            theme,
+            viewport: viewport.key,
+            viewportWidth: viewport.width,
+            viewportHeight: viewport.height,
+            page: currentPage(),
+            selector,
+            updatedAt: Date.now(),
+          };
+        }
+        return rules[key] || null;
+      }
+
+      function updateRuleField(field, value) {
+        const key = CSS_FIELD_MAP[field];
+        if (!key || !selected) return;
+        const existing = currentRule(Boolean(value !== '' && value != null));
+        if (!existing) return;
+        if (value === '' || value == null) {
+          delete existing[key];
+        } else {
+          existing[key] = field === 'color' || field === 'backgroundColor' || field === 'custom'
+            ? String(value)
+            : Number(value);
+        }
+        existing.updatedAt = Date.now();
+        if (declarationFor(existing)) {
+          rules[ruleKey(existing.selector)] = existing;
+        } else {
+          delete rules[ruleKey(existing.selector)];
+        }
+        saveRules();
+        applyAllRules();
+      }
+
+      function syncFieldsFromRule() {
+        if (!selected) return;
+        updateSameTypeInfo();
+        const rule = currentRule(false) || {};
+        $$('[data-css-field]', document).forEach((input) => {
+          const field = input.dataset.cssField;
+          input.value = rule[field] == null ? '' : String(rule[field]);
+        });
+        const computed = iframeWindow.getComputedStyle(selected);
+        $('#fieldX').placeholder = '0';
+        $('#fieldY').placeholder = '0';
+        $('#fieldWidth').placeholder = computed.width;
+        $('#fieldHeight').placeholder = computed.height;
+        $('#fieldFontSize').placeholder = computed.fontSize;
+        $('#fieldZIndex').placeholder = computed.zIndex;
+        $('#fieldOpacity').placeholder = computed.opacity;
+        $('#fieldRadius').placeholder = computed.borderRadius;
+        $('#fieldColor').placeholder = computed.color;
+        $('#fieldBackground').placeholder = computed.backgroundColor;
+      }
+
+      function updateMetrics() {
+        if (!selected || !selected.isConnected || !iframeWindow) return;
+        const computed = iframeWindow.getComputedStyle(selected);
+        const rect = selected.getBoundingClientRect();
+        $('#metricBox').textContent = `${Math.round(selected.offsetWidth)} × ${Math.round(selected.offsetHeight)}`;
+        $('#metricRect').textContent = `${Math.round(rect.left)}, ${Math.round(rect.top)} · ${Math.round(rect.width)} × ${Math.round(rect.height)}`;
+        $('#metricFont').textContent = `${computed.fontSize} / ${computed.fontWeight}`;
+        $('#metricDisplay').textContent = `${computed.display} / ${computed.position}`;
+        $('#metricZ').textContent = computed.zIndex;
+        const selector = selectedSelector.value;
+        const count = Object.values(rules).filter((rule) => (
+          rule?.theme === theme
+          && rule.viewport === viewport.key
+          && rule.page === currentPage()
+          && rule.selector === selector
+        )).length;
+        $('#metricRuleCount').textContent = String(count);
+      }
+
+      function updateOverlay() {
+        if (!overlay || !selected?.isConnected || !iframeDocument) return;
+        const rect = selected.getBoundingClientRect();
+        overlay.classList.add('__ct_active');
+        overlay.style.display = 'block';
+        overlay.style.left = `${rect.left}px`;
+        overlay.style.top = `${rect.top}px`;
+        overlay.style.width = `${Math.max(1, rect.width)}px`;
+        overlay.style.height = `${Math.max(1, rect.height)}px`;
+        const label = $('.__ct_label', overlay);
+        if (label) label.textContent = `${elementLabel(selected)} · ${selectedSelector.value}`;
+        updateGroupOverlay();
+        if (editSection && !editSection.classList.contains('hidden')) updateMetrics();
+      }
+
+      function updateGroupOverlay() {
+        if (!groupOverlay || !iframeDocument) return;
+        groupOverlay.replaceChildren();
+        groupOverlay.classList.remove('__ct_active');
+        if (!batchMode || !sameSelectorValue) return;
+        let nodes = [];
+        try {
+          nodes = Array.from(iframeDocument.querySelectorAll(sameSelectorValue)).slice(0, 120);
+        } catch {}
+        if (nodes.length < 2) return;
+        nodes.forEach((node, index) => {
+          if (!node.isConnected) return;
+          const rect = node.getBoundingClientRect();
+          if (rect.width < 1 || rect.height < 1) return;
+          const box = iframeDocument.createElement('div');
+          box.className = '__ct_group_box';
+          box.style.left = `${rect.left}px`;
+          box.style.top = `${rect.top}px`;
+          box.style.width = `${rect.width}px`;
+          box.style.height = `${rect.height}px`;
+          const badge = iframeDocument.createElement('span');
+          badge.className = '__ct_group_index';
+          badge.textContent = String(index + 1);
+          box.appendChild(badge);
+          groupOverlay.appendChild(box);
+        });
+        if (groupOverlay.childElementCount) groupOverlay.classList.add('__ct_active');
+      }
+
+      function beginResize(event) {
+        const handle = event.target.closest?.('[data-resize]');
+        if (!handle || !selected || mode !== 'select') return;
+        event.preventDefault();
+        event.stopPropagation();
+        pushUndo(true);
+        const rule = currentRule(true);
+        const computed = iframeWindow.getComputedStyle(selected);
+        const boxSizing = computed.boxSizing;
+        const contentWidth = parseDimension(computed.width);
+        const contentHeight = parseDimension(computed.height);
+        const paddingX = parseDimension(computed.paddingLeft) + parseDimension(computed.paddingRight);
+        const paddingY = parseDimension(computed.paddingTop) + parseDimension(computed.paddingBottom);
+        const borderX = parseDimension(computed.borderLeftWidth) + parseDimension(computed.borderRightWidth);
+        const borderY = parseDimension(computed.borderTopWidth) + parseDimension(computed.borderBottomWidth);
+        const baseWidth = boxSizing === 'border-box' ? contentWidth : contentWidth + paddingX + borderX;
+        const baseHeight = boxSizing === 'border-box' ? contentHeight : contentHeight + paddingY + borderY;
+        dragState = {
+          kind: 'resize',
+          direction: handle.dataset.resize,
+          startX: event.clientX,
+          startY: event.clientY,
+          baseX: Number(rule.x) || 0,
+          baseY: Number(rule.y) || 0,
+          baseWidth,
+          baseHeight,
+          rule,
+        };
+        handle.setPointerCapture?.(event.pointerId);
+        iframeWindow.addEventListener('pointermove', onResizeMove, true);
+        iframeWindow.addEventListener('pointerup', endResize, true);
+        iframeWindow.addEventListener('pointercancel', endResize, true);
+      }
+
+      function onResizeMove(event) {
+        if (!dragState) return;
+        event.preventDefault();
+        const dx = event.clientX - dragState.startX;
+        const dy = event.clientY - dragState.startY;
+        const dir = dragState.direction;
+        let width = dragState.baseWidth;
+        let height = dragState.baseHeight;
+        let x = dragState.baseX;
+        let y = dragState.baseY;
+        if (dir.includes('e')) width = Math.max(4, width + dx);
+        if (dir.includes('s')) height = Math.max(4, height + dy);
+        if (dir.includes('w')) {
+          width = Math.max(4, width - dx);
+          x = dragState.baseX + dx;
+        }
+        if (dir.includes('n')) {
+          height = Math.max(4, height - dy);
+          y = dragState.baseY + dy;
+        }
+        dragState.rule.width = roundValue(width, 1);
+        dragState.rule.height = roundValue(height, 1);
+        if (x || y) {
+          dragState.rule.x = roundValue(x, 1);
+          dragState.rule.y = roundValue(y, 1);
+        }
+        dragState.rule.updatedAt = Date.now();
+        applyAllRules();
+        syncFieldValues(['width', 'height', 'x', 'y']);
+      }
+
+      function endResize() {
+        if (!dragState) return;
+        iframeWindow.removeEventListener('pointermove', onResizeMove, true);
+        iframeWindow.removeEventListener('pointerup', endResize, true);
+        iframeWindow.removeEventListener('pointercancel', endResize, true);
+        saveRules();
+        dragState = null;
+        syncFieldsFromRule();
+        updateMetrics();
+      }
+
+      function beginMove(event) {
+        if (!selected
+          || mode !== 'select'
+          || !event.target.closest?.('[data-move]')
+          || event.target.closest?.('[data-resize]')) return;
+        event.preventDefault();
+        event.stopPropagation();
+        pushUndo(true);
+        const rule = currentRule(true);
+        dragState = {
+          kind: 'move',
+          startX: event.clientX,
+          startY: event.clientY,
+          baseX: Number(rule.x) || 0,
+          baseY: Number(rule.y) || 0,
+          rule,
+        };
+        iframeWindow.addEventListener('pointermove', onMove, true);
+        iframeWindow.addEventListener('pointerup', endMove, true);
+        iframeWindow.addEventListener('pointercancel', endMove, true);
+      }
+
+      function onMove(event) {
+        if (!dragState) return;
+        event.preventDefault();
+        dragState.rule.x = roundValue(dragState.baseX + event.clientX - dragState.startX, 1);
+        dragState.rule.y = roundValue(dragState.baseY + event.clientY - dragState.startY, 1);
+        dragState.rule.updatedAt = Date.now();
+        applyAllRules();
+        syncFieldValues(['x', 'y']);
+      }
+
+      function endMove() {
+        if (!dragState) return;
+        iframeWindow.removeEventListener('pointermove', onMove, true);
+        iframeWindow.removeEventListener('pointerup', endMove, true);
+        iframeWindow.removeEventListener('pointercancel', endMove, true);
+        saveRules();
+        dragState = null;
+        syncFieldsFromRule();
+      }
+
+      function syncFieldValues(fields) {
+        const rule = currentRule(false);
+        if (!rule) return;
+        fields.forEach((field) => {
+          const input = $(`[data-css-field="${field}"]`);
+          if (input) input.value = rule[field] == null ? '' : String(rule[field]);
+        });
+      }
+
+      function snapshot() {
+        return JSON.parse(JSON.stringify(rules));
+      }
+
+      function pushUndo(force = false) {
+        const serialized = JSON.stringify(rules);
+        if (!force && undoStack[undoStack.length - 1] === serialized) return;
+        undoStack.push(serialized);
+        if (undoStack.length > 80) undoStack.shift();
+        redoStack = [];
+        updateUndoButtons();
+      }
+
+      function undo() {
+        if (!undoStack.length) return;
+        redoStack.push(JSON.stringify(rules));
+        rules = JSON.parse(undoStack.pop());
+        saveRules();
+        applyAllRules();
+        syncFieldsFromRule();
+        updateUndoButtons();
+      }
+
+      function redo() {
+        if (!redoStack.length) return;
+        undoStack.push(JSON.stringify(rules));
+        rules = JSON.parse(redoStack.pop());
+        saveRules();
+        applyAllRules();
+        syncFieldsFromRule();
+        updateUndoButtons();
+      }
+
+      function updateUndoButtons() {
+        $('#undoBtn').disabled = !undoStack.length;
+        $('#redoBtn').disabled = !redoStack.length;
+      }
+
+      function detectPageChange(force = false) {
+        if (!iframeDocument) return;
+        const page = currentPage();
+        if (!force && currentScope() === activeScope) {
+          pageBadge.textContent = `页面：${SCENE_LABELS[page] || page}`;
+          scopeLabel.textContent = viewport.key;
+          return;
+        }
+        activeScope = currentScope();
+        pageBadge.textContent = `页面：${SCENE_LABELS[page] || page}`;
+        scopeLabel.textContent = `${theme === 'wa' ? '和风' : '猫爪'} · ${viewport.key}`;
+        if (page !== 'loading' && SCENE_LABELS[page]) {
+          scene = page;
+          markScene(page);
+        }
+        refreshComponentGroups();
+        if (selected && !selected.isConnected) {
+          clearSelection();
+          showToast('页面已重绘，原元素失效。请重新选取。', true);
+        }
+      }
+
+      function markScene(nextScene) {
+        $$('#sceneList [data-scene]').forEach((button) => {
+          button.classList.toggle('active', button.dataset.scene === nextScene);
+        });
+      }
+
+      async function goScene(nextScene) {
+        if (!SCENE_LABELS[nextScene]) return;
+        scene = nextScene;
+        markScene(scene);
+        clearSelection();
+        setMode('browse');
+        if (nextScene === 'loading') {
+          loadGame('loading', { bootHold: true });
+          return;
+        }
+        if (bootHold) {
+          loadGame(nextScene);
+          return;
+        }
+        const api = iframeWindow?.__riichiCssTuner;
+        if (!api) {
+          loadGame(nextScene);
+          return;
+        }
+        setStatus('正在切换真实页面');
+        try {
+          const opened = await api.openCssTunerScene(nextScene);
+          if (opened === false && nextScene === 'replay') {
+            scene = 'history';
+            markScene('history');
+            showToast('本机没有带完整回放的对局；已打开历史对局页。', true);
+          }
+          await nextFrame();
+          detectPageChange(true);
+          applyAllRules();
+          setStatus('真实客户端已连接', 'ready');
+        } catch (error) {
+          console.error('[css-tuner] scene switch failed', error);
+          showToast(`切换页面失败：${error.message || error}`, true);
+          loadGame(nextScene);
+        }
+      }
+
+      function generateCSS(cssRules) {
+        const groups = new Map();
+        cssRules.forEach((rule) => {
+          if (!rule?.selector) return;
+          const viewportWidth = Number(rule.viewportWidth) || VIEWPORT_PRESETS[rule.viewport]?.width || 0;
+          const viewportHeight = Number(rule.viewportHeight) || VIEWPORT_PRESETS[rule.viewport]?.height || 0;
+          const media = `@media (width: ${viewportWidth}px) and (height: ${viewportHeight}px)`;
+          const groupKey = `${media}|${rule.theme}|${rule.page}`;
+          if (!groups.has(groupKey)) groups.set(groupKey, {
+            rule,
+            viewportWidth,
+            viewportHeight,
+            selectors: [],
+          });
+          const declaration = declarationFor(rule);
+          if (!declaration) return;
+          groups.get(groupKey).selectors.push(`${scopedSelector(rule)} { ${declaration}; }`);
+        });
+        const blocks = [];
+        groups.forEach((group) => {
+          if (!group.selectors.length) return;
+          blocks.push(`/* ${group.rule.theme === 'wa' ? '和风' : '猫爪'} · ${SCENE_LABELS[group.rule.page] || group.rule.page} · ${group.viewportWidth}×${group.viewportHeight} */`);
+          blocks.push(`@media (width: ${group.viewportWidth}px) and (height: ${group.viewportHeight}px) {`);
+          blocks.push(group.selectors.map((line) => `  ${line}`).join('\n'));
+          blocks.push('}');
+          blocks.push('');
+        });
+        return blocks.join('\n');
+      }
+
+      function download(filename, content, type = 'text/plain;charset=utf-8') {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = filename;
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+      }
+
+      function exportCSS(all = false) {
+        const values = Object.values(rules).filter((rule) => (
+          rule?.selector
+          && (all || (
+            rule.theme === theme
+            && rule.viewport === viewport.key
+            && rule.page === currentPage()
+          ))
+        ));
+        const css = generateCSS(values);
+        if (!css.trim()) {
+          showToast('当前范围没有可导出的 CSS 覆盖。', true);
+          return;
+        }
+        const suffix = all ? '全部' : `${SCENE_LABELS[currentPage()] || currentPage()}-${theme}-${viewport.key}`;
+        download(`雀牌传说-CSS调参-${suffix}.css`, css);
+        showToast(`已导出 ${values.length} 条覆盖规则。`);
+      }
+
+      function exportJSON() {
+        download(
+          '雀牌传说-CSS调参数据.json',
+          JSON.stringify({
+            schema: 'quepai-css-tuner/v1',
+            exportedAt: new Date().toISOString(),
+            important,
+            rules,
+          }, null, 2),
+          'application/json;charset=utf-8',
+        );
+        showToast('调参 JSON 已导出。');
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('已复制。');
+        } catch {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          textarea.remove();
+          showToast('已复制。');
+        }
+      }
+
+      function findElement() {
+        if (!iframeDocument) return;
+        const selector = $('#findSelector').value.trim();
+        if (!selector) return;
+        let element = null;
+        try {
+          element = iframeDocument.querySelector(selector);
+        } catch (error) {
+          showToast(`选择器无效：${error.message}`, true);
+          return;
+        }
+        if (!element) {
+          showToast('当前真实页面中没有匹配元素。', true);
+          return;
+        }
+        setMode('select');
+        selectElement(element);
+        element.scrollIntoView?.({ block: 'center', inline: 'center', behavior: 'smooth' });
+        showToast(`已定位：${elementLabel(element)}`);
+      }
+
+      function resetElement() {
+        if (!selected) return;
+        pushUndo();
+        const selector = effectiveRuleSelector();
+        Object.keys(rules).forEach((key) => {
+          const rule = rules[key];
+          if (rule.theme === theme
+            && rule.viewport === viewport.key
+            && rule.page === currentPage()
+            && rule.selector === selector) {
+            delete rules[key];
+          }
+        });
+        saveRules();
+        applyAllRules();
+        syncFieldsFromRule();
+        showToast('当前元素的覆盖已重置。');
+      }
+
+      function resetPage() {
+        pushUndo();
+        Object.keys(rules).forEach((key) => {
+          const rule = rules[key];
+          if (rule.theme === theme && rule.viewport === viewport.key && rule.page === currentPage()) {
+            delete rules[key];
+          }
+        });
+        saveRules();
+        applyAllRules();
+        syncFieldsFromRule();
+        showToast(`已重置${SCENE_LABELS[currentPage()] || currentPage()}的当前视口覆盖。`);
+      }
+
+      function resetAll() {
+        if (!confirm('清空全部页面的 CSS 调参数据？撤销仍可恢复。')) return;
+        pushUndo(true);
+        rules = {};
+        saveRules();
+        applyAllRules();
+        clearSelection();
+        showToast('全部调参数据已清空，可使用撤销恢复。');
+      }
+
+      function importJSON(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            const nextRules = parsed.rules && typeof parsed.rules === 'object' ? parsed.rules : parsed;
+            if (!nextRules || typeof nextRules !== 'object' || Array.isArray(nextRules)) {
+              throw new Error('JSON 中没有有效的规则对象');
+            }
+            pushUndo(true);
+            rules = nextRules;
+            if (typeof parsed.important === 'boolean') {
+              important = parsed.important;
+              $('#importantToggle').checked = important;
+            }
+            saveRules();
+            applyAllRules();
+            syncFieldsFromRule();
+            showToast(`已导入 ${Object.keys(rules).length} 条调参规则。`);
+          } catch (error) {
+            showToast(`导入失败：${error.message}`, true);
+          } finally {
+            $('#importFile').value = '';
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      function setBatchMode(enabled) {
+        if (!selected || !sameSelectorValue) {
+          batchMode = false;
+          $('#batchToggle').checked = false;
+          return;
+        }
+        if (enabled) {
+          const specificKey = ruleKey(selectedSelector.value);
+          const groupKey = ruleKey(sameSelectorValue);
+          if (!rules[groupKey] && rules[specificKey]) {
+            rules[groupKey] = {
+              ...rules[specificKey],
+              selector: sameSelectorValue,
+              updatedAt: Date.now(),
+            };
+            delete rules[specificKey];
+            saveRules();
+            applyAllRules();
+          }
+        }
+        batchMode = Boolean(enabled);
+        $('#batchToggle').checked = batchMode;
+        syncFieldsFromRule();
+        updateGroupOverlay();
+        showToast(batchMode ? '同类联动已开启，之后的修改会作用于全部同类元素。' : '已切回仅修改当前元素。');
+      }
+
+      function applyCurrentToSame() {
+        if (!selected || !sameSelectorValue) return;
+        const specificKey = ruleKey(selectedSelector.value);
+        const groupKey = ruleKey(sameSelectorValue);
+        const source = rules[specificKey] || rules[groupKey];
+        if (!source) {
+          showToast('当前元素还没有可应用的覆盖值。', true);
+          return;
+        }
+        const count = iframeDocument.querySelectorAll(sameSelectorValue).length;
+        if (count < 2) {
+          showToast('当前元素没有可识别的同类元素。', true);
+          return;
+        }
+        pushUndo(true);
+        rules[groupKey] = {
+          ...source,
+          theme,
+          viewport: viewport.key,
+          viewportWidth: viewport.width,
+          viewportHeight: viewport.height,
+          page: currentPage(),
+          selector: sameSelectorValue,
+          updatedAt: Date.now(),
+        };
+        if (specificKey !== groupKey) delete rules[specificKey];
+        batchMode = true;
+        $('#batchToggle').checked = true;
+        saveRules();
+        applyAllRules();
+        syncFieldsFromRule();
+        updateGroupOverlay();
+        showToast(`已把当前值应用到 ${count} 个同类元素。`);
+      }
+
+      function locateComponentGroup() {
+        const group = componentGroups.find((entry) => entry.selector === $('#componentGroups').value);
+        if (!group || !iframeDocument) {
+          showToast('请先选择一个整块组件。', true);
+          return;
+        }
+        const sample = iframeDocument.querySelector(group.selector);
+        if (!sample) {
+          showToast('组件在当前页面已失效，请重新扫描。', true);
+          return;
+        }
+        clearSelection();
+        setMode('select');
+        selectElement(sample);
+        sameSelectorValue = group.selector;
+        $('#sameSelector').value = group.selector;
+        $('#sameCount').textContent = `${group.count} 个同类元素`;
+        batchMode = true;
+        $('#batchToggle').checked = true;
+        syncFieldsFromRule();
+        updateGroupOverlay();
+        showToast(`已选中整组 ${group.count} 个元素。`);
+      }
+
+      function growComponentGroup(kind) {
+        if (!selected) {
+          const group = componentGroups.find((entry) => entry.selector === $('#componentGroups').value);
+          if (!group) {
+            showToast('先选择一个整块组件。', true);
+            return;
+          }
+          locateComponentGroup();
+        }
+        if (!batchMode) setBatchMode(true);
+        const rule = currentRule(true);
+        if (!rule || !selected) return;
+        pushUndo(true);
+        const computed = iframeWindow.getComputedStyle(selected);
+        const width = selected.offsetWidth || parseDimension(computed.width);
+        const height = selected.offsetHeight || parseDimension(computed.height);
+        const fontSize = parseDimension(computed.fontSize);
+        if (kind === 'scale') {
+          rule.width = roundValue(width * 1.1, 1);
+          rule.height = roundValue(height * 1.1, 1);
+          rule.fontSize = roundValue(fontSize * 1.1, 1);
+        } else if (kind === 'font') {
+          rule.fontSize = roundValue(fontSize + 2, 1);
+        } else if (kind === 'height') {
+          rule.height = roundValue(height + 8, 1);
+        }
+        rule.updatedAt = Date.now();
+        rules[ruleKey(rule.selector)] = rule;
+        saveRules();
+        applyAllRules();
+        syncFieldsFromRule();
+        showToast(kind === 'scale' ? '整组已放大 10%。' : kind === 'font' ? '整组字号已增加 2px。' : '整组高度已增加 8px。');
+      }
+
+      function bindUi() {
+        $('#themeSeg').addEventListener('click', (event) => {
+          const button = event.target.closest('[data-theme]');
+          if (!button || button.dataset.theme === theme) return;
+          theme = button.dataset.theme;
+          $$('#themeSeg button').forEach((entry) => entry.classList.toggle('active', entry === button));
+          loadGame(scene === 'loading' ? 'loading' : 'lobby', { bootHold: scene === 'loading' });
+        });
+
+        $('#viewportSelect').addEventListener('change', (event) => {
+          const value = event.target.value;
+          $('#customSize').classList.toggle('visible', value === 'custom');
+          if (value === 'custom') return;
+          const preset = VIEWPORT_PRESETS[value];
+          if (!preset) return;
+          viewport = { key: value, ...preset };
+          applyViewportLayout();
+          syncFieldsFromRule();
+          applyAllRules();
+          detectPageChange(true);
+        });
+
+        ['customWidth', 'customHeight'].forEach((id) => {
+          $(`#${id}`).addEventListener('change', () => {
+            const width = Math.max(240, Number($('#customWidth').value) || 1366);
+            const height = Math.max(200, Number($('#customHeight').value) || 768);
+            viewport = { key: `custom-${width}x${height}`, width, height, label: '自定义' };
+            applyViewportLayout();
+            syncFieldsFromRule();
+            applyAllRules();
+            detectPageChange(true);
+          });
+        });
+
+        $('#modeSeg').addEventListener('click', (event) => {
+          const button = event.target.closest('[data-mode]');
+          if (button) setMode(button.dataset.mode);
+        });
+
+        $('#sceneList').addEventListener('click', (event) => {
+          const button = event.target.closest('[data-scene]');
+          if (button) goScene(button.dataset.scene);
+        });
+
+        $('#reloadBtn').addEventListener('click', () => loadGame(scene === 'loading' ? 'loading' : scene, { bootHold: scene === 'loading' }));
+        $('#undoBtn').addEventListener('click', undo);
+        $('#redoBtn').addEventListener('click', redo);
+        $('#exportCurrentBtn').addEventListener('click', () => exportCSS(false));
+        $('#exportAllBtn').addEventListener('click', () => exportCSS(true));
+        $('#exportJsonBtn').addEventListener('click', exportJSON);
+        $('#importBtn').addEventListener('click', () => $('#importFile').click());
+        $('#importFile').addEventListener('change', (event) => importJSON(event.target.files?.[0]));
+        $('#resetPageBtn').addEventListener('click', resetPage);
+        $('#resetAllBtn').addEventListener('click', resetAll);
+        $('#resetElementBtn').addEventListener('click', resetElement);
+        $('#findBtn').addEventListener('click', findElement);
+        $('#findSelector').addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') findElement();
+        });
+        $('#copySelectorBtn').addEventListener('click', () => {
+          if (selectedSelector.value) copyText(selectedSelector.value);
+        });
+        $('#copySameSelectorBtn').addEventListener('click', () => {
+          if (sameSelectorValue) copyText(sameSelectorValue);
+        });
+        $('#batchToggle').addEventListener('change', (event) => {
+          setBatchMode(event.target.checked);
+        });
+        $('#applySameBtn').addEventListener('click', applyCurrentToSame);
+        $('#refreshGroupsBtn').addEventListener('click', () => {
+          refreshComponentGroups();
+          showToast(`已扫描到 ${componentGroups.length} 组重复组件。`);
+        });
+        $('#locateGroupBtn').addEventListener('click', locateComponentGroup);
+        $('#growGroupBtn').addEventListener('click', () => growComponentGroup('scale'));
+        $('#growGroupFontBtn').addEventListener('click', () => growComponentGroup('font'));
+        $('#growGroupHeightBtn').addEventListener('click', () => growComponentGroup('height'));
+        $('#parentBtn').addEventListener('click', () => {
+          if (selected?.parentElement) selectElement(selected.parentElement);
+        });
+        $('#childBtn').addEventListener('click', () => {
+          const child = selected?.firstElementChild;
+          if (child) selectElement(child);
+        });
+        $('#historyParentBtn').addEventListener('click', () => {
+          selectionPath.pop();
+          const parent = selectionPath[selectionPath.length - 1];
+          if (parent?.isConnected) selectElement(parent, { keepPath: true });
+        });
+        $('#clearSelectionBtn').addEventListener('click', () => clearSelection());
+        $('#importantToggle').addEventListener('change', (event) => {
+          important = event.target.checked;
+          applyAllRules();
+        });
+
+        $$('[data-css-field]').forEach((input) => {
+          input.addEventListener('focus', () => {
+            pendingInputSnapshot = snapshot();
+          });
+          input.addEventListener('input', () => {
+            updateRuleField(input.dataset.cssField, input.value);
+          });
+          input.addEventListener('change', () => {
+            if (pendingInputSnapshot) {
+              const serialized = JSON.stringify(pendingInputSnapshot);
+              if (serialized !== JSON.stringify(rules)) {
+                undoStack.push(serialized);
+                if (undoStack.length > 80) undoStack.shift();
+                redoStack = [];
+                updateUndoButtons();
+              }
+              pendingInputSnapshot = null;
+            }
+          });
+        });
+
+        window.addEventListener('resize', applyViewportLayout, { passive: true });
+        window.addEventListener('keydown', (event) => {
+          const modifier = event.ctrlKey || event.metaKey;
+          if (modifier && event.key.toLowerCase() === 'z') {
+            event.preventDefault();
+            if (event.shiftKey) redo();
+            else undo();
+          }
+          if (event.key === 'Escape' && mode === 'select') setMode('browse');
+        });
+      }
+
+      function init() {
+        important = true;
+        $('#importantToggle').checked = important;
+        updateUndoButtons();
+        bindUi();
+        applyViewportLayout();
+        loadGame('lobby');
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

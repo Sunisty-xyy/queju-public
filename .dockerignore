@@ -1,0 +1,14 @@
+node_modules
+.venv
+.next
+.aioa
+work
+data
+docs
+aigc
+assets
+app
+*.log
+*.zip
+bot-league-seed.json.gz
+npm-debug.log*

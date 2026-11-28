@@ -1,0 +1,1699 @@
+{
+  "pack": "riichi-mahjong-art",
+  "version": "2.4.0",
+  "generated": "2026-11-26",
+  "count": 244,
+  "totalBytes": 59818952,
+  "files": [
+    {
+      "path": "app_icon-192.png",
+      "category": "文档",
+      "bytes": 78329,
+      "width": 192,
+      "height": 192
+    },
+    {
+      "path": "app_icon-512.png",
+      "category": "文档",
+      "bytes": 413532,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "app_icon-maskable-512.png",
+      "category": "文档",
+      "bytes": 281769,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "category": "文档",
+      "bytes": 70063,
+      "width": 180,
+      "height": 180
+    },
+    {
+      "path": "avatars/avatar_east.png",
+      "category": "座次徽章",
+      "bytes": 163331,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "avatars/avatar_north.png",
+      "category": "座次徽章",
+      "bytes": 160068,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "avatars/avatar_south.png",
+      "category": "座次徽章",
+      "bytes": 162198,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "avatars/avatar_west.png",
+      "category": "座次徽章",
+      "bytes": 162905,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "backgrounds/loading_legend_cat_v1.webp",
+      "category": "背景",
+      "bytes": 263736,
+      "width": 2752,
+      "height": 1536
+    },
+    {
+      "path": "backgrounds/loading_legend_v2.webp",
+      "category": "背景",
+      "bytes": 383058,
+      "width": 2752,
+      "height": 1536
+    },
+    {
+      "path": "backgrounds/room_hall_cat_v1.webp",
+      "category": "背景",
+      "bytes": 412052,
+      "width": 2752,
+      "height": 1536
+    },
+    {
+      "path": "backgrounds/room_hall_sakura_v5.webp",
+      "category": "背景",
+      "bytes": 272650,
+      "width": 2752,
+      "height": 1536
+    },
+    {
+      "path": "center/center_plate_amber.png",
+      "category": "桌心",
+      "bytes": 17283,
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "path": "center/center_plate_green.png",
+      "category": "桌心",
+      "bytes": 17432,
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "path": "center/center_plate_pink.png",
+      "category": "桌心",
+      "bytes": 17394,
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "path": "docs/cocos-integration.md",
+      "category": "文档",
+      "bytes": 2582
+    },
+    {
+      "path": "effects/glow_ring.png",
+      "category": "特效",
+      "bytes": 24200,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "effects/light_streak.png",
+      "category": "特效",
+      "bytes": 29387,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "path": "effects/noise_dissolve.png",
+      "category": "特效",
+      "bytes": 243144,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "invite-preview.png",
+      "category": "文档",
+      "bytes": 359392,
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "path": "README.md",
+      "category": "文档",
+      "bytes": 2203
+    },
+    {
+      "path": "shaders/riichi_glow.effect",
+      "category": "着色器",
+      "bytes": 2298
+    },
+    {
+      "path": "shaders/tile_dissolve.effect",
+      "category": "着色器",
+      "bytes": 1967
+    },
+    {
+      "path": "tables/table_cat_cloud.png",
+      "category": "可选牌桌",
+      "bytes": 1358488,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "tables/table_emerald_classic.png",
+      "category": "可选牌桌",
+      "bytes": 1482619,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "tables/table_sakura_shrine.webp",
+      "category": "可选牌桌",
+      "bytes": 612034,
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "category": "文档",
+      "bytes": 1447
+    },
+    {
+      "path": "tiles/back_skins/tile_back_cat.webp",
+      "category": "牌面",
+      "bytes": 117482,
+      "width": 520,
+      "height": 775
+    },
+    {
+      "path": "tiles/back_skins/tile_back_cinnabar.png",
+      "category": "牌面",
+      "bytes": 76048,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/back_skins/tile_back_indigo.png",
+      "category": "牌面",
+      "bytes": 72332,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/back_skins/tile_back_sakura.webp",
+      "category": "牌面",
+      "bytes": 119558,
+      "width": 520,
+      "height": 775
+    },
+    {
+      "path": "tiles/east.png",
+      "category": "牌面",
+      "bytes": 101715,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/green.png",
+      "category": "牌面",
+      "bytes": 111509,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/man_1.png",
+      "category": "牌面",
+      "bytes": 100174,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/man_2.png",
+      "category": "牌面",
+      "bytes": 102310,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/man_3.png",
+      "category": "牌面",
+      "bytes": 103681,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/man_4.png",
+      "category": "牌面",
+      "bytes": 103167,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/man_5_red.png",
+      "category": "牌面",
+      "bytes": 106696,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/man_5.png",
+      "category": "牌面",
+      "bytes": 105340,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/man_6.png",
+      "category": "牌面",
+      "bytes": 105394,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/man_7.png",
+      "category": "牌面",
+      "bytes": 102874,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/man_8.png",
+      "category": "牌面",
+      "bytes": 103163,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/man_9.png",
+      "category": "牌面",
+      "bytes": 104416,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/north.png",
+      "category": "牌面",
+      "bytes": 98277,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/pin_1.png",
+      "category": "牌面",
+      "bytes": 151590,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/pin_2.png",
+      "category": "牌面",
+      "bytes": 124167,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/pin_3.png",
+      "category": "牌面",
+      "bytes": 115760,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/pin_4.png",
+      "category": "牌面",
+      "bytes": 121850,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/pin_5_red.png",
+      "category": "牌面",
+      "bytes": 131464,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/pin_5.png",
+      "category": "牌面",
+      "bytes": 131755,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/pin_6.png",
+      "category": "牌面",
+      "bytes": 130648,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/pin_7.png",
+      "category": "牌面",
+      "bytes": 138330,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/pin_8.png",
+      "category": "牌面",
+      "bytes": 139483,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/pin_9.png",
+      "category": "牌面",
+      "bytes": 150735,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/red.png",
+      "category": "牌面",
+      "bytes": 89610,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/sou_1.png",
+      "category": "牌面",
+      "bytes": 143937,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/sou_2.png",
+      "category": "牌面",
+      "bytes": 93202,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/sou_3.png",
+      "category": "牌面",
+      "bytes": 97022,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/sou_4.png",
+      "category": "牌面",
+      "bytes": 99128,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/sou_5_red.png",
+      "category": "牌面",
+      "bytes": 101801,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/sou_5.png",
+      "category": "牌面",
+      "bytes": 102849,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/sou_6.png",
+      "category": "牌面",
+      "bytes": 103650,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/sou_7.png",
+      "category": "牌面",
+      "bytes": 108345,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/sou_8.png",
+      "category": "牌面",
+      "bytes": 105700,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/sou_9.png",
+      "category": "牌面",
+      "bytes": 111599,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/south.png",
+      "category": "牌面",
+      "bytes": 103803,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/tile_back.png",
+      "category": "牌面",
+      "bytes": 77577,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/west.png",
+      "category": "牌面",
+      "bytes": 99305,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "tiles/white.png",
+      "category": "牌面",
+      "bytes": 84306,
+      "width": 300,
+      "height": 400
+    },
+    {
+      "path": "ui/exception-alerts-1.webp",
+      "category": "界面",
+      "bytes": 72082,
+      "width": 1032,
+      "height": 576
+    },
+    {
+      "path": "ui/exception-alerts-2.webp",
+      "category": "界面",
+      "bytes": 70896,
+      "width": 1032,
+      "height": 576
+    },
+    {
+      "path": "ui/exception-alerts-3.webp",
+      "category": "界面",
+      "bytes": 67816,
+      "width": 1032,
+      "height": 576
+    },
+    {
+      "path": "ui/exception-alerts-4.webp",
+      "category": "界面",
+      "bytes": 66848,
+      "width": 1032,
+      "height": 576
+    },
+    {
+      "path": "ui/panel_main_1200x760.png",
+      "category": "界面",
+      "bytes": 22258,
+      "width": 1200,
+      "height": 760
+    },
+    {
+      "path": "ui/rank-badges/crop-params.json",
+      "category": "界面",
+      "bytes": 5195
+    },
+    {
+      "path": "ui/rank-badges/honor_pai_yi.png",
+      "category": "界面",
+      "bytes": 931119,
+      "width": 1440,
+      "height": 600
+    },
+    {
+      "path": "ui/rank-badges/honor_pai_yi.webp",
+      "category": "界面",
+      "bytes": 110062,
+      "width": 1024,
+      "height": 427
+    },
+    {
+      "path": "ui/rank-badges/honor_que_pai.png",
+      "category": "界面",
+      "bytes": 801413,
+      "width": 1440,
+      "height": 600
+    },
+    {
+      "path": "ui/rank-badges/honor_que_pai.webp",
+      "category": "界面",
+      "bytes": 104120,
+      "width": 1024,
+      "height": 427
+    },
+    {
+      "path": "ui/rank-badges/honor_que_shen.png",
+      "category": "界面",
+      "bytes": 807349,
+      "width": 1440,
+      "height": 600
+    },
+    {
+      "path": "ui/rank-badges/honor_que_shen.webp",
+      "category": "界面",
+      "bytes": 110654,
+      "width": 1024,
+      "height": 427
+    },
+    {
+      "path": "ui/rank-badges/honor_shi_yun.png",
+      "category": "界面",
+      "bytes": 841778,
+      "width": 1440,
+      "height": 600
+    },
+    {
+      "path": "ui/rank-badges/honor_shi_yun.webp",
+      "category": "界面",
+      "bytes": 110928,
+      "width": 1024,
+      "height": 427
+    },
+    {
+      "path": "ui/rank-badges/manifest.json",
+      "category": "界面",
+      "bytes": 8787
+    },
+    {
+      "path": "ui/rank-badges/rank_expert.png",
+      "category": "界面",
+      "bytes": 1005851,
+      "width": 1440,
+      "height": 600
+    },
+    {
+      "path": "ui/rank-badges/rank_expert.webp",
+      "category": "界面",
+      "bytes": 132548,
+      "width": 1024,
+      "height": 427
+    },
+    {
+      "path": "ui/rank-badges/rank_grandmaster.png",
+      "category": "界面",
+      "bytes": 1059550,
+      "width": 1440,
+      "height": 600
+    },
+    {
+      "path": "ui/rank-badges/rank_grandmaster.webp",
+      "category": "界面",
+      "bytes": 140896,
+      "width": 1024,
+      "height": 427
+    },
+    {
+      "path": "ui/rank-badges/rank_legend.png",
+      "category": "界面",
+      "bytes": 994537,
+      "width": 1440,
+      "height": 600
+    },
+    {
+      "path": "ui/rank-badges/rank_legend.webp",
+      "category": "界面",
+      "bytes": 124814,
+      "width": 1024,
+      "height": 427
+    },
+    {
+      "path": "ui/rank-badges/rank_master.png",
+      "category": "界面",
+      "bytes": 1019179,
+      "width": 1440,
+      "height": 600
+    },
+    {
+      "path": "ui/rank-badges/rank_master.webp",
+      "category": "界面",
+      "bytes": 127768,
+      "width": 1024,
+      "height": 427
+    },
+    {
+      "path": "ui/rank-badges/rank_newbie.png",
+      "category": "界面",
+      "bytes": 966493,
+      "width": 1440,
+      "height": 600
+    },
+    {
+      "path": "ui/rank-badges/rank_newbie.webp",
+      "category": "界面",
+      "bytes": 125688,
+      "width": 1024,
+      "height": 427
+    },
+    {
+      "path": "ui/rank-badges/rank_veteran.png",
+      "category": "界面",
+      "bytes": 941003,
+      "width": 1440,
+      "height": 600
+    },
+    {
+      "path": "ui/rank-badges/rank_veteran.webp",
+      "category": "界面",
+      "bytes": 122800,
+      "width": 1024,
+      "height": 427
+    },
+    {
+      "path": "ui/rank-badges/README.md",
+      "category": "界面",
+      "bytes": 1207
+    },
+    {
+      "path": "ui/themes/cat/act-continue.png",
+      "category": "界面",
+      "bytes": 259107,
+      "width": 530,
+      "height": 451
+    },
+    {
+      "path": "ui/themes/cat/act-end-room.png",
+      "category": "界面",
+      "bytes": 250458,
+      "width": 536,
+      "height": 442
+    },
+    {
+      "path": "ui/themes/cat/act-exit-room.png",
+      "category": "界面",
+      "bytes": 244976,
+      "width": 529,
+      "height": 445
+    },
+    {
+      "path": "ui/themes/cat/act-han-shibari.png",
+      "category": "界面",
+      "bytes": 288677,
+      "width": 534,
+      "height": 450
+    },
+    {
+      "path": "ui/themes/cat/act-return-room.png",
+      "category": "界面",
+      "bytes": 251551,
+      "width": 525,
+      "height": 446
+    },
+    {
+      "path": "ui/themes/cat/badge-owner.png",
+      "category": "界面",
+      "bytes": 70331,
+      "width": 247,
+      "height": 209
+    },
+    {
+      "path": "ui/themes/cat/badge-ready.png",
+      "category": "界面",
+      "bytes": 66544,
+      "width": 222,
+      "height": 205
+    },
+    {
+      "path": "ui/themes/cat/btn-back.png",
+      "category": "界面",
+      "bytes": 182567,
+      "width": 402,
+      "height": 404
+    },
+    {
+      "path": "ui/themes/cat/btn-close.png",
+      "category": "界面",
+      "bytes": 184050,
+      "width": 408,
+      "height": 405
+    },
+    {
+      "path": "ui/themes/cat/btn-minus.png",
+      "category": "界面",
+      "bytes": 183907,
+      "width": 998,
+      "height": 206
+    },
+    {
+      "path": "ui/themes/cat/btn-plus.png",
+      "category": "界面",
+      "bytes": 202767,
+      "width": 997,
+      "height": 217
+    },
+    {
+      "path": "ui/themes/cat/card-create-room.png",
+      "category": "界面",
+      "bytes": 157839,
+      "width": 641,
+      "height": 218
+    },
+    {
+      "path": "ui/themes/cat/card-han-shibari.png",
+      "category": "界面",
+      "bytes": 157734,
+      "width": 624,
+      "height": 218
+    },
+    {
+      "path": "ui/themes/cat/card-join-room.png",
+      "category": "界面",
+      "bytes": 142956,
+      "width": 631,
+      "height": 218
+    },
+    {
+      "path": "ui/themes/cat/chat-bubble.png",
+      "category": "界面",
+      "bytes": 105771,
+      "width": 570,
+      "height": 220
+    },
+    {
+      "path": "ui/themes/cat/fan-hint.png",
+      "category": "界面",
+      "bytes": 977664,
+      "width": 825,
+      "height": 1247
+    },
+    {
+      "path": "ui/themes/cat/filter-button.png",
+      "category": "界面",
+      "bytes": 11498,
+      "width": 180,
+      "height": 44
+    },
+    {
+      "path": "ui/themes/cat/history-row.png",
+      "category": "界面",
+      "bytes": 139729,
+      "width": 1200,
+      "height": 120
+    },
+    {
+      "path": "ui/themes/cat/honba-badge.png",
+      "category": "界面",
+      "bytes": 147846,
+      "width": 385,
+      "height": 315
+    },
+    {
+      "path": "ui/themes/cat/hud-button.png",
+      "category": "界面",
+      "bytes": 115810,
+      "width": 824,
+      "height": 133
+    },
+    {
+      "path": "ui/themes/cat/icon-audio.png",
+      "category": "界面",
+      "bytes": 294792,
+      "width": 502,
+      "height": 569
+    },
+    {
+      "path": "ui/themes/cat/icon-chat.png",
+      "category": "界面",
+      "bytes": 300536,
+      "width": 497,
+      "height": 569
+    },
+    {
+      "path": "ui/themes/cat/icon-close.png",
+      "category": "界面",
+      "bytes": 309315,
+      "width": 496,
+      "height": 569
+    },
+    {
+      "path": "ui/themes/cat/icon-only/act-continue.png",
+      "category": "界面",
+      "bytes": 189116,
+      "width": 530,
+      "height": 330
+    },
+    {
+      "path": "ui/themes/cat/icon-only/act-end-room.png",
+      "category": "界面",
+      "bytes": 184885,
+      "width": 536,
+      "height": 321
+    },
+    {
+      "path": "ui/themes/cat/icon-only/act-exit-room.png",
+      "category": "界面",
+      "bytes": 181380,
+      "width": 529,
+      "height": 324
+    },
+    {
+      "path": "ui/themes/cat/icon-only/act-han-shibari.png",
+      "category": "界面",
+      "bytes": 218944,
+      "width": 534,
+      "height": 329
+    },
+    {
+      "path": "ui/themes/cat/icon-only/act-return-room.png",
+      "category": "界面",
+      "bytes": 187383,
+      "width": 525,
+      "height": 325
+    },
+    {
+      "path": "ui/themes/cat/icon-only/icon-audio.png",
+      "category": "界面",
+      "bytes": 239670,
+      "width": 502,
+      "height": 448
+    },
+    {
+      "path": "ui/themes/cat/icon-only/icon-chat.png",
+      "category": "界面",
+      "bytes": 247210,
+      "width": 497,
+      "height": 448
+    },
+    {
+      "path": "ui/themes/cat/icon-only/icon-close.png",
+      "category": "界面",
+      "bytes": 256075,
+      "width": 496,
+      "height": 447
+    },
+    {
+      "path": "ui/themes/cat/icon-only/icon-room-info.png",
+      "category": "界面",
+      "bytes": 249073,
+      "width": 500,
+      "height": 447
+    },
+    {
+      "path": "ui/themes/cat/icon-only/icon-settings.png",
+      "category": "界面",
+      "bytes": 260476,
+      "width": 498,
+      "height": 448
+    },
+    {
+      "path": "ui/themes/cat/icon-room-info.png",
+      "category": "界面",
+      "bytes": 312147,
+      "width": 500,
+      "height": 569
+    },
+    {
+      "path": "ui/themes/cat/icon-settings.png",
+      "category": "界面",
+      "bytes": 314537,
+      "width": 498,
+      "height": 569
+    },
+    {
+      "path": "ui/themes/cat/list-row.png",
+      "category": "界面",
+      "bytes": 108462,
+      "width": 605,
+      "height": 175
+    },
+    {
+      "path": "ui/themes/cat/mark-agari.png",
+      "category": "界面",
+      "bytes": 88275,
+      "width": 299,
+      "height": 252
+    },
+    {
+      "path": "ui/themes/cat/mark-tenpai.png",
+      "category": "界面",
+      "bytes": 82336,
+      "width": 286,
+      "height": 258
+    },
+    {
+      "path": "ui/themes/cat/metric-card.png",
+      "category": "界面",
+      "bytes": 77310,
+      "width": 360,
+      "height": 160
+    },
+    {
+      "path": "ui/themes/cat/panel-chat.png",
+      "category": "界面",
+      "bytes": 334746,
+      "width": 879,
+      "height": 344
+    },
+    {
+      "path": "ui/themes/cat/panel-large.png",
+      "category": "界面",
+      "bytes": 314284,
+      "width": 1090,
+      "height": 305
+    },
+    {
+      "path": "ui/themes/cat/panel-room.png",
+      "category": "界面",
+      "bytes": 340952,
+      "width": 859,
+      "height": 344
+    },
+    {
+      "path": "ui/themes/cat/panel-rules.png",
+      "category": "界面",
+      "bytes": 348279,
+      "width": 868,
+      "height": 344
+    },
+    {
+      "path": "ui/themes/cat/player-plate.png",
+      "category": "界面",
+      "bytes": 361132,
+      "width": 853,
+      "height": 416
+    },
+    {
+      "path": "ui/themes/cat/profile-avatar-option.png",
+      "category": "界面",
+      "bytes": 68085,
+      "width": 300,
+      "height": 180
+    },
+    {
+      "path": "ui/themes/cat/profile-input.png",
+      "category": "界面",
+      "bytes": 45048,
+      "width": 600,
+      "height": 80
+    },
+    {
+      "path": "ui/themes/cat/profile-theme-option.png",
+      "category": "界面",
+      "bytes": 63975,
+      "width": 300,
+      "height": 180
+    },
+    {
+      "path": "ui/themes/cat/rank-1.png",
+      "category": "界面",
+      "bytes": 78876,
+      "width": 579,
+      "height": 139
+    },
+    {
+      "path": "ui/themes/cat/rank-2.png",
+      "category": "界面",
+      "bytes": 74430,
+      "width": 582,
+      "height": 138
+    },
+    {
+      "path": "ui/themes/cat/rank-3.png",
+      "category": "界面",
+      "bytes": 75937,
+      "width": 579,
+      "height": 142
+    },
+    {
+      "path": "ui/themes/cat/rank-4.png",
+      "category": "界面",
+      "bytes": 79986,
+      "width": 581,
+      "height": 135
+    },
+    {
+      "path": "ui/themes/cat/rank-metric.png",
+      "category": "界面",
+      "bytes": 77277,
+      "width": 360,
+      "height": 160
+    },
+    {
+      "path": "ui/themes/cat/rank-row.png",
+      "category": "界面",
+      "bytes": 96301,
+      "width": 1200,
+      "height": 90
+    },
+    {
+      "path": "ui/themes/cat/replay-drawer.png",
+      "category": "界面",
+      "bytes": 439958,
+      "width": 356,
+      "height": 1160
+    },
+    {
+      "path": "ui/themes/cat/replay-timeline.png",
+      "category": "界面",
+      "bytes": 407671,
+      "width": 2664,
+      "height": 207
+    },
+    {
+      "path": "ui/themes/cat/replay-toolbar.png",
+      "category": "界面",
+      "bytes": 103239,
+      "width": 969,
+      "height": 131
+    },
+    {
+      "path": "ui/themes/cat/riichi-stick.png",
+      "category": "界面",
+      "bytes": 122445,
+      "width": 367,
+      "height": 292
+    },
+    {
+      "path": "ui/themes/cat/room-center-button.png",
+      "category": "界面",
+      "bytes": 129131,
+      "width": 823,
+      "height": 153
+    },
+    {
+      "path": "ui/themes/cat/rule-section.png",
+      "category": "界面",
+      "bytes": 699432,
+      "width": 1200,
+      "height": 600
+    },
+    {
+      "path": "ui/themes/cat/seat-avatar-frame.png",
+      "category": "界面",
+      "bytes": 364806,
+      "width": 659,
+      "height": 610
+    },
+    {
+      "path": "ui/themes/cat/seat-east.png",
+      "category": "界面",
+      "bytes": 91686,
+      "width": 238,
+      "height": 275
+    },
+    {
+      "path": "ui/themes/cat/seat-north.png",
+      "category": "界面",
+      "bytes": 112960,
+      "width": 294,
+      "height": 272
+    },
+    {
+      "path": "ui/themes/cat/seat-south.png",
+      "category": "界面",
+      "bytes": 98411,
+      "width": 262,
+      "height": 273
+    },
+    {
+      "path": "ui/themes/cat/seat-west.png",
+      "category": "界面",
+      "bytes": 93491,
+      "width": 261,
+      "height": 273
+    },
+    {
+      "path": "ui/themes/cat/settlement-bg.webp",
+      "category": "界面",
+      "bytes": 179562,
+      "width": 2752,
+      "height": 1536
+    },
+    {
+      "path": "ui/themes/cat/title-agari.png",
+      "category": "界面",
+      "bytes": 237333,
+      "width": 836,
+      "height": 239
+    },
+    {
+      "path": "ui/themes/cat/title-draw.png",
+      "category": "界面",
+      "bytes": 270090,
+      "width": 834,
+      "height": 241
+    },
+    {
+      "path": "ui/themes/cat/title-four-kans.png",
+      "category": "界面",
+      "bytes": 291821,
+      "width": 864,
+      "height": 241
+    },
+    {
+      "path": "ui/themes/cat/toast.png",
+      "category": "界面",
+      "bytes": 99879,
+      "width": 591,
+      "height": 173
+    },
+    {
+      "path": "ui/themes/cat/yaku-card.png",
+      "category": "界面",
+      "bytes": 61787,
+      "width": 480,
+      "height": 120
+    },
+    {
+      "path": "ui/themes/manifest.json",
+      "category": "界面",
+      "bytes": 23708
+    },
+    {
+      "path": "ui/themes/wa/act-continue.png",
+      "category": "界面",
+      "bytes": 590223,
+      "width": 537,
+      "height": 582
+    },
+    {
+      "path": "ui/themes/wa/act-end-room.png",
+      "category": "界面",
+      "bytes": 569023,
+      "width": 539,
+      "height": 582
+    },
+    {
+      "path": "ui/themes/wa/act-exit-room.png",
+      "category": "界面",
+      "bytes": 557244,
+      "width": 530,
+      "height": 582
+    },
+    {
+      "path": "ui/themes/wa/act-han-shibari.png",
+      "category": "界面",
+      "bytes": 571104,
+      "width": 533,
+      "height": 582
+    },
+    {
+      "path": "ui/themes/wa/act-return-room.png",
+      "category": "界面",
+      "bytes": 565431,
+      "width": 522,
+      "height": 582
+    },
+    {
+      "path": "ui/themes/wa/badge-owner.png",
+      "category": "界面",
+      "bytes": 124651,
+      "width": 316,
+      "height": 247
+    },
+    {
+      "path": "ui/themes/wa/badge-ready.png",
+      "category": "界面",
+      "bytes": 131398,
+      "width": 306,
+      "height": 240
+    },
+    {
+      "path": "ui/themes/wa/btn-back.png",
+      "category": "界面",
+      "bytes": 165063,
+      "width": 348,
+      "height": 330
+    },
+    {
+      "path": "ui/themes/wa/btn-close.png",
+      "category": "界面",
+      "bytes": 163828,
+      "width": 347,
+      "height": 330
+    },
+    {
+      "path": "ui/themes/wa/btn-danger.png",
+      "category": "界面",
+      "bytes": 10444,
+      "width": 420,
+      "height": 116
+    },
+    {
+      "path": "ui/themes/wa/btn-ghost.png",
+      "category": "界面",
+      "bytes": 10221,
+      "width": 420,
+      "height": 116
+    },
+    {
+      "path": "ui/themes/wa/btn-gold.png",
+      "category": "界面",
+      "bytes": 10700,
+      "width": 420,
+      "height": 116
+    },
+    {
+      "path": "ui/themes/wa/btn-minus.png",
+      "category": "界面",
+      "bytes": 209793,
+      "width": 924,
+      "height": 196
+    },
+    {
+      "path": "ui/themes/wa/btn-plus.png",
+      "category": "界面",
+      "bytes": 208503,
+      "width": 924,
+      "height": 194
+    },
+    {
+      "path": "ui/themes/wa/btn-primary.png",
+      "category": "界面",
+      "bytes": 10612,
+      "width": 420,
+      "height": 116
+    },
+    {
+      "path": "ui/themes/wa/card-create-room.png",
+      "category": "界面",
+      "bytes": 288383,
+      "width": 641,
+      "height": 251
+    },
+    {
+      "path": "ui/themes/wa/card-han-shibari.png",
+      "category": "界面",
+      "bytes": 286774,
+      "width": 642,
+      "height": 251
+    },
+    {
+      "path": "ui/themes/wa/card-join-room.png",
+      "category": "界面",
+      "bytes": 284149,
+      "width": 642,
+      "height": 251
+    },
+    {
+      "path": "ui/themes/wa/chat-bubble.png",
+      "category": "界面",
+      "bytes": 129181,
+      "width": 580,
+      "height": 243
+    },
+    {
+      "path": "ui/themes/wa/fan-hint.png",
+      "category": "界面",
+      "bytes": 1119354,
+      "width": 816,
+      "height": 1225
+    },
+    {
+      "path": "ui/themes/wa/filter-button.png",
+      "category": "界面",
+      "bytes": 14678,
+      "width": 180,
+      "height": 44
+    },
+    {
+      "path": "ui/themes/wa/history-row.png",
+      "category": "界面",
+      "bytes": 187516,
+      "width": 1200,
+      "height": 120
+    },
+    {
+      "path": "ui/themes/wa/honba-badge.png",
+      "category": "界面",
+      "bytes": 225703,
+      "width": 416,
+      "height": 330
+    },
+    {
+      "path": "ui/themes/wa/hud-button.png",
+      "category": "界面",
+      "bytes": 154116,
+      "width": 822,
+      "height": 152
+    },
+    {
+      "path": "ui/themes/wa/icon-audio.png",
+      "category": "界面",
+      "bytes": 600115,
+      "width": 529,
+      "height": 615
+    },
+    {
+      "path": "ui/themes/wa/icon-chat.png",
+      "category": "界面",
+      "bytes": 593687,
+      "width": 541,
+      "height": 615
+    },
+    {
+      "path": "ui/themes/wa/icon-close.png",
+      "category": "界面",
+      "bytes": 628528,
+      "width": 540,
+      "height": 616
+    },
+    {
+      "path": "ui/themes/wa/icon-only/act-continue.png",
+      "category": "界面",
+      "bytes": 456142,
+      "width": 537,
+      "height": 437
+    },
+    {
+      "path": "ui/themes/wa/icon-only/act-end-room.png",
+      "category": "界面",
+      "bytes": 444007,
+      "width": 539,
+      "height": 437
+    },
+    {
+      "path": "ui/themes/wa/icon-only/act-exit-room.png",
+      "category": "界面",
+      "bytes": 429791,
+      "width": 530,
+      "height": 437
+    },
+    {
+      "path": "ui/themes/wa/icon-only/act-han-shibari.png",
+      "category": "界面",
+      "bytes": 440140,
+      "width": 533,
+      "height": 437
+    },
+    {
+      "path": "ui/themes/wa/icon-only/act-return-room.png",
+      "category": "界面",
+      "bytes": 437396,
+      "width": 522,
+      "height": 437
+    },
+    {
+      "path": "ui/themes/wa/icon-only/icon-audio.png",
+      "category": "界面",
+      "bytes": 471608,
+      "width": 529,
+      "height": 468
+    },
+    {
+      "path": "ui/themes/wa/icon-only/icon-chat.png",
+      "category": "界面",
+      "bytes": 466343,
+      "width": 541,
+      "height": 468
+    },
+    {
+      "path": "ui/themes/wa/icon-only/icon-close.png",
+      "category": "界面",
+      "bytes": 502097,
+      "width": 540,
+      "height": 469
+    },
+    {
+      "path": "ui/themes/wa/icon-only/icon-room-info.png",
+      "category": "界面",
+      "bytes": 490037,
+      "width": 547,
+      "height": 466
+    },
+    {
+      "path": "ui/themes/wa/icon-only/icon-settings.png",
+      "category": "界面",
+      "bytes": 485970,
+      "width": 544,
+      "height": 469
+    },
+    {
+      "path": "ui/themes/wa/icon-reach.png",
+      "category": "界面",
+      "bytes": 21270,
+      "width": 192,
+      "height": 192
+    },
+    {
+      "path": "ui/themes/wa/icon-room-info.png",
+      "category": "界面",
+      "bytes": 625398,
+      "width": 547,
+      "height": 614
+    },
+    {
+      "path": "ui/themes/wa/icon-settings.png",
+      "category": "界面",
+      "bytes": 610824,
+      "width": 544,
+      "height": 616
+    },
+    {
+      "path": "ui/themes/wa/list-row.png",
+      "category": "界面",
+      "bytes": 125371,
+      "width": 586,
+      "height": 175
+    },
+    {
+      "path": "ui/themes/wa/mark-agari.png",
+      "category": "界面",
+      "bytes": 171506,
+      "width": 332,
+      "height": 284
+    },
+    {
+      "path": "ui/themes/wa/mark-tenpai.png",
+      "category": "界面",
+      "bytes": 172437,
+      "width": 350,
+      "height": 297
+    },
+    {
+      "path": "ui/themes/wa/metric-card.png",
+      "category": "界面",
+      "bytes": 102439,
+      "width": 360,
+      "height": 160
+    },
+    {
+      "path": "ui/themes/wa/panel-chat.png",
+      "category": "界面",
+      "bytes": 426962,
+      "width": 867,
+      "height": 331
+    },
+    {
+      "path": "ui/themes/wa/panel-dialog.png",
+      "category": "界面",
+      "bytes": 13975,
+      "width": 760,
+      "height": 440
+    },
+    {
+      "path": "ui/themes/wa/panel-large.png",
+      "category": "界面",
+      "bytes": 387193,
+      "width": 1049,
+      "height": 334
+    },
+    {
+      "path": "ui/themes/wa/panel-room.png",
+      "category": "界面",
+      "bytes": 440797,
+      "width": 865,
+      "height": 331
+    },
+    {
+      "path": "ui/themes/wa/panel-rules.png",
+      "category": "界面",
+      "bytes": 448750,
+      "width": 867,
+      "height": 331
+    },
+    {
+      "path": "ui/themes/wa/player-plate.png",
+      "category": "界面",
+      "bytes": 417975,
+      "width": 866,
+      "height": 397
+    },
+    {
+      "path": "ui/themes/wa/profile-avatar-option.png",
+      "category": "界面",
+      "bytes": 95033,
+      "width": 300,
+      "height": 180
+    },
+    {
+      "path": "ui/themes/wa/profile-input.png",
+      "category": "界面",
+      "bytes": 66111,
+      "width": 600,
+      "height": 80
+    },
+    {
+      "path": "ui/themes/wa/profile-theme-option.png",
+      "category": "界面",
+      "bytes": 90696,
+      "width": 300,
+      "height": 180
+    },
+    {
+      "path": "ui/themes/wa/rank-1.png",
+      "category": "界面",
+      "bytes": 90629,
+      "width": 589,
+      "height": 146
+    },
+    {
+      "path": "ui/themes/wa/rank-2.png",
+      "category": "界面",
+      "bytes": 94994,
+      "width": 592,
+      "height": 143
+    },
+    {
+      "path": "ui/themes/wa/rank-3.png",
+      "category": "界面",
+      "bytes": 93485,
+      "width": 589,
+      "height": 143
+    },
+    {
+      "path": "ui/themes/wa/rank-4.png",
+      "category": "界面",
+      "bytes": 89604,
+      "width": 588,
+      "height": 135
+    },
+    {
+      "path": "ui/themes/wa/rank-metric.png",
+      "category": "界面",
+      "bytes": 99524,
+      "width": 360,
+      "height": 160
+    },
+    {
+      "path": "ui/themes/wa/rank-row.png",
+      "category": "界面",
+      "bytes": 130001,
+      "width": 1200,
+      "height": 90
+    },
+    {
+      "path": "ui/themes/wa/replay-drawer.png",
+      "category": "界面",
+      "bytes": 548855,
+      "width": 363,
+      "height": 1176
+    },
+    {
+      "path": "ui/themes/wa/replay-timeline.png",
+      "category": "界面",
+      "bytes": 500734,
+      "width": 2701,
+      "height": 214
+    },
+    {
+      "path": "ui/themes/wa/replay-toolbar.png",
+      "category": "界面",
+      "bytes": 120054,
+      "width": 992,
+      "height": 128
+    },
+    {
+      "path": "ui/themes/wa/riichi-stick.png",
+      "category": "界面",
+      "bytes": 130730,
+      "width": 378,
+      "height": 315
+    },
+    {
+      "path": "ui/themes/wa/room-center-button.png",
+      "category": "界面",
+      "bytes": 153962,
+      "width": 819,
+      "height": 158
+    },
+    {
+      "path": "ui/themes/wa/rule-section.png",
+      "category": "界面",
+      "bytes": 1008356,
+      "width": 1200,
+      "height": 600
+    },
+    {
+      "path": "ui/themes/wa/seat-avatar-frame.png",
+      "category": "界面",
+      "bytes": 434421,
+      "width": 675,
+      "height": 574
+    },
+    {
+      "path": "ui/themes/wa/seat-east.png",
+      "category": "界面",
+      "bytes": 116914,
+      "width": 258,
+      "height": 291
+    },
+    {
+      "path": "ui/themes/wa/seat-north.png",
+      "category": "界面",
+      "bytes": 119821,
+      "width": 283,
+      "height": 291
+    },
+    {
+      "path": "ui/themes/wa/seat-south.png",
+      "category": "界面",
+      "bytes": 110990,
+      "width": 245,
+      "height": 290
+    },
+    {
+      "path": "ui/themes/wa/seat-west.png",
+      "category": "界面",
+      "bytes": 104472,
+      "width": 238,
+      "height": 290
+    },
+    {
+      "path": "ui/themes/wa/settlement-bg.webp",
+      "category": "界面",
+      "bytes": 210418,
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "ui/themes/wa/title-agari.png",
+      "category": "界面",
+      "bytes": 411766,
+      "width": 839,
+      "height": 317
+    },
+    {
+      "path": "ui/themes/wa/title-draw.png",
+      "category": "界面",
+      "bytes": 412627,
+      "width": 842,
+      "height": 292
+    },
+    {
+      "path": "ui/themes/wa/title-four-kans.png",
+      "category": "界面",
+      "bytes": 452946,
+      "width": 851,
+      "height": 301
+    },
+    {
+      "path": "ui/themes/wa/toast.png",
+      "category": "界面",
+      "bytes": 130531,
+      "width": 582,
+      "height": 214
+    },
+    {
+      "path": "ui/themes/wa/yaku-card.png",
+      "category": "界面",
+      "bytes": 91054,
+      "width": 480,
+      "height": 120
+    }
+  ]
+}

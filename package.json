@@ -1,0 +1,19 @@
+{
+  "name": "queju-public-edition",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server-public.mjs",
+    "build": "node scripts/verify-no-japanese.mjs",
+    "start": "node server-public.mjs",
+    "sync:public": "node scripts/sync-public.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "ws": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

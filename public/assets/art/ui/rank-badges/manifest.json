@@ -1,0 +1,436 @@
+{
+  "set": "queju-rank-and-honor-badges",
+  "version": "1.3.0",
+  "generated": "2026-11-25",
+  "usage": "排行榜、玩家详情、个人资料和结算展示；不挂载头像",
+  "crop": "按调参台参数裁切；荣誉徽章使用手画多边形，其余使用 Alpha 连通区域；统一 1440×600，上下左右各 6px",
+  "source_sheet": "source/rank-badges-sheet-v1.png",
+  "crop_params": "crop-params.json",
+  "items": [
+    {
+      "key": "rank_newbie",
+      "label": "新手",
+      "category": "rank",
+      "source_file": "rank_newbie.png",
+      "runtime_file": "rank_newbie.webp",
+      "width": 1440,
+      "height": 600,
+      "canvas": "1440x600",
+      "crop_box": [
+        8,
+        232,
+        1259,
+        817
+      ],
+      "shape": null,
+      "content_width": 1257,
+      "content_height": 588,
+      "scale": 1.0051,
+      "sha256": "fca9d4ef8508ff5c032784ffff8d9470eeb967ed8bc9e3a553ffb2a1bdbf0ea9"
+    },
+    {
+      "key": "rank_veteran",
+      "label": "老手",
+      "category": "rank",
+      "source_file": "rank_veteran.png",
+      "runtime_file": "rank_veteran.webp",
+      "width": 1440,
+      "height": 600,
+      "canvas": "1440x600",
+      "crop_box": [
+        1276,
+        228,
+        2533,
+        817
+      ],
+      "shape": null,
+      "content_width": 1255,
+      "content_height": 588,
+      "scale": 0.9983,
+      "sha256": "b6dc38ff43ef8958bc98feb6e78ddadf70278e09f1b86ed94094ad7236c57cd4"
+    },
+    {
+      "key": "rank_expert",
+      "label": "高手",
+      "category": "rank",
+      "source_file": "rank_expert.png",
+      "runtime_file": "rank_expert.webp",
+      "width": 1440,
+      "height": 600,
+      "canvas": "1440x600",
+      "crop_box": [
+        8,
+        824,
+        1260,
+        1389
+      ],
+      "shape": null,
+      "content_width": 1303,
+      "content_height": 588,
+      "scale": 1.0407,
+      "sha256": "ae8a323525ea0a017206d6a789b12bd9ae9c5c73e47939e44982349b5ef47f00"
+    },
+    {
+      "key": "rank_master",
+      "label": "大师",
+      "category": "rank",
+      "source_file": "rank_master.png",
+      "runtime_file": "rank_master.webp",
+      "width": 1440,
+      "height": 600,
+      "canvas": "1440x600",
+      "crop_box": [
+        1276,
+        824,
+        2532,
+        1391
+      ],
+      "shape": null,
+      "content_width": 1303,
+      "content_height": 588,
+      "scale": 1.037,
+      "sha256": "7e8adf4747461548e8c692fa199d1bb51ab989eea7cf5d2f4664f4c973357b4b"
+    },
+    {
+      "key": "rank_grandmaster",
+      "label": "宗师",
+      "category": "rank",
+      "source_file": "rank_grandmaster.png",
+      "runtime_file": "rank_grandmaster.webp",
+      "width": 1440,
+      "height": 600,
+      "canvas": "1440x600",
+      "crop_box": [
+        12,
+        1404,
+        1260,
+        1964
+      ],
+      "shape": null,
+      "content_width": 1310,
+      "content_height": 588,
+      "scale": 1.05,
+      "sha256": "83f1823f00b52fbd5a46fd60253cffdb1a84b75198dae13271d5a38f8a6847b0"
+    },
+    {
+      "key": "rank_legend",
+      "label": "传奇",
+      "category": "rank",
+      "source_file": "rank_legend.png",
+      "runtime_file": "rank_legend.webp",
+      "width": 1440,
+      "height": 600,
+      "canvas": "1440x600",
+      "crop_box": [
+        1276,
+        1404,
+        2533,
+        1968
+      ],
+      "shape": null,
+      "content_width": 1310,
+      "content_height": 588,
+      "scale": 1.0426,
+      "sha256": "4939a40565bfed8d910adf7b28553b2e54ac7b990d88c1ac6febc6f6363c4733"
+    },
+    {
+      "key": "honor_que_pai",
+      "label": "雀牌·传奇",
+      "category": "honor",
+      "source_file": "honor_que_pai.png",
+      "runtime_file": "honor_que_pai.webp",
+      "width": 1440,
+      "height": 600,
+      "canvas": "1440x600",
+      "crop_box": [
+        0,
+        1953,
+        1276,
+        2585
+      ],
+      "shape": [
+        [
+          59,
+          2026
+        ],
+        [
+          254,
+          1965
+        ],
+        [
+          459,
+          1969
+        ],
+        [
+          862,
+          1969
+        ],
+        [
+          1013,
+          1989
+        ],
+        [
+          1164,
+          2013
+        ],
+        [
+          1253,
+          2006
+        ],
+        [
+          1253,
+          2229
+        ],
+        [
+          1264,
+          2294
+        ],
+        [
+          1249,
+          2428
+        ],
+        [
+          1195,
+          2465
+        ],
+        [
+          983,
+          2480
+        ],
+        [
+          814,
+          2458
+        ],
+        [
+          611,
+          2493
+        ],
+        [
+          435,
+          2543
+        ],
+        [
+          180,
+          2573
+        ],
+        [
+          13,
+          2515
+        ],
+        [
+          7,
+          2393
+        ],
+        [
+          3,
+          2274
+        ],
+        [
+          16,
+          2138
+        ],
+        [
+          48,
+          2030
+        ],
+        [
+          59,
+          2030
+        ]
+      ],
+      "content_width": 1187,
+      "content_height": 588,
+      "scale": 0.9304,
+      "sha256": "033b480d6de0ce94d425988a34db21745f28aaa0c3777d1e261e45eda6663f00"
+    },
+    {
+      "key": "honor_shi_yun",
+      "label": "时运·传奇",
+      "category": "honor",
+      "source_file": "honor_shi_yun.png",
+      "runtime_file": "honor_shi_yun.webp",
+      "width": 1440,
+      "height": 600,
+      "canvas": "1440x600",
+      "crop_box": [
+        1258,
+        1958,
+        2550,
+        2575
+      ],
+      "shape": [
+        [
+          1318,
+          2020
+        ],
+        [
+          1506,
+          1970
+        ],
+        [
+          1826,
+          1970
+        ],
+        [
+          2517,
+          1972
+        ],
+        [
+          2538,
+          2154
+        ],
+        [
+          2534,
+          2425
+        ],
+        [
+          2432,
+          2485
+        ],
+        [
+          2032,
+          2505
+        ],
+        [
+          1686,
+          2528
+        ],
+        [
+          1448,
+          2561
+        ],
+        [
+          1312,
+          2563
+        ],
+        [
+          1270,
+          2500
+        ],
+        [
+          1270,
+          2392
+        ],
+        [
+          1273,
+          2264
+        ],
+        [
+          1277,
+          2158
+        ],
+        [
+          1318,
+          2018
+        ]
+      ],
+      "content_width": 1231,
+      "content_height": 588,
+      "scale": 0.953,
+      "sha256": "29a538d27bc1efac8ae30fed6437e7e6bc59be7b1245a054fc9b5d6b05bbbbe5"
+    },
+    {
+      "key": "honor_que_shen",
+      "label": "雀神",
+      "category": "honor",
+      "source_file": "honor_que_shen.png",
+      "runtime_file": "honor_que_shen.webp",
+      "width": 1440,
+      "height": 600,
+      "canvas": "1440x600",
+      "crop_box": [
+        508,
+        2467,
+        2044,
+        3140
+      ],
+      "shape": [
+        [
+          522,
+          2613
+        ],
+        [
+          810,
+          2479
+        ],
+        [
+          1041,
+          2580
+        ],
+        [
+          1264,
+          2585
+        ],
+        [
+          1379,
+          2582
+        ],
+        [
+          1567,
+          2587
+        ],
+        [
+          1835,
+          2554
+        ],
+        [
+          2032,
+          2652
+        ],
+        [
+          2032,
+          2862
+        ],
+        [
+          2000,
+          3015
+        ],
+        [
+          1699,
+          3056
+        ],
+        [
+          1104,
+          3087
+        ],
+        [
+          706,
+          3128
+        ],
+        [
+          522,
+          3071
+        ],
+        [
+          520,
+          2606
+        ]
+      ],
+      "content_width": 1342,
+      "content_height": 588,
+      "scale": 0.8737,
+      "sha256": "429e61283880be8779eb296f9efbacc690f9a78aa7f388cd05e2e984758c9d99"
+    },
+    {
+      "key": "honor_pai_yi",
+      "label": "牌艺·传奇",
+      "category": "honor",
+      "source_file": "honor_pai_yi.png",
+      "runtime_file": "honor_pai_yi.webp",
+      "width": 1440,
+      "height": 600,
+      "canvas": "1440x600",
+      "crop_box": [
+        15,
+        621,
+        2045,
+        1583
+      ],
+      "shape": null,
+      "content_width": 1241,
+      "content_height": 588,
+      "scale": 0.6112,
+      "sha256": "7fcd60f0c0522053479e92d8233aeaee15431ecfeb6d7b891a294e8ce041e065"
+    }
+  ]
+}

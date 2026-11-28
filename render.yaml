@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: queju-public
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SITE_DATA_DIR
+        value: /tmp/queju-data
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
